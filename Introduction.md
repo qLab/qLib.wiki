@@ -1,12 +1,17 @@
-The main goal of qLib is to provide a collection of reusable assets that makes the everyday work of the Houdini artist easier. While there are other initiatives towards this same basic goal, we felt that our approach is different, and there is need for an actively maintained and coherently designed library.
+The main goal of qLib is to provide a collection of reusable assets that makes
+the everyday work of the Houdini artist easier. While there are other
+initiatives towards this same basic goal, we felt that our approach is
+different, and there is need for an actively maintained and coherently designed
+library.
 
-We also hope that our library might become a valuable learning material about reusable tool building and problem solving in general.
+We also hope that our library might become a valuable learning material about
+reusable tool building and problem solving in general.
 
-## Sections
+## Sections<a id="sections"/>
 
 ### Summary
 
-(in rough order of reliability and backward-compatibility)
+In rough order of reliability and backward-compatibility:
 
 * **base**:
  - General-purpose tools, similar to native Houdini OPs (smaller building block-style)
