@@ -7,6 +7,12 @@ library.
 We also hope that our library might become a valuable learning material about
 reusable tool building and problem solving in general.
 
+## Contents
+
+[Sections](#wiki-sections)
+[Examples and Documentation](#wiki-documentation)
+[Availability](#wiki-availability)
+
 ## <a id="sections"/>Sections
 
 ### Summary
