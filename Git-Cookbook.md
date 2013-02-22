@@ -4,7 +4,7 @@ Git and Github cookbook
 ### Introduction
 
 This is a fast and dirty cookbook for qLib developers. Your username will be
-**'Harry'** in this guide. Change it to your own when you execute the examples here.
+**'harry'** in this guide. Change it to your own when you execute the examples here.
 
 ### Create an account on Github
 
