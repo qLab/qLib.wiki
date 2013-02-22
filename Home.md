@@ -10,11 +10,8 @@ clone the repository with Git.
 
 0. [[Introduction]]
  - [Sections](https://github.com/qLab/qLib/wiki/Introduction#wiki-sections)
- - Examples and documentation
- - Availability
+ - [Examples and Documentation](https://github.com/qLab/qLib/wiki/Introduction#wiki-documentation)
+ - [Availability](https://github.com/qLab/qLib/wiki/Introduction#wiki-availability)
 0. [[Assets]]
- - base & spec
- - future
- - experimental
 0. [[User Guide]]
 0. [[Developer Guide]]

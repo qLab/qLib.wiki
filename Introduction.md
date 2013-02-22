@@ -44,10 +44,10 @@ If it turns out that there is no need for a tool anymore it gets _buried_ in the
 
 This whole _sections_ thing might sound a bit awkward at first but it's there for the best interest of the users. The sections allow you to fine tune the way you use the library. If you only interested in the most useful and stable set of tools you can only include **base**. If it doesn't bother you to have some rarely used tools in your menus, you can install **spec**. If you like to live on the bleeding edge and don't mind to adapt your scenes to occasional changes you can include **future**. If you want to help us and test our new ideas you can even install the **experimental** section. And if we so decide to remove an asset the **graveyard** section is there for give you some time to adapt your scenes for the change.
 
-## Examples and documentation
+## Examples and documentation<a id="documentation"/>
 
 Every asset in the _main_ section has proper -- if sometimes minimalist -- documentation, in the same manner as Houdini's standard toolset. We also provide some example scenes that can make the understanding of the intended usage of the tools easier and more fun.
 
-## Availability
+## Availability<a id="availability"/>
 
 qLib is an open source project covered with the [BSD licence](https://github.com/gadfly16/qLib/blob/dev-v0.1/LICENCE). This -- besides other things -- means there's no company whose existence would jeopardize the availability of the library: qLib is here to stay. We hope it will also pick up some traction and will evolve with a fast pace, but even if it won't the distribution archives and the repository will be downloadable in the foreseeable future.
