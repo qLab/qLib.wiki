@@ -15,3 +15,4 @@ clone the repository with Git.
 0. [[Assets]]
 0. [[User Guide]]
 0. [[Developer Guide]]
+0. [[Git Cookbook]]
