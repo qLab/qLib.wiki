@@ -2,7 +2,7 @@ qLib is an open source library of Houdini Digital Assets. The library is activel
 
 ## Download
 
-You can download the library from the projects
+You can download the library from the project's
 [website](http://qlab.github.com/qLib) as a zip file or as a tarball, or you can simply
 clone the repository with Git.
 
