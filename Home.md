@@ -9,7 +9,6 @@ clone the repository with Git.
 ## Contents
 
 0. [[Introduction]]
- - [[Introduction]]
  - [Sections](https://github.com/qLab/qLib/wiki/Introduction#wiki-sections)
  - [Examples and Documentation](https://github.com/qLab/qLib/wiki/Introduction#wiki-documentation)
  - [Availability](https://github.com/qLab/qLib/wiki/Introduction#wiki-availability)
