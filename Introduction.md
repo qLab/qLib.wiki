@@ -10,7 +10,9 @@ reusable tool building and problem solving in general.
 ## Contents
 
 [Sections](#wiki-sections)
+
 [Examples and Documentation](#wiki-documentation)
+
 [Availability](#wiki-availability)
 
 ## <a id="sections"/>Sections
