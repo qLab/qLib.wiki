@@ -18,3 +18,5 @@ After this setup the variations will be cached into **ram**. Note that you will 
 #### Proportional parameter ladders
 
 On tuple parmeters (e.g. noise frequencies!) if you use the numeric ladder (MMB), hold down the Alt key to switch to proportional mode. This allows to scale parameters, i.e. change them at the same time, while keeping their ratio. Note the '*' symbol on the ladder.
+
+[[images/proportional_ladder.png]]
