@@ -4,7 +4,7 @@ Git and Github cookbook
 ### Introduction
 
 This is a fast and dirty cookbook for qLib developers. Your username will be
-**'Harry'** in this guide. Change it to your own when you execute the examples here.
+**'harry'** in this guide. Change it to your own when you execute the examples here.
 
 ### Create an account on Github
 
@@ -110,7 +110,7 @@ example if you want to track the development in the original qLib repository
 you have to add it as a remote.
 
 ```
-$ git remote add qLib-qLab https://github.com/qLab/qLib.git
+$ git remote add qLab https://github.com/qLab/qLib.git
 ```
 
 Now you can pull the changes from there. If this is not the default remote for
