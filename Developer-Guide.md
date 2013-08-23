@@ -6,55 +6,6 @@ First of all clone it with git:
 
     git clone git://github.com/gadfly16/qLib.git
 
-### Building and extracting OTLs
-
-For better version management the assets are distributed in ascii form. This
-means that the OTLs must be built before importing into houdini. qLib provides
-the `qdo` utility script to aid you in this and other processes.
-
-### Building binary OTLs from the extracted directories
-
-The following command executed in qLib's root directory will build the whole library:
-
-    ./qdo build -R
-
-The `-R` flags stands for recursive and that make `qdo` to descend into subdirectories. The following command will build just the 'base' otls:
-
-    ./qdo build -R otls/base/
-
-Of course the exact commands may be different if you are not in the top level
-of the qLib distribution.
-
-You can also build just one single asset:
-
-    ./qdo build otls/base/bend_ql_SOP_OTL
-
-### Extracting ascii directory structures from binary OTLs
-
-The logic is the same here, just the subcommand differs:
-
-    ./qdo extract -R
-    ./qdo extract -R otls/base
-    ./qdo extract otls/base/bend_ql_SOP.otl
-
-### Cleaning up after yourself
-
-Sometimes it's handy to clean up the mess after your work. The logic is the
-same here, you can use the `-R` flag to initiate recursive behavior. The next
-command will clear all binary OTLs recursively under the current directory:
-
-    ./qdo clean -R
-
-If you want to remove the extracted directories use the `-s` or `--source`
-flag. For example:
-
-    ./qdo clean -sR otls/base
-
-### Use the `--help` flag
-
-If you are uncertain you can always use the `-h` or `--help` flag to see all
-the available subcommands and flags, or if you put it after a subcommand to get the
-help of that particular command.
 
 ## Asset Naming Conventions
 
@@ -96,8 +47,8 @@ In other words, this is the case when an asset that has two interface versions a
 
 In whichever contexts applicable, make sure you subvert to the following annoyances:
 
-* The asset's output OP should be a Null called `OUT` [1]
-* The guide geometry (mostly SOPs) output OP should be a Null called `GUIDE` [1]
+* The asset's output OP should be a Null called *OUT* [1]
+* The guide geometry (mostly SOPs) output OP should be a Null called *GUIDE* [1]
 * Make sure your asset is _NOT time-dependent_ (unless it's part of its functionality of course)
 * When saving example scenes, make sure asset embedding in scene is _off_
 
@@ -112,11 +63,9 @@ Please set "Tool / Options / Context / Tab Submenu Path" to "qLib" and use a com
 
 Don't use the _separator_ parameter, it hurts the eye. Use the label parameter without a label instead.
 
-Don't use ascii art. It's not funny to bring 3D Max elements into the sacred software: it's blasphemy.
+Don't use ascii art. ~~It's not funny to bring 3D Max elements into the sacred software: it's blasphemy.~~
 
 Don't put "informative" messages into the interface in the form of _label_ parameters. Use the help card and the parameter help for static information and _real_ like float or string parameters for dynamic information.
-
-Don't get mad if we make changes on your interface before introducing it into the library, but feel free to argue if you think we made the wrong decision.
 
 ### Use Folders
 
@@ -130,9 +79,12 @@ Test your assets as thorough as you can. Create an example file, that serves as 
 
 Use the performance monitor to profile your tools inner workings, and make them run as fast as possible.
 
-Make sure your asset is compact and doesn't contain unnecessary nodes. Expect your node to be used with heavy data sets (this is supposed to be a production-driven library). Make it reliable. Use VEX whenever you can (and set the defaults to 1 thread per CPU), and avoid slow operators like the Point SOP if possible.
+Make sure your asset is compact and doesn't contain unnecessary nodes. _Expect your node to be used with heavy data sets_ (this is supposed to be a production-driven library). Make it reliable. Use VEX whenever you can (and set the defaults to 1 thread per CPU), and avoid slow "rookie" operators like the Point SOP ~~if possible~~ :)
 
-Break down your asset into smaller interoperable tools. Tools with too many features usually process simple tasks slower. Also integrate features in one tool that are faster to process in one pass than in two or more. Don't look stupid, this is _life_.
+Break down your asset into smaller interoperable tools, if possible. Tools with too many features usually process simple tasks slower. Also integrate features in one tool that are faster to process in one pass than in two or more. (The ideal case is to do everything within a single VOP or VEX code block -- won't happen very often, though.)
+
+If the above sounds contradictory, there's another factor to consider: _maintainability_. The tool you create will have to be maintained (bugfixes, etc.) so make sure the internals are understandable and won't be a pain to maintain.
+
 
 ## Documentation
 
@@ -152,12 +104,6 @@ To minimize the possibility of attribute name clashing, and to don't leave unnec
 
 As you probably know, vex parameters can be overridden with attributes with the same name. This is a good and useful thing when you develop your own 'one time' solution for a problem, but can lead to unexpected behavior in an asset intended for a wider audience. Since your users don't necessarily knows the internal working of your asset, they may accidentally create an attribute that later prevents your tool to work as intended.
 
-The solution is to add the "_vex_" prefix to the parameter names of your VOP or VEX nodes inside the assets. So for example if you implement a surface operator in VOP SOP and you need a parameter that describes a length, you name your vex parameter "_vex_length". Since it's nicer and easier to use it in expressions we prefer to promote this to the asset's interface simply as 'length', but that's not a necessity. This way there is only a minimal chance that some name collisions occur accidentally.
+One solution is to add the "_vex_" prefix to the parameter names of your VOP or VEX nodes inside the assets. So for example if you implement a surface operator in VOP SOP and you need a parameter that describes a length, you name your vex parameter "_vex_length". Since it's nicer and easier to use it in expressions we prefer to promote this to the asset's interface simply as 'length', but that's not a necessity. This way there is only a minimal chance that some name collisions occur accidentally.
 
 It's a nice touch if you mention these _special_ names in the help card of your tool, especially if overriding these parameters with attributes makes practical sense.
-
-## Git repository conventions
-
-We should follow this branching model: "A Successful Branching Model":http://nvie.com/posts/a-successful-git-branching-model/
-
-In fact currently we don't.
