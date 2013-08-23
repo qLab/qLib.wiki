@@ -79,7 +79,7 @@ Test your assets as thorough as you can. Create an example file, that serves as 
 
 Use the performance monitor to profile your tools inner workings, and make them run as fast as possible.
 
-Make sure your asset is compact and doesn't contain unnecessary nodes. _Expect your node to be used with heavy data sets_ (this is supposed to be a production-driven library). Make it reliable. Use VEX whenever you can (and set the defaults to 1 thread per CPU), and avoid slow "rookie" operators like the Point SOP ~~if possible~~ :)
+Make sure your asset is compact and doesn't contain unnecessary nodes. _Expect your node to be used with heavy data sets_ (this is supposed to be a production-driven library). Make it reliable. Use VEX whenever you can (and set the defaults to 1 thread per CPU), and avoid slow ~~"rookie"~~ operators like the Point SOP ~~if possible~~ :) Never process data with OPs that run hscript/expressions on geometry, use VEX.
 
 Break down your asset into smaller interoperable tools, if possible. Tools with too many features usually process simple tasks slower. Also integrate features in one tool that are faster to process in one pass than in two or more. (The ideal case is to do everything within a single VOP or VEX code block -- won't happen very often, though.)
 
