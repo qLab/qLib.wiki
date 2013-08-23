@@ -98,7 +98,7 @@ You can find all Houdini's icons under `$HFS/houdini/help/icons/large/`.
 
 ## Utility Attributes
 
-To minimize the possibility of attribute name clashing, and to don't leave unnecessary attributes after your operator, please place two underscores before and after your utility attribute names, and delete them before exiting the operator. So for example use "\_\_my\_inner\_attrib\_\_" instead of "my_inner_attrib".
+To minimize the possibility of attribute name clashing, and to don't leave unnecessary attributes after your operator, please place two underscores before and after your utility attribute names, and delete them before exiting the operator. So for example use "\_\_my\_internal\_attrib\_\_" instead of "my_internal_attrib".
 
 ## Vex Attributes
 
