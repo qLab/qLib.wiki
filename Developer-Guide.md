@@ -60,16 +60,16 @@ help of that particular command.
 
 ### General considerations
 
-Naming a tool is hard. Think about it, think hard and discuss it with your fellow houdinistas. Make it as simple and short as possible. Avoid collision with Houdini's standard operator namespace if the tool does something different, but use the same name if it's a better or different solution of the same problem that the standard tool addresses.
+Naming a tool is hard. Think about it, think hard and discuss it with your fellow houdinistas. Make it as simple and short as possible. Avoid collision with Houdini's standard operator namespace if the tool does something different, but use the same name if it's a better or different solution of the same problem that the standard tool addresses. (In that case, try your best to stick with the exact parameter list and naming as in the original OP!)
 
-Remember, it's real pain to rename a tool after other people are using it.
+Remember, it's real pain to rename a tool after other people started using it.
 
 ### Naming
 
 * operator name: `qLib`::`long_name_ql`::`1` (see below)
 * operator label: `Long Name qL`
 * otl file name: `long_name_ql_SOP.otl`
-* extracted asset directory name: `long_name_ql_SOP_OTL`
+* ~~extracted asset directory name: `long_name_ql_SOP_OTL`~~
 
 ### Namespace/versioning (Houdini 12)
 
@@ -89,8 +89,17 @@ the same settings
 * the asset's parameter interface changed so much that it's not backwards-compatible with the
 last version (this usually implies major internal changes, too)
 
-In other words, an asset that has two interface versions are actually _two different assets_ that
-happen to share the same basic name and do the same thing, but in a completely different way.
+In other words, this is the case when an asset that has two interface versions are actually _two different assets_ that happen to share the same basic name and do the same thing, but in a completely different way.
+
+
+### Asset Internals
+
+In whichever contexts applicable, make sure you subvert to the following annoyances:
+
+* The asset's output OP should be a Null called `OUT` [1]
+* The guide geometry (mostly SOPs) output OP should be a Null called `GUIDE` [1]
+* Make sure your asset is _NOT time-dependent_ (unless it's part of its functionality of course)
+* When saving example scenes, make sure asset embedding in scene is _off_
 
 
 ### Category
