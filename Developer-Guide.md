@@ -27,20 +27,32 @@ Remember, it's real pain to rename a tool after other people started using it.
 Houdini 12 introduced namespace and versioning support in asset names. To take advantage of this,
 operators should be named in the following manner:
 
-* operator name: `qLib`::`<long_name_ql>`::`<interface revision>`
+* operator name: `qLib`::`<long_name_ql>`::`<interface version>`
 
-...where the recommended initial interface revision is `1`. Note that the interface revision is NOT
-the same as the operator version and usually there is no need to increment it at all. *Do NOT increment
-the interface revision number unless you are building an entirely new implementation with a new interface.*
+...where the recommended initial interface version is `1`.
+
+#### interface version notes
+
+*Do NOT increment the interface version number unless you are building an entirely new implementation with a new interface.*
+
+Don't increment if you're...
+
+* adding a new parameter. Choose a default value for the parameter so the asset gives the exact same results as if the parameter wouldn't exist. (This way you'll be able to reopen old scenes without a problem.)
+* fixing a bug. We don't tolerate long-standing bugs "becoming" features. Just fix it.
+* doing significant internal changes? (e.g. heavy optimizations) Make sure the new stuff produces the _exact_ same thing for the same parameter sets. Build test cases (also re-check with production scenes, if possible).
 
 The interface version number should be changed (incremented) _only_ if...
 
-* the asset's internals changed so drastically that it returns entirely different results with
-the same settings
+* the asset's internals changed in a way that it returns different results with the same parameter settings
 * the asset's parameter interface changed so much that it's not backwards-compatible with the
 last version (this usually implies major internal changes, too)
 
 In other words, this is the case when an asset that has two interface versions are actually _two different assets_ that happen to share the same basic name and do the same thing, but in a completely different way.
+
+These rules apply slightly differently for asset classes:
+* *base* assets: all backwards-compatibility rules are strictly observed
+* *future* assets: all rules are observed, but there's room for minor changes after due consideration
+* *experimental*: "anything goes" while an asset is in the experimental stage
 
 
 ### Asset Internals
