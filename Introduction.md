@@ -19,11 +19,12 @@ reusable tool building and problem solving in general.
 
 Some highlights of what to expect in qLib:
 
-* Generation and manipulation of geometry attributes
+* Generation, manipulation and visualization of geometry attributes and groups
  * Scalars and direction vectors
  * Build attributes using rules (Attrib Builder) or volumetric shapes (Attrib Shape)
  * Get topology details to attributes (connected edges, etc.)
  * Modify attributes with various methods (remapping, direction reorientation, etc.)
+ * Visualize attributes (scalars and vectors) and groups (point- and primitive-groups)
  * (...)
 * Boundary geometry generation and manipulation
  * Determine boundaries of animated geometry
@@ -43,14 +44,19 @@ Some highlights of what to expect in qLib:
 * Other ways of generate and manipulate geometry
  * (...)
 * Workflow-related tools
- * Waypoint SOP (a FileCache SOP variant with important improvements)
+ * Waypoint SOP: a FileCache SOP variant with important additions
+   * Quick setup with many presets for various filename components (folder, name, extension, etc)
+   * When the node is deleted, it can clean up after itself by deleting the files on disk (optional)
+   * Easy-to-setup saving of sub-frames
+   * Options for building ROP networks to run multiple Waypoints in proper order!
  * Shot qL (OBJ): a single operator for storing all shot-related information (frame ranges, etc.)
  * Shot Builder (OBJ): for automatically importing many Alembic files into the scene
  * Environment qL (OBJ): automatic and manual setup of variables, etc.
  * (...)
 * A large collection of gallery items (node and subnet presets)
  * Lots of various stuff that is very useful but would be too inflexible to use as assets
-* Shelf
+* Shelf tools
+ * 
 
 
 In rough order of reliability and backward-compatibility:
