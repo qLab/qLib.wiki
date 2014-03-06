@@ -45,10 +45,10 @@ Some highlights of what to expect in qLib:
  * (...)
 * Workflow-related tools
  * Waypoint SOP: a FileCache SOP variant with important additions
-   * Quick setup with many presets for various filename components (folder, name, extension, etc)
-   * When the node is deleted, it can clean up after itself by deleting the files on disk (optional)
-   * Easy-to-setup saving of sub-frames
-   * Options for building ROP networks to run multiple Waypoints in proper order!
+   - Quick setup with many presets for various filename components (folder, name, extension, etc)
+   - When the node is deleted, it can clean up after itself by deleting the files on disk (optional)
+   - Easy-to-setup saving of sub-frames
+   - Options for building ROP networks to run multiple Waypoints in proper order!
  * Shot qL (OBJ): a single operator for storing all shot-related information (frame ranges, etc.)
  * Shot Builder (OBJ): for automatically importing many Alembic files into the scene
  * Environment qL (OBJ): automatic and manual setup of variables, etc.
