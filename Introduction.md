@@ -17,6 +17,18 @@ reusable tool building and problem solving in general.
 
 ### Summary
 
+What kind of assets are in qLib in particular:
+* Geometry attributes generation (scalars and direction vectors: Attrib Shape, Attrib Builder, Vector, etc.)
+* Boundary geometry generation (bounds of animated geometry, camera frustrum, camera plane, etc.)
+* A complete deformer suite, implemented through a common deformer framework (bend, twist, etc.)
+* Other deformers (deform by surface, by pointcloud, path deform)
+* Fast, multithreaded versions of certain original Houdini nodes (Ray, Scatter, etc.)
+* Improved or "convenience" versions of certain Houdini operators (Timeblend, Peak, PointJitter, etc.)
+* Workflow-related tools (Waypoint, etc.)
+* Visualization tools (Attrib Visualizer, Group Visualizer, etc.)
+* A large collection of gallery items (node and subnet presets)
+
+
 In rough order of reliability and backward-compatibility:
 
 * **base**:
