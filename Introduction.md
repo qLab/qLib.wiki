@@ -27,7 +27,7 @@ Some highlights of what to expect in qLib:
  * (...)
 * Boundary geometry generation and manipulation
  * Determine boundaries of animated geometry
- * Camera-related geometry: camera frustrum, camera plane
+ * Camera-related geometry: camera frustrum, camera plane (with from/to persp projection)
  * Clip geometry outside frustrum; keep all geometry within specified bounds; etc.
  * (...)
 * A complete deformer suite, implemented through a common deformer framework
@@ -40,6 +40,8 @@ Some highlights of what to expect in qLib:
  * Multithreaded, very fast variants (Ray qL SOP, Scatter qL SOP)
  * Improved ("convenience") variants of original OPs (TimeBlend, Peak, PointJitter, etc.)
  * (...)
+* Other ways of generate and manipulate geometry
+ * (...)
 * Workflow-related tools
  * Waypoint SOP (a FileCache SOP variant with important improvements)
  * Shot qL (OBJ): a single operator for storing all shot-related information (frame ranges, etc.)
@@ -48,6 +50,7 @@ Some highlights of what to expect in qLib:
  * (...)
 * A large collection of gallery items (node and subnet presets)
  * Lots of various stuff that is very useful but would be too inflexible to use as assets
+* Shelf
 
 
 In rough order of reliability and backward-compatibility:
