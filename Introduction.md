@@ -17,17 +17,37 @@ reusable tool building and problem solving in general.
 
 ### Summary
 
-What kind of assets are in qLib in particular:
-* Geometry attributes generation (Attrib Shape, Attrib Builder, Vector, etc.)
+Some highlights of what to expect in qLib:
+
+* Generation and manipulation of geometry attributes
  * Scalars and direction vectors
-* Boundary geometry generation (bounds of animated geometry, camera frustrum, camera plane, etc.)
-* A complete deformer suite, implemented through a common deformer framework (bend, twist, etc.)
-* Other deformers (deform by surface, by pointcloud, path deform)
-* Fast, multithreaded versions of certain original Houdini nodes (Ray, Scatter, etc.)
-* Improved or "convenience" versions of certain Houdini operators (Timeblend, Peak, PointJitter, etc.)
-* Workflow-related tools (Waypoint, etc.)
-* Visualization tools (Attrib Visualizer, Group Visualizer, etc.)
+ * Build attributes using rules (Attrib Builder) or volumetric shapes (Attrib Shape)
+ * Get topology details to attributes (connected edges, etc.)
+ * Modify attributes with various methods (remapping, direction reorientation, etc.)
+ * (...)
+* Boundary geometry generation and manipulation
+ * Determine boundaries of animated geometry
+ * Camera-related geometry: camera frustrum, camera plane
+ * Clip geometry outside frustrum; keep all geometry within specified bounds; etc.
+ * (...)
+* A complete deformer suite, implemented through a common deformer framework
+ * The most common deformer types are available: Bend, Taper, Twist, Bias, etc.
+ * Common framework provides standardized parameters, sophisticated placement controls, etc.
+ * Even some default Houdini deformers are reimplemented using the framework
+ * Additional "non-standard" deformers (deform by NURBS surface, point cloud, motion path, etc.)
+ * (...)
+* Re-implemented versions of certain original Houdini operators
+ * Multithreaded, very fast variants (Ray qL SOP, Scatter qL SOP)
+ * Improved ("convenience") variants of original OPs (TimeBlend, Peak, PointJitter, etc.)
+ * (...)
+* Workflow-related tools
+ * Waypoint SOP (a FileCache SOP variant with important improvements)
+ * Shot qL (OBJ): a single operator for storing all shot-related information (frame ranges, etc.)
+ * Shot Builder (OBJ): for automatically importing many Alembic files into the scene
+ * Environment qL (OBJ): automatic and manual setup of variables, etc.
+ * (...)
 * A large collection of gallery items (node and subnet presets)
+ * Lots of various stuff that is very useful but would be too inflexible to use as assets
 
 
 In rough order of reliability and backward-compatibility:
