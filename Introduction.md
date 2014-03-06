@@ -18,7 +18,8 @@ reusable tool building and problem solving in general.
 ### Summary
 
 What kind of assets are in qLib in particular:
-* Geometry attributes generation (scalars and direction vectors: Attrib Shape, Attrib Builder, Vector, etc.)
+* Geometry attributes generation (Attrib Shape, Attrib Builder, Vector, etc.)
+ * Scalars and direction vectors
 * Boundary geometry generation (bounds of animated geometry, camera frustrum, camera plane, etc.)
 * A complete deformer suite, implemented through a common deformer framework (bend, twist, etc.)
 * Other deformers (deform by surface, by pointcloud, path deform)
