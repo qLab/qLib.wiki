@@ -60,7 +60,7 @@ Some highlights of what to expect in qLib:
 
 
 
-### In rough order of reliability and backward-compatibility
+### Reliability and backward-compatibility
 
 * **base**:
  - General-purpose tools, similar to native Houdini OPs (smaller building block-style)
