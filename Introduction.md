@@ -66,10 +66,6 @@ Some highlights of what to expect in qLib:
  - General-purpose tools, similar to native Houdini OPs (smaller building block-style)
  - Tested extensively in productions, interoperate well with other OPs, has good usability, bugs ironed out
  - *Considered final in terms of both function and parameters.* Neither will change (except for bug fixes) to provide 100% backward compatibility, which considered to be a key factor.
-* **spec**:
- - Tools useful for certain, *spec*-ific situations (as opposed to general-purpose, see above)
- - Might be a bit more monolithic in nature than the other, regular tools
- - Backward-compatible (but with not as much emphasis as the base section)
 * **future**:
  - Tools that are in the progress of being developed and tested until they reach their mature form
  - Functionality and UI might slightly change (but with a good chance of being backward-compatible already)
@@ -85,9 +81,7 @@ Some highlights of what to expect in qLib:
 
 The library consists of two main sections. The **base** section provides general tools with similar purpose that of Houdini's native operators. These eliminate the need of recreating common setups time after time. These tools are designed to work together with each other and with Houdini's native toolset seamlessly. In the base section we are trying to create small and simple, interoperable tools, instead of complicated and/or monolithic assets.
 
-In contrast the **spec** section contains tools that we found useful only in certain situations. It's a good idea to run through these, just to have the basic idea how they can be of use, or how they can save you some time.
-
-In addition to these two _main_ sections there are three _helper_ sections that can contain assets before and after they are appropriate to be in one of the two main sections. Prototypes and idea sketches are placed into the **experimental** section. If it is agreed that an asset is indeed useful, it's moved into the **future** section. Once the implementation feels mature and the interface is stable enough, we move the asset into one of the _main_ sections.
+Prototypes and idea sketches are placed into the **experimental** section. If it is agreed that an asset is indeed useful, it's moved into the **future** section. Once the implementation feels mature and the interface is stable enough, we move the asset into one of the _main_ sections.
 
 If it turns out that there is no need for a tool anymore it gets _buried_ in the **graveyard** section. We keep them there until next release.
 
