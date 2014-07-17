@@ -59,7 +59,8 @@ Some highlights of what to expect in qLib:
  * A small but very useful set of shelf tool items
 
 
-In rough order of reliability and backward-compatibility:
+
+### In rough order of reliability and backward-compatibility
 
 * **base**:
  - General-purpose tools, similar to native Houdini OPs (smaller building block-style)
