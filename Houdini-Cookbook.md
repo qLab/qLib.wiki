@@ -14,6 +14,7 @@ The `hconfig` shell command can be used to get all the relevant information --
 
 To get a single text file with all variables' help text, use the following command line:
 
-`hconfig -a | awk { print "hconfig -H " $1 }` \| bash > houdini_variables_docs.txt`
+`hconfig -a | awk '{ print "hconfig -H " }' | bash > houdini_variables_docs.txt`
+
 
 
