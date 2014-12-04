@@ -6,9 +6,13 @@ You can download the library from the project's
 [website](http://qlab.github.com/qLib) as a zip file or as a tarball, or you can simply
 clone the repository with Git.
 
-## Contents
+## Operator help cards
 
-[Help Cards](https://rawgit.com/wiki/qLab/qLib/help_cards/index.html)
+[Operator Help Cards](https://rawgit.com/wiki/qLab/qLib/help_cards/index.html)
+(last updated: 2012-dec-04)
+
+
+## Contents
 
 0. [[Introduction]]
  - [Sections](https://github.com/qLab/qLib/wiki/Introduction#wiki-sections)
