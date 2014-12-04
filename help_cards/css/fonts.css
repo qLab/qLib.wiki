@@ -1,0 +1,8 @@
+@font-face { 
+    font-family: 'WebSymbolsRegular';
+    src: url('../fonts/WebSymbols/websymbols-regular-webfont.eot');
+    src: url('../fonts/WebSymbols/websymbols-regular-webfont.eot?#iefix') format('embedded-opentype'),
+         url('../fonts/WebSymbols/websymbols-regular-webfont.woff') format('woff'),
+         url('../fonts/WebSymbols/websymbols-regular-webfont.ttf') format('truetype'),
+         url('../fonts/WebSymbols/websymbols-regular-webfont.svg#WebSymbolsRegular') format('svg');
+}
