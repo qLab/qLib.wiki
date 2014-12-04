@@ -1,0 +1,30 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Ground Plane qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/DOP/groundplane.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/DOP/groundplane.png")'>Ground Plane qL<span class="posttitle"> particle node</span></h1></div> </div><div id="container"><div id="content"><p><strong>Version 0.0.1</strong>
+</p><p class="summary">An infinite collision ground plane.</p><p>This POP implements a collision plane of infinite dimensions perpendicular to the world positive Y axis.
+</p><p>Unlike the <a href="../../pop/limit">Limit</a> and <a href="../../pop/collision">Collision</a> POP nodes, this operator doesn’t require any accuracy settings,
+and <em>no</em> particles will be leaking below the ground plane.
+</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="activation">Activation
+ </td><td class="dd "><p>Turns this node on and off. The node is only active if this value is greater than 0. This is useful to control the effect of this node with an expression.
+</p><p>Note that this is activation of the node as a whole. You can’t use this parameter to deactivate the node for certain particles.
+</p> </td></tr><tr class="defn"><td class="dt " id="source_group">Source Group
+ </td><td class="dd "><p>Only affect a group of points out of all the points in the input.
+</p> </td></tr><tr class="defn"><td class="dt " id="collision_group">Collision Group
+ </td><td class="dd "><p>Add particles to this group that were currently collided.
+</p> </td></tr><tr class="defn"><td class="dt " id="preserve_group">Preserve Group
+ </td><td class="dd "><p>Append to the contents of the collision group instead of replacing it.
+</p><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>This function is not yet implemented properly.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="height">Height
+ </td><td class="dd "><p>Height of the collision plane in world space.
+The plane is always perpendicular to the world Y axis.
+</p> </td></tr><tr class="defn"><td class="dt " id="gain_tangent">Gain Tangent
+ </td><td class="dd "><p>Energy loss tangent to collision.
+</p> </td></tr><tr class="defn"><td class="dt " id="gain_normal">Gain Normal
+ </td><td class="dd "><p>Energy loss normal to collision.
+</p> </td></tr></table></div><div id="Release_Notes" class="section"><h2 class="section">Release Notes</h2><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>First prototype.
+</p><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>The <code>Preserve Group</code> function does not work.
+</p> </div></div><table class="dl"><tr class="defn"><td class="dt ">TODO
+ </td><td class="dd "><ul><li><p>fix/implement Preserve Group properly
+</p></li><li><p>freeze particles below a minimum velocity (to get rid of jittering of almost-stopped particles)
+</p></li></ul> </td></tr></table> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#Release_Notes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../pop/limit">Limit</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../pop/collision">Collision</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../dop/groundplane">Ground Plane</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

@@ -1,0 +1,116 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Distribute qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/VOP/neighbourcount.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/VOP/neighbourcount.png")'>Distribute qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 2</strong>
+</p><p class="summary">Distribute (relax) points in space so they will keep given distances between each other.</p><p>This node considers each point to be a sphere with a given radius, and arranges them so
+they wouldn’t intersect.
+</p><p><span class=""><img src="distribute_ql-2/distribute_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Distribution of points on a plane, based on a per-point random </em><code>pscale</code><em> attribute.</em>
+<em>(The values are generated with an</em> <a href="/nodes/sop/qLib::attrib_builder_ql::1">Attrib Builder qL SOP</a><em>,</em>
+<em>and visualized as circles using an </em><a href="/nodes/sop/qLib::attr_visualize_ql::1">Attr Visualize qL SOP</a><em>.)</em>
+</p></li></ul><div id="Inputs" class="section"><h2 class="section">Inputs</h2><table class="dl"><tr class="defn"><td class="dt ">Points to Distribute
+ </td><td class="dd "><p>Points to be distributed (relaxed).
+</p> </td></tr><tr class="defn"><td class="dt ">Projection Geometry (optional)
+ </td><td class="dd "><p>An optional (polygonal) geometry to project the points back onto during relaxation.
+There are several ways to reduce the expense of this operation (see <em>Ray Every N-th</em>
+or <em>Keep Inside</em> below.)
+</p> </td></tr><tr class="defn"><td class="dt ">Projection SDF (optional)
+ </td><td class="dd "><p>This is for a manually-built SDF field for <em>Keep Inside</em> (see below).
+</p><p>Although the function can build an SDF for itself for straightforward cases,
+this input might come in handy when dealing with a more complex projection surface.
+</p> </td></tr></table></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Point Group
+ </td><td class="dd "><p>Points to distribute.
+</p> </td></tr><tr class="defn"><td class="dt ">Envelope
+ </td><td class="dd "><p>Overall effect on all points.
+Blends between the original and the end result.
+</p> </td></tr><tr class="defn"><td class="dt ">Weight Name
+ </td><td class="dd "><p>Name of the weighting attribute for the effect (per-point float).
+</p> </td></tr><tr class="defn"><td class="dt ">Inverse
+ </td><td class="dd "><p>Use the inverse of weighting attribute values.
+</p> </td></tr><tr class="defn"><td class="dt ">Radius Attribute
+ </td><td class="dd "><p>Name of the attribute that represents the radius values of each point.
+</p><p>If this is disabled (or the attribute doesn’t exist), the other radius
+settings will be used (see below).
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This per-point attribute always takes precedence over the other radius
+settings, so if either <em>Radius</em> or <em>Radius Factor</em> is to be used,
+this parameter has to be switched off.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Radius Mult %
+ </td><td class="dd "><p>A multiplier on <em>Radius Attribute</em> values.
+</p> </td></tr><tr class="defn"><td class="dt ">Radius
+ </td><td class="dd "><p>An uniform point radius, in case the <em>Radius Attribute</em> doesn’t exist (or disabled).
+</p> </td></tr><tr class="defn"><td class="dt ">Radius Factor
+ </td><td class="dd "><p>If enabled, an automatic radius is calculated for a roughly-optimal point distribution.
+The <em>Radius Factor</em> is a multiplier on this calculated radius.
+</p><p>The radius is calculated based on the number of points
+and the overall surface area of the projection geometry (2nd input).
+</p> </td></tr><tr class="defn"><td class="dt ">Iterations
+ </td><td class="dd "><p>Number of iterations. Higher values give more regular distributions but longer calculation times.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Keep increasing this gradually until you reach the desired result.
+</p><p>You can try to keep increasing the radius instead, which can also improve results and much faster
+(especially with many points).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Max Neighbours
+ </td><td class="dd "><p>The maximum number of nearby points that influences the new position of a point during each iteration.
+</p> </td></tr><tr class="defn"><td class="dt ">Grow Radii Gradually
+ </td><td class="dd "><p>Gradually increase point radii at each iteration.
+This might help points to get to otherwise unreachable locations
+(and an overall smoother distribution).
+</p> </td></tr><tr class="defn"><td class="dt ">Project Back on Geometry
+ </td><td class="dd "><p>Projects (“rays”) points back to the geometry connected to the second input.
+</p> </td></tr><tr class="defn"><td class="dt ">Project Every Nth
+ </td><td class="dd "><p>Only project every <em>n</em>-th iteration and the last one.
+</p><p>Regardless of this value, the last iteration will
+always be projected back.
+</p> </td></tr><tr class="defn"><td class="dt ">Ray Intersection Normal
+ </td><td class="dd "><p>Have points inherit the geometry normals of the ray surface.
+</p> </td></tr><tr class="defn"><td class="dt ">Ray Group
+ </td><td class="dd "><p>Group of points to project back on the surface.
+</p> </td></tr><tr class="defn"><td class="dt ">Keep Inside
+ </td><td class="dd "><p>Points that are on the ray surface (or within the ray geometry)
+will not be projected back further.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This provides way faster surface projection, but it requires
+either a “watertight” enclosed geometry (for SDF generation),
+or an equivalent SDF field in the 3rd input.
+</p><p>It can also be slightly less accurate than projecting all points
+(depending on the SDF resolution and quality).
+</p> </div></div><table class="dl"><tr class="defn"><td class="dt ">SDF Div. Size
+ </td><td class="dd "><p>Division (voxel) size of the generated SDF.
+</p><p>(An SDF field is automatically generated if <em>Keep Inside</em>
+is enabled and no SDF specified in the 3rd input.
+It is built using a <a href="../../sop/vdbfrompolygons">VDB From Polygons</a> node.)
+</p> </td></tr></table> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Ray Every N-th and Keep Inside don’t behave well together, look into it
+</p></li><li><p>Further clean up of UI (especially radius attrib vs const radius)
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 2</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-11-25
+ </td><td class="dd "><ul><li><p>Now uses a VDB SDF internally (if needed)
+</p></li><li><p>More verbose parameter names, more elaborate help
+</p></li><li><p>Various minor UI enhancements
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-11-23
+ </td><td class="dd "><ul><li><p>Bug fix: 3rd (SDF) input wasn’t used internally. Fixed.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-03-14
+ </td><td class="dd "><ul><li><p>Added <em>Radius Mult %</em> parameter
+</p></li><li><p>Added image to help card
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-12-23
+ </td><td class="dd "><ul><li><p>Replaced internal distribution code into a VEX snippet
+</p></li><li><p>Added <em>Radius Attribute</em> parameter (allows other attributes than <code>pscale</code>)
+</p></li></ul><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>All point placement behaviour should be <em>exactly</em> the same as with
+the previous version. (The version bump is just a precaution.)
+</p> </div></div> </td></tr></table><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2013-12-23
+ </td><td class="dd "><ul><li><p>Added standard deformer weighting parameters
+</p></li><li><p>Minor internal cleanups (another try of getting (rid of) N right...)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-03-07 (gadfly16)
+ </td><td class="dd "><p>Basic support of distributing inside a boundary surface added.
+</p> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.1.4
+ </td><td class="dd "><p>Bug fix: normals were zeroed out even if shouldn’t have been. Fixed.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.3
+ </td><td class="dd "><p>Point Group added. Caculate Radius added. Ray Every Nth added.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.2
+ </td><td class="dd "><p>Ray Goup parameter added. Linked back Ray Intersection Normal.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.1
+ </td><td class="dd "><p>Exposed the Point Intersection Normal parameter of the Ray SOP. It’s label is Ray Intersection Normal for
+clarity.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.0
+ </td><td class="dd "><p>Initial release. While it’s really not ready, it’s usable.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Inputs">Inputs</a></strong></li><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::scatter_ql::1">Scatter qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/scatter">Scatter</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::ray_ql::1">Ray qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/ray">Ray</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/vdbfrompolygons">VDB From Polygons</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

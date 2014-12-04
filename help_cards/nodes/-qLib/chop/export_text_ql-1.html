@@ -1,0 +1,29 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Export Text qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/BUTTONS/increase_indent.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/BUTTONS/increase_indent.png")'>Export Text qL<span class="posttitle"> CHOP node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Generates a simple formatted text output of the current channel names and values.</p><p>This operator builds a text page from all channels. The page will contain all channel
+names, as well as their values at the current frame.
+</p><p>This text is stored in a multi-line string parameter on the node.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>By connecting the <em>Channels as Text</em> string parameter to a Font (SOP or COP2) node,
+an “on-screen display” can be built to show certain parameter names and their values.
+</p> </div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="search_replace">Search, Replace
+ </td><td class="dd "><p>If enabled, a text search/replace is applied to each channel name before adding them
+to the output text page.
+</p> </td></tr><tr class="defn"><td class="dt " id="separator">Separator
+ </td><td class="dd "><p>A single character to be used as separator between channel names and their values.
+</p> </td></tr><tr class="defn"><td class="dt " id="digits">Digits
+ </td><td class="dd "><p>Number of digits, for...
+</p><table class="defntable"><tr class="defn"><td class="dt " id="all">All
+ </td><td class="dd "><p>The full width of numeric values (measured in characters,
+including the negative <code>-</code> and fraction <code>.</code> symbols).
+</p> </td></tr><tr class="defn"><td class="dt " id="fractional">Fractional
+ </td><td class="dd "><p>The number of digits for the fractional parts of numbers.
+</p> </td></tr><tr class="defn"><td class="dt " id="padding">Padding
+ </td><td class="dd "><p>Number of additional separator characters between channel name and value.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="channels_as_text">Channels as Text
+ </td><td class="dd "><p>This multi-line string parameter contains the generated text output.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This parameter can be directly connected to a Font (SOP or COP2) node.
+</p> </div></div> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-01-04
+ </td><td class="dd "><p>First version (experimental).
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/font">Font (Surface node)</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../cop2/font">Font (Compositing node)</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

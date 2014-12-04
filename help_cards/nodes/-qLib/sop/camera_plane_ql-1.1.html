@@ -1,0 +1,108 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Camera Plane qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/COP2/frontface.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/COP2/frontface.png")'>Camera Plane qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Builds a exact geometric representation of a camera view plane at a specified distance.</p><p>This SOP creates a grid that represents the camera viewing plane, with all the relevant
+camera settings considered.
+</p><p>The geometry will be aligned to the viewing plane of the camera, and resized according to
+the various camera viewing settings (aspect ratio, focal/aperture, screen window and cropping).
+</p><p>Texture display is supported, with additional frame timing controls for image sequences.
+</p><p><span class=""><img src="camera_plane_ql-1/camera_plane_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>A generated camera plane, with the default texture applied.</em>
+</p></li></ul><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>The fastest way of creating a camera plane is to use the
+<a href="/nodes/obj/qLib::camera_plane_ql::1">Camera Plane OBJ</a>
+operator (which is the OBJ-level wrapper for this node).
+</p> </div></div><div class="heading" id="idm1085023216"><h2>Attributes</h2><div class="headingcontent"><p>The resulting plane has several attributes that can be helpful later:
+</p><table class="dl"><tr class="defn"><td class="dt ">rest
+ </td><td class="dd "><p>contains the positions of the base grid, the full uncropped grid one unit distance from the camera.
+This is always in camera space.
+</p> </td></tr><tr class="defn"><td class="dt ">uv
+ </td><td class="dd "><p>the UV coordinates of the plane (cropped accordingly, if a crop is applied).
+</p> </td></tr><tr class="defn"><td class="dt ">N
+ </td><td class="dd "><p>points away from the camera origin, so <em>it can be used to project the camera plane</em> to some other geometry
+(since it’s a perspective projection, it will always look like a rectangular grid from the camera view).
+</p> </td></tr></table> </div></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Camera
+ </td><td class="dd "><p>The camera that the plane belongs to.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>The default expression specifies the OBJ-parent of the current geometry.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Space
+ </td><td class="dd "><p>The coordinate space the plane is generated into.
+</p><table class="dl"><tr class="defn"><td class="dt ">Object Space
+ </td><td class="dd "><p>The plane will assume the transformations of the camera, ending up the expected object (world) space
+position.
+</p> </td></tr><tr class="defn"><td class="dt ">Camera Space
+ </td><td class="dd "><p>The plane will be generated in camera local space (it will <em>not</em> contain any transformations from the
+camera).
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>The simplest way of getting the plane in place is to parent its geometry container object
+to the camera.
+</p> </div></div> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Plane Distance
+ </td><td class="dd "><p>The distance of the plane from the camera.
+</p> </td></tr><tr class="defn"><td class="dt ">Overscan X/Y
+ </td><td class="dd "><p>Scale factor in screen space
+(to provide some off-screen margin, if necessary).
+</p> </td></tr><tr class="defn"><td class="dt ">Show Guide
+ </td><td class="dd "><p>Display the camera as guide geometry.
+</p> </td></tr><tr class="defn"><td class="dt ">Shading
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Export UV
+ </td><td class="dd "><p>Generate UV coordinates.
+</p> </td></tr><tr class="defn"><td class="dt ">Apply Material
+ </td><td class="dd "><p>Applies a basic constant material.
+</p> </td></tr><tr class="defn"><td class="dt ">Material Mode
+ </td><td class="dd "><p>A constant color or a texture file.
+</p> </td></tr><tr class="defn"><td class="dt ">Tint
+ </td><td class="dd "><p>Value of the constant color. Texture files gets multiplied by this value. The fourth
+value is used as the opacity value.
+</p> </td></tr><tr class="defn"><td class="dt ">Texture
+ </td><td class="dd "><p>Name of the texture file.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>When importing an image sequence, the sequence range will be automatically detected.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Sequence Range
+ </td><td class="dd "><p>Specifies the first and last frame of the sequence
+(if the specified texture <em>is</em> an image sequence).
+</p><table class="dl"><tr class="defn"><td class="dt ">Clamp
+ </td><td class="dd "><p>If enabled, the first/last frame of the sequence will be held outside the range.
+(Otherwise an empty texture name is returned for out-of-range frames.)
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Start at
+ </td><td class="dd "><p>The first frame of the sequence will appear at this specified frame.
+</p> </td></tr><tr class="defn"><td class="dt ">Current Frame, Current Texture
+ </td><td class="dd "><p>These <em>read-only fields</em> display the frame number and filename that will be displayed
+for the current frame.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Geometry
+ </td><td class="dd "><p>See the <a href="../../sop/grid">Grid SOP documentation</a> for parameter descriptions.
+</p> </td></tr><tr class="defn"><td class="dt ">Cropping
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Use Camera Crop
+ </td><td class="dd "><p>Use the corresponding camera’s crop settings to crop the plane.
+</p> </td></tr><tr class="defn"><td class="dt ">Crop Left/Right/Bottom/Top
+ </td><td class="dd "><p>Crop settings if 'Use Camera Crop' not active.
+</p> </td></tr></table> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-07-12
+ </td><td class="dd "><ul><li><p>a bit better internal error checkings
+</p></li><li><p>support for embedding into the same OBJ-level asset
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-07-09
+ </td><td class="dd "><p>Additional convenience functionality for image sequences:
+</p><ul><li><p>frame offset parameter (but in a more intuitive fashion)
+</p></li><li><p>on-disk sequence frame range can be specified (and auto-detected on load)
+</p></li><li><p>sequence clamping
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-06-20
+ </td><td class="dd "><p>Added presets for plane distance parameter.
+</p> </td></tr><tr class="defn"><td class="dt ">2014-03-22
+ </td><td class="dd "><p>Fixed camera path parameter type (operator path instead of pattern).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-11-28
+ </td><td class="dd "><p>The default shader fixed. Textures are displayed in the viewport correctly and it uses Tint’s
+fourth value as an opacity multiplier. Now the shader works almost identical with all major
+shading engines (OGL, MP, RT, PBR).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-08-24
+ </td><td class="dd "><p>Minor changes.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-08-18
+ </td><td class="dd "><ul><li><p>Added <code>Show Guide</code> parameter (to display the view camera as guide geometry)
+</p></li><li><p>Added <code>OpenGL Alpha</code> parameter
+</p></li></ul> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.4
+ </td><td class="dd "><ul><li><p>Added constant-color material mode.
+</p></li><li><p>Fix: material works as expected with the PBR engine.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Version 0.0.3
+ </td><td class="dd "><p>The <code>Screen Window X/Y</code> camera parameters are now supported; 
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.0.2
+ </td><td class="dd "><p>Fixed minor interface bug, and removed OpenGL lighting from the mareial.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="miniheading"><a href="#idm1085023216">Attributes</a></li><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../obj/cam">Camera</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::camera_frustrum_ql::1">Camera Frusrum qL</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

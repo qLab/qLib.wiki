@@ -1,0 +1,170 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Environment qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/NETWORKS/root.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/NETWORKS/root.png")'>Environment qL<span class="posttitle"> object</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Sets environment variables defined in environment scripts and loads OTLs accordingly.</p><div id="Introduction" class="section"><h2 class="section">Introduction</h2><p>The <strong>Environment qL</strong> operator provides a simple but powerful method to set up
+environment variables for your scenes. It also provides a flexible way to load
+the assets needed by your scene.
+</p><p>The operator runs python scripts (called <em>env scripts</em>). It looks for such scripts
+by starting at current hip file directory, then traveling upwards in the
+folder hierarchy.
+</p><p>The whole point of the <strong>Environment qL</strong> operator is to provide an easy way to define
+your environment in a hierarchical and/or programmatic way. For example you can
+define site defaults in a <em>site envrionment</em> script, which can be overridden at
+the job level, which can be overriden again at the scene and/or at the shot level.
+</p><p>The operator even provides you the opportunity to override parameters on the asset
+interface (temporarily or permanently).
+</p><p>Moreover, since the env scripts are actually written in python, you can do
+whatever you can do with python: process file paths, run other scripts, create files
+or directories, or even connect to a database, etc.
+</p><div class="heading" id="idm1084316032"><h3>Building the Environment</h3><div class="headingcontent"><table class="dl"><tr class="defn"><td class="dt ">1.
+ </td><td class="dd "><p>First the operator builds a list of environment scripts by looking for files
+matching the pattern specified in the <em>Env File Pattern</em> parameter. It starts
+in your <code>$HIP</code> directory and then it travels up to its parent directories up to the
+root of the filesystem.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>You can have directory names in the <em>Env File Pattern</em> parameter like
+'.env/*.py' if you prefer to put the environment scripts in a subdirectory.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">2.
+ </td><td class="dd "><p>Next, the scripts are run in a top-down order (script(s) closest to the file system
+hierarchy root are run first – script(s) in the <code>$HIP</code> folder are run last.)
+</p><p>If a <em>site environment script</em> is specified in the <em>Site Env File</em> parameter,
+it will always be the first to be run.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>All the scripts are executed in the same local namespace, so variables and
+other objects (i.e. functions and classes) defined at 'higher' level scripts can
+be referenced and reassigned in 'lower' level ones.
+(Almost like if it was one single script.)
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">3.
+ </td><td class="dd "><p>Finally, script-defined variables with <strong>ALL UPPERCASE</strong> names get exported
+to the Houdini environment and also listed in the <em>Variables</em> tab in the parameter
+interface.
+</p> </td></tr></table><p>(The env building method is designed to be application-independent,
+so the same env scripts could be used from other apps with a Pyton API.)
+</p> </div></div><div class="heading" id="idm1084898832"><h3>Env Script Variables</h3><div class="headingcontent"><p>The following variables are available in all environment scripts:
+</p><table class="dl"><tr class="defn"><td class="dt ">HIP
+ </td><td class="dd "><p>Path of the current scene file.
+(Usually the same as the <code>$HIP</code> environment variable.)
+</p> </td></tr><tr class="defn"><td class="dt ">HIPNAME
+ </td><td class="dd "><p>The name of the Houdini scene.
+</p> </td></tr><tr class="defn"><td class="dt ">JOB
+ </td><td class="dd "><p>Value of the <code>$JOB</code> environment variable.
+</p> </td></tr><tr class="defn"><td class="dt ">ENV_SCRIPT_PATH
+ </td><td class="dd "><p>Path of the current env script.
+</p> </td></tr><tr class="defn"><td class="dt ">ENV_SCRIPT_NAME
+ </td><td class="dd "><p>Name of the current env script.
+</p> </td></tr><tr class="defn"><td class="dt ">ENV_SCRIPTS
+ </td><td class="dd "><p>A dictionary of the scanned environment scripts in which the <em>key</em> is the name of
+the script while the <em>value</em> is the path to that script. While <strong>ENV_SCRIPT_PATH</strong> and
+<strong>ENV_SCRIPT_NAME</strong> is only available at the moment when the given script is running,
+this dictionary is available in the first env script that gets executed. So for
+example you can put the line
+</p><pre class="highlight">JOB=ENV_SCRIPTS["job_env.py"]</pre><p>into your site environment script to indicate the you want the <code>$JOB</code>
+environment variable point to the directory where the 'job_env.py' file have been
+found.
+</p><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>Since <em>keys</em> are unique in a dictionary, and we didn’t want to overcomplicate
+things, there could be only one instance of a given filename in <code>ENV_SCRIPTS</code>.
+The rule is that the file higher in the filesystem hierarchy is the one that
+can be found in the dictionary.
+</p> </div></div> </td></tr></table><p>The operator exports the global variables of the asset’s python module so it
+provides access to the <code>hou</code> module and the scene itself.
+</p><p>(Although this might be convenient, calling Houdini functions from env scripts
+break their application-independence.)
+</p> </div></div><div class="heading" id="idm1086705344"><h3>Special (Output) Variables</h3><div class="headingcontent"><p>There are several special variables available that provide additional functionality.
+</p><table class="dl"><tr class="defn"><td class="dt ">MAPPINGS
+ </td><td class="dd "><p>You can define a dictionary called <code>MAPPINGS</code> that let the operator translate
+drive letters to UNC paths. For example
+</p><pre class="highlight">
+MAPPINGS = {
+        "x:": "//server/x",
+        "l:": "//library/l",
+        } </pre><p>will translate <code>x:</code> to <code>//server/x</code> and <code>l:</code> to <code>//library/l</code>.
+</p> </td></tr><tr class="defn"><td class="dt ">ENV_VAR_ORDER
+ </td><td class="dd "><p>With this variable you can determine the display order of the variables coming
+from the scripts. For example
+</p><pre class="highlight">
+ENV_VAR_ORDER = [
+        'JOB',
+        'SCENE',
+        'SCENE_NAME',
+        ] </pre><p>will cause <code>JOB</code> to be displayed first in the variable list if defined, followed
+by <code>SCENE</code> and <code>SCENE_NAME</code>. Any other variables that defined by the scripts will
+follow these in an arbitrary order.
+</p> </td></tr><tr class="defn"><td class="dt ">OTL_PATTERN
+ </td><td class="dd "><p>A comma separated list of file patterns. The files mathcing the patterns will be
+imported as asset libraries. For example
+</p><pre class="highlight">
+OTL_PATTERN = JOB + '/Asset/*/Otl/*.otl" </pre><p>will import all otl files in the 'Otl' directories in the directories in the
+'Asset' directory in your JOB directory.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>You can add new patterns to OTL_PATTERN in different scripts to import scene
+or shot specific assets with simple string concatenation.
+</p><pre class="highlight">
+OTL_PATTERN = OTL_PATTERN + ':' + SCENE + '/Otl/scene_specific.otl' </pre> </div></div> </td></tr></table> </div></div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="variables">Variables
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="refresh">Refresh
+ </td><td class="dd "><p>Refresh all the variables and imports otls defined in <code>OTL_PATTERN</code>.
+</p> </td></tr><tr class="defn"><td class="dt " id="add_new_variable">Add New Variable
+ </td><td class="dd "><p>Creates a new variable on the interface. You should leave the override flag
+on for variables created with this method if you want to keep them during
+refresh.
+</p> </td></tr><tr class="defn"><td class="dt " id="variable_list">(variable list)
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="name">Name
+ </td><td class="dd "><p>Name of the variable.
+</p> </td></tr><tr class="defn"><td class="dt " id="value">Value
+ </td><td class="dd "><p>Value of the variable.
+</p> </td></tr><tr class="defn"><td class="dt " id="override">Override
+ </td><td class="dd "><p>If this toggle is checked the value doesn’t get updated by the value defined
+in the scripts.
+</p> </td></tr><tr class="defn"><td class="dt " id="delete">Delete
+ </td><td class="dd "><p>Delete variable from the interface and unset the the belonging variable.
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="time">Time    
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="fps">FPS
+ </td><td class="dd "><p>You can define the FPS of your scenes but you can’t override or delete it
+from the interface of Environment qL. Use standard methods if you want to
+change it temporarily.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="settings">Settings
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="site_env_file">Site Env File
+ </td><td class="dd "><p>An (optional) global environment script file with a specified path.
+(It doesn’t need to be within the path of the hip file.)
+</p> </td></tr><tr class="defn"><td class="dt " id="env_file_pattern">Env File Pattern
+ </td><td class="dd "><p>File name pattern for the env script files.
+Files matching this pattern will be treated as env scripts.
+(For available wildcards, see the python <em>glob</em> module.)
+</p> </td></tr><tr class="defn"><td class="dt " id="refresh_on_file_load">Refresh on File Load
+ </td><td class="dd "><p>Refreshes the environment on scene file open.
+</p> </td></tr><tr class="defn"><td class="dt " id="convert_backslash">Convert Backslash
+ </td><td class="dd "><p>Convert backslashes to forward slashes.
+(Forward slashes work on all platform including Windows.)
+</p> </td></tr><tr class="defn"><td class="dt " id="apply_path_mappings">Apply Path Mappings
+ </td><td class="dd "><p>Apply file system path mappings defined by the <code>MAPPINGS</code> variable.
+</p> </td></tr><tr class="defn"><td class="dt " id="sort_variables">Sort Variables
+ </td><td class="dd "><p>Sort variables according to the list in <code>ENV_VAR_ORDER</code>.
+</p> </td></tr><tr class="defn"><td class="dt " id="import_otls">Import OTLs
+ </td><td class="dd "><p>Import OTL files matching the patterns defined in <code>OTL_PATTERN</code>.
+</p> </td></tr><tr class="defn"><td class="dt " id="Ye1c1uwlw03B3IeR9mktEA==">Discard Special Variables
+ </td><td class="dd "><p>Discard variables that change the behavior of Environment qL itself
+(<code>HIP</code>, <code>HIPNAME</code>, <code>ENV_SCRIPTS</code>, <code>ENV_SCRIPT_NAME</code>, <code>ENV_SCRIPT_PATH</code>).
+</p><p>Use this toggle if you want to check their values on the interface.
+</p> </td></tr><tr class="defn"><td class="dt " id="verbose_progress_debug">Verbose (progress, debug)
+ </td><td class="dd "><p>Various levels of logging to the console (stderr).
+</p><p>If enabled, detailed progress messages are written to the console
+about all operations performed (to help pinpointing of possible
+issues).
+</p> </td></tr></table> </td></tr></table></div><div id="Limitations" class="section"><h2 class="section">Limitations</h2><ul><li><p>...
+</p></li></ul></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Refactoring in progress –
+</p><ul><li><p>Finalize way(s) of message outputs (options for verbose debugging (?), etc.)
+</p></li><li><p>Function for substituting a regular path into a variable-based one
+</p></li><li><p>Describe extra funcs in help: msg(), warn(), err()
+</p></li><li><p>...
+</p></li></ul></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-10-04
+ </td><td class="dd "><ul><li><p>err() now automatically dumps traceback
+</p></li><li><p>more informative messages in case of (python) errors in config files
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-29
+ </td><td class="dd "><p>Internal refactoring and cosmetics –
+</p><ul><li><p>Verbose logging of actions
+</p></li><li><p>Node is ignored if bypassed
+</p></li><li><p>Help card update
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-12-05
+ </td><td class="dd "><p>Matured the scheme based on user feedback.
+</p> </td></tr><tr class="defn"><td class="dt ">2012-11-01
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Introduction">Introduction</a></strong><ul><li class="miniheading"><a href="#idm1084316032">Building the Environment</a></li><li class="miniheading"><a href="#idm1084898832">Env Script Variables</a></li><li class="miniheading"><a href="#idm1086705344">Special (Output) Variables</a></li></ul></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#Limitations">Limitations</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul></div></div></div></body></html>

@@ -1,0 +1,34 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Limit qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/volumesplice.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/volumesplice.png")'>Limit qL<span class="posttitle"> particle node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Applies spatial boundaries to particles using the bounds of a geometric object.</p><p>This is a convenience wrapper for <a href="../../pop/limit">Limit</a> and <a href="../../pop/softlimit">Soft Limit</a> POPs.
+Instead of numeric bounds, it uses the bounding box (or sphere) of a specified geometric object.
+</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="activation">Activation
+ </td><td class="dd "><p>Turns this node on and off. The node is only active if this value is greater than 0. This is useful to control the effect of this node with an expression.
+</p><p>Note that this is activation of the node as a whole. You can’t use this parameter to deactivate the node for certain particles.
+</p> </td></tr><tr class="defn"><td class="dt " id="source_group">Source Group
+ </td><td class="dd "><p>Only affect a group of points out of all the points in the input.
+</p> </td></tr><tr class="defn"><td class="dt " id="bounding_object">Bounding Object
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="bounding_object">Bounding Object
+ </td><td class="dd "><p>Path to the geometry whose bounds are to be used.
+</p> </td></tr><tr class="defn"><td class="dt " id="group">Group
+ </td><td class="dd "><p>An optional primitive group of the bounding object. If specified, only the bounds of this group will be used.
+</p> </td></tr><tr class="defn"><td class="dt " id="type">Type
+ </td><td class="dd "><p>Specify...
+</p><ul><li><p>... if the geometry should be used from world space or it’s local (object) space;
+</p></li><li><p>... the shape of the boundary (box or sphere);
+</p></li><li><p>... the type of the limit operation (regular or soft, see below).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt " id="bounding_box">Bounding Box
+ </td><td class="dd "><p>Parameters of <a href="../../sop/bound">Bound</a> SOP (Box tab).
+</p> </td></tr><tr class="defn"><td class="dt " id="bounding_sphere">Bounding Sphere
+ </td><td class="dd "><p>Parameters of <a href="../../sop/bound">Bound</a> SOP (Sphere tab).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="regular_limit">Regular Limit
+ </td><td class="dd "><p>Parameters of the regular limit mode – see the <a href="../../pop/limit">Limit POP documentation</a> for details.
+</p> </td></tr><tr class="defn"><td class="dt " id="soft_limit">Soft Limit
+ </td><td class="dd "><p>Parameters of the soft limit mode – see the <a href="../../pop/softlimit">Soft Limit POP documentation</a> for details.
+</p> </td></tr></table></div><div id="Release_Notes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2012-11-23
+ </td><td class="dd "><p>Added extra parameters for controls over placement and padding of the bounding geometry.
+Added new feature 'Quick Kill' (box mode only – TEST feature).
+</p> </td></tr></table><p><em>older releases</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#Release_Notes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../pop/limit">Limit</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../pop/softlimit">Soft Limit</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

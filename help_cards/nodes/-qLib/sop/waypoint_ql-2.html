@@ -1,0 +1,359 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Waypoint qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/DOP/split.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/DOP/split.png")'>Waypoint qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 2</strong>
+</p><p class="summary">Marks a point in a SOP network where intermediate (or expensive) results can be saved to disk and re-used.</p><p>If you have complex SOP networks with many nodes (such as large-scale RBD or particle simulations, etc.), you probably want to
+break down your network to a few logical units. A Waypoint SOP can represent the end of such a logical unit,
+with the additional feature of being able to store it on disk (so it can be reused instead of recalculated).
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Waypointing is (conceptually) <em>not</em> caching, although the underlining mechanism is similar
+(and obviously the SOP node can be used as a cache). It’s more akin to 'baking' than caching.
+</p> </div></div><p><strong>Conceptual differences between waypointing and caching</strong>
+</p><ul><li><p><em>Waypoint: a separator between large logical units</em>
+</p><p>In really complex networks, the entire network consists of usually two or more large logical units.
+A waypoint marks the end of such a unit ('compartment').
+</p></li><li><p><em>Manual update: As workflow</em>
+</p><p>When the user finished working on (or modifying) a large logical block of SOP nodes, she marks it
+by 'rendering' the related waypoint (possibly some downstream waypoints, too). Although this has
+to be done manually, this level of caretaking always has to happen in practice
+(it’s also a good opportunity to compare with an earlier on-disk version, etc.)
+</p></li><li><p><em>Manual update: Breaks procedural behaviour</em>
+</p><p>Caching is (supposed to be) automatic, waypointing is not.
+</p><p>A consequence of manual updating is that it is easy for the geometry on disk to get out of
+sync with the state of the SOP network. This can be less of a problem if the waypoint represents the
+end results of a large logical SOP block (as mentioned above).
+</p><p>On the other hand, a SOP network littered with Waypoint nodes <em>do</em> turn into a nightmare quickly. So...
+</p></li></ul><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>This SOP introduces additional (manual) maintenance burdens to your SOP network –
+as soon as you start using waypoints, you’ll have to ensure that the geometry on disk matches
+the current state of the upstream network. This can be a source for
+many mistakes. <em>Use as few instances of this node as possible.</em>
+</p> </div></div><div class="heading" id="idm549359632"><h2>Useful features</h2><div class="headingcontent"><div class="heading" id="idm547649520"><h3>Takes</h3><div class="headingcontent"><p>Takes allow to work with lower-quality settings (if possible) and only calculate with higher settings
+when writing the results to disk (e.g. when baking ambient occlusion to per-point colors, the sampling
+quality can be boosted for the disk version only).
+</p> </div></div><div class="heading" id="idm546591664"><h3>Variants</h3><div class="headingcontent"><p>The writing/reading of multiple <em>variants</em> of the same input is supported (see the <code>Output Variant</code>
+and <code>Variant Names</code> parameters below). One practical application is when used together
+with a <a href="../../out/wedge">Wedge output driver (ROP)</a>.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p><strong>To quickly build ROP networks of Waypoints</strong>, create a ROP network, then use one of the following buttons in the Tools tab:
+</p><ul><li><p><em>Tools-&gt;Create linked Fetch ROP</em>
+</p></li><li><p><em>Tools-&gt;Create Fetch + Wedge ROP</em>
+</p></li></ul><p>(Make sure you set the <em>Target ROP Network</em> parameter on all your Waypoints.)
+</p><p>Then you can build the ROP network by connecting the generated nodes in the proper order. By
+rendering this ROP network, all your Waypoints will be updated properly.
+</p> </div></div> </div></div><div class="heading" id="idm548161232"><h3>Substep Support</h3><div class="headingcontent"><p>Substepping is used if more than one evaulated geometry is to be saved for each frame.
+Useful applications:
+</p><ul><li><p>The waypointed results are to be retimed (especially slow-motion)
+</p></li><li><p>Multi-segmented motion blur is desired for rendering
+</p></li></ul><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>The easiest way of setting up substep output is to press <em>Tools-&gt;Substep Output Setup</em> and choose a
+preset. This sets up all related parameters to working defaults.
+(The <em>Current Substeps</em> field shows the number of substeps currently set up.)
+</p> </div></div><p>For properly working substepping the following needs to be set up:
+</p><ul><li><p>The filename extension should support fractional frame values (see provided presets)
+</p></li><li><p>The frame range increment should be set to the appropriate value
+(which is <code>1.0/substeps</code> – also, there are presets provided)
+</p></li><li><p>Frame range clamping should be enabled in the <em>Reader</em> tab (this provides the proper
+fractional frame values for reading back a substepped sequence)
+</p></li></ul><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Waypoints don’t provide any interpolation of geometry data.
+Use a <a href="/nodes/sop/qLib::timeblend_ql::1">TimeBlend qL SOP</a> or equivalent
+(TimeBlend qL also supports substeps).
+</p><p>Also, certain numerical inaccuracies might occur when using small frame increments
+(this is due to the floating-point represetation).
+</p> </div></div> </div></div><div class="heading" id="idm547774784"><h3>Recommended variables</h3><div class="headingcontent"><p>There is a special output directory preset called <code>$HIPCACHE/$HIPVARIANT setup</code>.
+</p><p>This preset uses two user-defined variables for specifying the output path:
+</p><table class="dl"><tr class="defn"><td class="dt "><em>variable</em>
+ </td><td class="dd "><p><em>recommended default value</em>
+</p> </td></tr><tr class="defn"><td class="dt "><code>$HIPCACHE</code>
+ </td><td class="dd "><p><code>$HIP/tmp--sim</code> – A subfolder in the scene file directory.
+</p><p>Having this variable allows relocating the cache folder to another path
+if necessary (e.g. to a faster/local disk, etc.)
+</p> </td></tr><tr class="defn"><td class="dt "><code>$HIPVARIANT</code>
+ </td><td class="dd "><p><code>$HIPNAME:r</code> – Hip file name, without extension.
+</p><p>This still uses the hip file name in the output path, but it allows saving
+a differently named hip file if necessary.
+</p> </td></tr></table><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>These variables don’t exist by default and need to be set up manually.
+</p><p>To read more about setting up variables, see the <a href="/nodes/obj/qLib::environment_ql::1">Environment qL OBJ help page</a>.
+(It is similar to <em>Edit-&gt;Aliases and Variables...</em> – except that
+it can store paths with other variables un-expanded.)
+</p> </div></div> </div></div> </div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="pass_through">Pass Through
+ </td><td class="dd "><p>If turned on, the Waypoint does nothing (behaves like a plain <a href="../../sop/switch">Switch</a> node).
+This is 'On' by default and needed to be turned off explicitly once the user performed a
+write-to-disk operation.
+</p> </td></tr><tr class="defn"><td class="dt " id="waypoint_state">Waypoint State
+ </td><td class="dd "><p>Main node state.
+Whenever it’s changed, the node color also gets updated to give more distinct visual feedback.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="pass_through_disabled">Pass Through (Disabled)
+ </td><td class="dd "><p>An inactive waypoint. It just passes through any input geometry as it is.
+</p> </td></tr><tr class="defn"><td class="dt " id="active_read_from_disk">Active (Read from Disk)
+ </td><td class="dd "><p>An active waypoint that reads geometry from disk and feeds it to its output.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="startendinc">Start/End/Inc
+ </td><td class="dd "><p>The frame range to be used.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Substepping (multiple files per frame) is fully supported by using fractional values
+for the <em>Increment</em> parameter. Use the preset popup (at the right) to choose a reasonable
+default (but most importantly see the Substepping section above on how to set it up easily).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="file_name_tab">File Name (tab)
+ </td><td class="dd "><p>Settings for the path/name of the output file(s).
+</p><p>The folder, name and extension parts are each represented by a parameter. This makes
+setting them up quick and easy (it’s usually just clicking on one of the preset menu items).
+</p><p>They also come with very reasonable default values (basically you're just have to give the
+Waypoint a meaningful name and that’s it).
+</p><table class="defntable"><tr class="defn"><td class="dt " id="output_dir_functions">Output Dir. Functions
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="create_output_directory">Create Output Directory
+ </td><td class="dd "><p>Pressing this button will create the directory set up in the <em>File Name</em> section.
+Note that this also happens automatically before each geometry write, so there’s
+usually no need to do this manually.
+</p> </td></tr><tr class="defn"><td class="dt " id="open_in_file_manager">Open in File Manager
+ </td><td class="dd "><p>Open the output directory in the operating system’s native file manager
+(right now it’s linux-only and launches the Gnome <em>nautilus</em> application).
+</p> </td></tr><tr class="defn"><td class="dt " id="delete_directory">Delete Directory
+ </td><td class="dd "><p>Pressing this button will delete the entire output folder <em>with all contents</em>.
+Useful for getting rid of large amounts of cached geometry (but make sure the
+folder doesn’t contain anything else important).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="output_directory">Output Directory
+ </td><td class="dd "><p>The folder to store the output file(s) in. If it doesn’t exist, it will be created before
+writing. By default it’s a subfolder with the name of the Waypoint node.
+</p> </td></tr><tr class="defn"><td class="dt " id="name">Name
+ </td><td class="dd "><p>The output file name. (See the pop-down menu for the most common settings, including
+<em>variant-by-number</em> and <em>variant-by-name</em>, see below.)
+</p> </td></tr><tr class="defn"><td class="dt " id="extension">Extension
+ </td><td class="dd "><p>Output file extension (with file numbering for sequences). See the pop-down menu for
+the most regular values.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>The <code>.gz</code> suffix indicates file compression; <code>.bhclassic</code>
+is the “old” H11 bgeo format, compatible with other applications such as PartIO.
+Make sure a proper substep preset is chosen if substepping is to be used.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="output_variant">Output Variant
+ </td><td class="dd "><p>This parameter allows to include a <em>variant</em> (version) in the output file name (using the
+appropriate <code>Name</code> presets).
+</p><p>It lets the user save a new version instead of overwriting the previous one (just by incrementing
+this parameter), or to use a <a href="../../out/wedge">Wedge ROP</a> to generate multiple versions from a ROP
+network.
+</p> </td></tr><tr class="defn"><td class="dt " id="variant_names">Variant Names
+ </td><td class="dd "><p>A list of names associated with variant indices (space-separated – first is variant #0, second
+is variant #1, and so on).
+</p><p><strong>To use named variants, select the appropriate naming preset from the <em>Name</em> pop-down menu.</strong>
+</p> </td></tr><tr class="defn"><td class="dt " id="variant_name_feedback">Variant Name (feedback)
+ </td><td class="dd "><p>This is a read-only parameter that returns the variant name specified by the variant number.
+(Try pressing MMB on the parameter label, then pull on the <code>variant</code> slider to see the names displayed).
+</p><p>This is a “feedback” parameter for display purposes, but it can also be used in expressions
+(e.g. in the output file name, see above).
+</p> </td></tr><tr class="defn"><td class="dt " id="full_pathname">Full Path/Name
+ </td><td class="dd "><p>This parameter contains the final pathname that is passed to both the geometry writer and reader.
+</p><p><em>Although it can be edited, it's recommended to keep the default expression as it is, and use the
+            parameters above to build the output file name</em>.
+</p><p>This parameter is intended to be used mostly as feedback. Press <strong>MMB</strong> on the parameter label to toggle
+its display to show the current path string.
+</p> </td></tr><tr class="defn"><td class="dt " id="on_cleanup">On Cleanup
+ </td><td class="dd "><p>An action this node should perform when it needs to clean up after itself.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="do_nothing">Do nothing
+ </td><td class="dd "><p>Do nothing.
+</p> </td></tr><tr class="defn"><td class="dt " id="ask_user">Ask user
+ </td><td class="dd "><p>If this node is being deleted, it displays a dialog if it should delete its output directory
+from disk (to avoid wasting disk space with obsolete data).
+</p> </td></tr><tr class="defn"><td class="dt " id="delete_output_directory">Delete Output Directory
+ </td><td class="dd "><p>This will unconditionally delete the output directory – <em>even on application exit</em>.
+Although care must be taken, this behaviour has its uses (such as waypointed partial results
+automatically cleaning up after themselves.)
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="compression_tab">Compression (tab)
+ </td><td class="dd "><p>Options to make the geometry data more compact.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>These are applied in Pass-Through mode, allowing the differences to be
+inspected by the user.
+</p> </div></div><table class="defntable"><tr class="defn"><td class="dt " id="delete_attributes">Delete Attributes
+ </td><td class="dd "><p>A list of attribute names to delete before writing.
+</p> </td></tr><tr class="defn"><td class="dt " id="b2-v-KX_g9gDMjy-tYYgLQ==">Points-Only for Consecutive Frames
+ </td><td class="dd "><p>If enabled, only the first frame will contain the complete geometry when writing sequences.
+The other frames will store point data only (even that is stripped down to
+position and velocity by default – the idea to reduce disk consumption,
+I/O and geometry construction time.)
+</p><p>Works best with “regular” high-res geometry (i.e. lots of primitives).
+<strong>Do not use it for particles</strong> (or objects with changing topology).
+</p> </td></tr><tr class="defn"><td class="dt " id="remove_attrs_cons">Remove Attrs (cons.)
+ </td><td class="dd "><p>Which attributes to remove from the 'points-only' files.
+The default is to remove all but <code>v</code> (velocity).
+Groups are always removed.
+</p> </td></tr><tr class="defn"><td class="dt " id="number_of_casts">Number of Casts
+ </td><td class="dd "><p>A list of attribute data precision conversions.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="writer_tab">Writer (tab)
+ </td><td class="dd "><p>Geometry writing settings (see also <a href="../../out/geometry">Geometry ROP</a>).
+</p><table class="defntable"><tr class="defn"><td class="dt " id="output_file">Output File
+ </td><td class="dd "><p>The path and filename of the geometry file. By default the geometry name is built
+from the Waypoint SOP name and the Input Select index.
+</p> </td></tr><tr class="defn"><td class="dt " id="render_with_take">Render with Take
+ </td><td class="dd "><p>The upstream network will be evaluated using the specified Take.
+</p> </td></tr><tr class="defn"><td class="dt " id="progress">Progress
+ </td><td class="dd "><p>Type of progress indication to use during the write process.
+</p> </td></tr><tr class="defn"><td class="dt " id="i9xUIQWMVeG6uy5XYOqWZQ==">Save HIP File Before Write/Render
+ </td><td class="dd "><p>This will do a <em>File-&gt;Save</em> operation as the very first step.
+It will only save the scene if there are changes since the last save.
+</p> </td></tr><tr class="defn"><td class="dt " id="O7AUnq0Vk2qEU3oU8F0Svw==">Initialize Simulation OPs
+ </td><td class="dd "><p>Force all <em>simulation OPs</em> to be reset. This includes DOP Networks, POP SOPs, and other OPs that cache their results.
+</p><p>This is the safest way to render out a simulation, because it starts the simulation from scratch
+and discards any partial simulations you might have done with different parameters.
+</p><p>Nodes like the Cache SOP are not affected by this switch (but see below).
+</p> </td></tr><tr class="defn"><td class="dt " id="clear_cache_ops">Clear Cache OP(s)
+ </td><td class="dd "><p><strong>This parameter supports <em>explicit resetting</em> of Cache-like SOP nodes before waypointing.</strong>
+</p><p>Although it has to be set up manually, it provides a mechanism to flush memory-caching
+based SOP(s) before waypointing, to ensure up-to-date results.
+</p><p>Before rendering it goes through all the given nodes, and tries to press the
+appropriate equivalent of a “reset cache” button.
+</p><p>The following button names are supported:
+<strong>clear</strong>, <strong>resimulate</strong>.
+(this covers nodes like <em>Cache</em>, <em>Trail</em>, <em>Solver</em>, <em>DOP Network</em>.)
+Multiple nodes and wildcards (<code>*</code>) can be specified.
+</p><p>The pop-down menu provides a few basic presets to work from.
+</p> </td></tr><tr class="defn"><td class="dt " id="perfmon_output">PerfMon Output
+ </td><td class="dd "><p>If enabled, the Performance Monitor will be recording during the rendering process,
+and the resulting data will be saved to the file specified.
+</p> </td></tr><tr class="defn"><td class="dt " id="clear_comment_log">Clear Comment Log
+ </td><td class="dd "><p>The comment field of the node is used as a simple message logging area (mostly logging
+rendering start/finish times). This button clears the comment field.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="reader_tab">Reader (tab)
+ </td><td class="dd "><p>Geometry reading settings (geometry file name is specified in
+the Output File field above – see also <a href="../../sop/file">File SOP</a>).
+</p><table class="defntable"><tr class="defn"><td class="dt " id="reload_geometry">Reload Geometry
+ </td><td class="dd "><p>Pressing this button will (re)read the geometry file from disk.
+</p> </td></tr><tr class="defn"><td class="dt " id="clamp_range">Clamp Range
+ </td><td class="dd "><p>This clamps the geo reader’s frame range (by default to the written range).
+It’s recommended to leave it enabled, especially for substepped setups.
+</p> </td></tr><tr class="defn"><td class="dt " id="frame_">Frame #
+ </td><td class="dd "><p>The expression for determining the current frame if <em>Clamp Range</em> is enabled.
+By default it performs frame range clamping and fractional rounding for
+substeps.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="tools_tab">Tools (tab)
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="writer_op_path">Writer OP Path
+ </td><td class="dd "><p>This field’s expression provides the full path to the Waypoint’s internal render output OP.
+It can be useful if this exact path is needed (when rendering from a command shell, for example).
+</p><p>To get the path, press <span class="keys"><img src="../../../icons/medium/KEYS/MMB.png" alt="MMB" title="MMB"></img></span> on the label to see the expression results,
+then right-click and choose <strong class="ui">Copy Parameter</strong> to copy the path to the clipboard.
+</p> </td></tr><tr class="defn"><td class="dt " id="supstep_output_presets">Supstep Output Presets
+ </td><td class="dd "><p>Quick and easy output of substepped file sequences.
+</p><p>By picking a preset, all related parameters will be set up
+(filename extension, frame range increment, clamp/rounding in reader).
+</p><p>After such a preset is applied, the number of substeps can be changed by adjusting
+the <em>Writer-&gt;Start/End/Inc.-&gt;Increment</em> parameter (there’s a preset popup menu provided
+there as well).
+</p><p>An additional <em>Current Substeps</em> indicator is also displayed here if multiple
+substeps are being used.
+</p> </td></tr><tr class="defn"><td class="dt " id="build_file_sop_loader">Build File SOP (Loader)
+ </td><td class="dd "><p>Creates a <a href="../../sop/file">File SOP</a> that is set up to read the file(s) written by
+the current waypoint node (including variants).
+</p> </td></tr><tr class="defn"><td class="dt " id="build_filemerge_sop">Build FileMerge SOP
+ </td><td class="dd "><p>Creates a <a href="../../sop/filemerge">File Merge SOP</a> that is set up to read the file(s) written by
+the current waypoint node (including variants).
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This node is ideal for loading geometry consisting of multiple files for a frame
+(such as particles generated with a “wedged-seeded” workflow).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="rop_nodes">ROP Node(s)
+ </td><td class="dd "><p>Functions for building output (ROP) networks for rendering of...
+</p><ul><li><p>several Waypoints in specified, fixed order
+</p></li><li><p>multiple iterations of a single Waypoint node (wedging)
+</p></li></ul><p>...or combinations of the above.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="target_rop_network">Target ROP Network
+ </td><td class="dd "><p>Path to the output network container to create nodes to.
+<strong>If it doesn’t exist, it will be created.</strong>
+</p> </td></tr><tr class="defn"><td class="dt " id="DklXhhbTd_8KsH26YnPV0A==">Create Fetch / Wedge / Fetch+Wedge ROP
+ </td><td class="dd "><p>Creates a <a href="../../out/fetch">Fetch</a>, a <a href="../../out/wedge">Wedge</a>, or both
+to render this waypoint (in the specified ROP network).
+</p> </td></tr><tr class="defn"><td class="dt " id="9Rv4hPNAdkRQhKrfyoS5qg==">Create Fetch + Multiple Wedges
+ </td><td class="dd "><p>Same as the third combo above, but instead of a single Wedge ROP, it creates copies of the
+same Wedge ROP for each value in the Wedge Range (see below).
+</p><p>This results in a Wedge node for each variant, so every single variant can be rendered
+by calling the corresponding Wedge. This might be convenient for running multiple wedges
+simultaneously on the same machine in batch mode, for example.
+</p> </td></tr><tr class="defn"><td class="dt " id="wedge_variant_parm">Wedge Variant Parm
+ </td><td class="dd "><p>Name of the Waypoint SOP parameter that should be “wedged” (changed for each wedge).
+The default setting is to work with the Waypoint’s <code>variant</code> parameter.
+</p> </td></tr><tr class="defn"><td class="dt " id="wedge_range">Wedge Range
+ </td><td class="dd "><p>The range to set up on wedge node(s). The wedge(s) will go through this numeric range
+and render the Waypoint for each value.
+</p> </td></tr></table> </td></tr></table> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Shouldn’t be time-dependent if a single frame is cached
+</p></li><li><p>Make sure it works embedded in another asset (although generally it’s not a recommended thing).
+Most problems would be when it tries to changes itself (color, etc).
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 2</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-10-13
+ </td><td class="dd "><ul><li><p>Added “Save HIP File Before Render” switch
+</p></li><li><p>Better error handling (more verbose messages, etc)
+</p></li><li><p>In batch mode each Waypoint now prints out its RENDER node path
+</p></li><li><p>Other minor fixes
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-11
+ </td><td class="dd "><ul><li><p>Fixed typo that broke Fetch/Wedge creation tools
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-07-12
+ </td><td class="dd "><ul><li><p>Added “Progress” parameter (stderr progress indicator)
+</p></li><li><p>Minor ROP/fetch generation-related c.c.-s
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-06-04
+ </td><td class="dd "><ul><li><p>Folder “Open in File Manager...” should now work on all platforms (windows, mac)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-05-17
+ </td><td class="dd "><ul><li><p>Removed (hidden) Report Network Use toggle
+</p></li><li><p>Added Compression tab (a la FileCache SOP)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-04-05
+ </td><td class="dd "><ul><li><p>Added toolid/toolcount user data creation for newly created nodes.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-03-14
+ </td><td class="dd "><ul><li><p>Consolidated descriptive parm (extra info shown in network view)
+</p></li><li><p>Added <code>$HIPCACHE/$HIPVARIANT</code> output dir preset
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-02-16
+ </td><td class="dd "><ul><li><p>More Output Directory presets
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-09-27
+ </td><td class="dd "><ul><li><p>Default extension is now uncompressed bgeo sequence
+</p></li><li><p>Added support for sub-frame waypointing (multiple files per frame). See the sub-frame support paragraph.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-09-12
+ </td><td class="dd "><p>Clear Cache OPs now supports the Reload button on File SOPs. 
+</p> </td></tr><tr class="defn"><td class="dt ">2013-08-24
+ </td><td class="dd "><p>Added a read-only field <code>Render OP Path</code>.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-07-31
+ </td><td class="dd "><p>Waypoints are now created with the appropriate color reflecting their state
+(even if there’s a permanent default preset with a non-default passthru value).
+</p><p>Limitation: node color doesn’t (yet) change when applying a preset.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-06-16
+ </td><td class="dd "><p>Removed UI annoyance when deleting a waypoint: now it asks to delete the related directory
+if it actually exists.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-05-25
+ </td><td class="dd "><p><strong>Important:</strong> Applied a few modifications so Waypoints could be used within assets without problems
+(yet to be tested – post-render auto-reloading of geometry can be a problem).
+For now it’s safest to specify waypoints in assets as editable nodes.
+</p><ul><li><p>Additional minor fixes (cleanup-related)
+</p></li><li><p>Internal geometry reload is flagged to be triggered at each post-frame,
+so it will refresh even if a sequence is aborted
+</p></li><li><p>New: added support for explicitly clear cache-like SOPs with 'Initialize Simulation OPs' toggle in Writer
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-24
+ </td><td class="dd "><ul><li><p>Added “On Cleanup” option (allows auto-deletion of output dir on quit)
+</p></li><li><p>Some UI cosmetics
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-05
+ </td><td class="dd "><ul><li><p>Improved descriptive parm.
+</p></li><li><p>Fixed important issue: rendering a waypoint will invoke an automatic file reload.
+</p><p>(The lack of auto-reload was especially annoying for chained Waypoints rendered from a corresponding
+chained ROP/Fetch nodes – with the intermediate results not updating, the entire purpose of ROP
+chaining was defeated.)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-12-06
+ </td><td class="dd "><ul><li><p>Santa brought a ((Create Wedge ROP)) button. :)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-12-01
+ </td><td class="dd "><p>Various workflow enhancements (mostly Wedge-related):
+</p><ul><li><p>More convenient default parameter settings on created Wedge ROPs
+</p></li><li><p>Wedge range can now be explicitly specified
+</p></li><li><p>Multiple Wedge nodes can now be created (where each is set to “Single Wedge” mode)
+</p></li><li><p>Target ROP network is created if it doesn’t exist
+</p></li><li><p>UI: minor layout changes; some pop-up messages turned into status-line feedbacks
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-11-30
+ </td><td class="dd "><ul><li><p>Added support for File Merge SOP creation (for loading wedged-seeded geometry).
+</p></li><li><p>Created File/FileMerge SOPs are now placed right under the Waypoint node in the network.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-11-09
+ </td><td class="dd "><ul><li><p>Minor UI changes (more accessible render/reload buttons, label changes, etc.)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-10-02
+ </td><td class="dd "><ul><li><p>Bug fix: Points Only for Consecutive Frames now uses the first frame of the render range (instead of frame #1).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-08-05
+ </td><td class="dd "><ul><li><p>Full output file (sequence) path is now constructed from three components (path, name, extension) – all represented with a separate parameter. This results in shorter filename expressions.
+</p></li><li><p>Got rid of multiple inputs, added <em>variants</em> instead (so there’s still built-in support for writing multiple variants of the same input). Variants can be numeric or textual.
+</p></li><li><p>The output directory is created before writing (if it doesn’t exist).
+</p></li></ul> </td></tr></table><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.3
+ </td><td class="dd "><ul><li><p>Output filename helper “preset” menu
+</p></li><li><p>Node state (disabled/enabled) feedback both as node color and in a parameter editor message
+</p></li><li><p>Start/end time for the last few render processes are stored (logged) in the node comment field
+</p></li><li><p>Performance monitoring
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Version 0.0.2
+ </td><td class="dd "><ul><li><p>Option for clamping the time range to the range set up in the Writer tab
+</p></li><li><p>Option for writing point data only for all but the first frame
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>First release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="miniheading"><a href="#idm549359632">Useful features</a><ul><li class="miniheading"><a href="#idm547649520">Takes</a></li><li class="miniheading"><a href="#idm546591664">Variants</a></li><li class="miniheading"><a href="#idm548161232">Substep Support</a></li><li class="miniheading"><a href="#idm547774784">Recommended variables</a></li></ul></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/obj/qLib::environment_ql::1">Environment qL Object</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::timeblend_ql::1">TimeBlend qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/cache">Cache</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/file">File</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/filemerge">File Merge</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../out/fetch">Fetch</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../out/wedge">Wedge</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

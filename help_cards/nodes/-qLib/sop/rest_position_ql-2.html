@@ -1,0 +1,56 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Rest Position qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/rest.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/rest.png")'>Rest Position qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 2</strong>
+</p><p class="summary">An enhanced <a href="../../sop/rest">Rest Position SOP</a> variant for saving and restoring per-point rest position attributes.</p><p>This node has the same function as the original <a href="../../sop/rest">Rest Position</a> SOP, as well as
+restoring (and swapping) rest positions and normals (<code>rest</code> and <code>nrml</code> per-point attributes).
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This operator also stores rest attributes in a way that it won’t be accidentally transformed
+by a Transform SOP (or similar) – avoiding an ever-reoccuring issue with rest positions.
+</p> </div></div><div id="inputs" class="section"><h2 class="section">Inputs</h2><table class="dl"><tr class="defn"><td class="dt ">(1st) Input Geometry
+ </td><td class="dd "><p>Geometry to work on.
+</p><p>(In <em>Swap</em> mode, the <code>rest</code> attribute will also be read from this geometry.)
+</p> </td></tr><tr class="defn"><td class="dt ">(2nd) Rest Geometry
+ </td><td class="dd "><p>Geometry to get rest positions from (except in <em>Swap</em> mode).
+In <em>Restore</em> mode, the rest attributes are also read from this input.
+</p> </td></tr></table></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="save">Save
+ </td><td class="dd "><p>Save rest position attribute for geometry.
+See the <a href="../../sop/rest">Rest Position</a> SOP for parameter details.
+</p> </td></tr><tr class="defn"><td class="dt " id="restore">Restore
+ </td><td class="dd "><p>Restore per-point rest positions.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="point_group">Point Group
+ </td><td class="dd "><p>Rest positions are only restored for the given points, if specified.
+</p> </td></tr><tr class="defn"><td class="dt " id="blend">Blend
+ </td><td class="dd "><p>A position/rest blend percentage value, where <code>0.0</code> keeps the original point
+positions and <code>1.0</code> fully restores rest positions.
+</p> </td></tr><tr class="defn"><td class="dt " id="restore_mode">Restore Mode
+ </td><td class="dd "><p>Specify what to restore: rest positions, rest normals, or both.
+</p> </td></tr><tr class="defn"><td class="dt " id="2GG6A7UgyODURhglcCkUUA==">Delete Rest Position Attribute
+ </td><td class="dd "><p>If enabled, the <code>rest</code> attribute will be deleted after restoring it to point positions.
+</p> </td></tr><tr class="defn"><td class="dt " id="roieAEEJ6-mKqtI1s7Mafg==">Delete Rest Normal Attribute
+ </td><td class="dd "><p>If enabled, the <code>rnml</code> attribute will be deleted after restoring it to point normals.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="swap">Swap
+ </td><td class="dd "><p>Swaps <code>rest</code> and <code>P</code> (current position) for the 1st geometry input
+(the second input is ignored altogether).
+</p><table class="defntable"><tr class="defn"><td class="dt " id="swap_positions">Swap Positions
+ </td><td class="dd "><p>Swap <code>P</code> and <code>rest</code> attribute values (switch not implemented; enabled by default).
+</p> </td></tr><tr class="defn"><td class="dt " id="swap_normals">Swap Normals
+ </td><td class="dd "><p>Swap <code>N</code> and <code>rnml</code> attribute values (switch not implemented; <em>disabled</em> by default).
+</p> </td></tr></table> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 2</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-06-23
+ </td><td class="dd "><ul><li><p>First version of interface version 2
+</p></li><li><p>Parameter name changes
+</p></li><li><p>Now checks for rest attribs on restore/swap (and warns if don’t exist)
+</p></li><li><p>When restoring, uses rest attributes from the 2nd input if connected
+</p></li><li><p>Both <code>rest</code> and <code>rnml</code> attrib classifications are removed on <em>Save</em> (to avoid accidental xforms)
+</p></li><li><p>Point group for Swap mode
+</p></li><li><p>Swap Positions/Normals toggles now work
+</p></li><li><p>Swap also saves rest attribs without type classifications
+</p></li></ul> </td></tr></table><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-03-10
+ </td><td class="dd "><ul><li><p>Added non-vector rest data type workaround
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-10-26
+ </td><td class="dd "><ul><li><p>Added 'Swap' rest mode (swap point/rest positions).
+</p></li><li><p>Limitation: related toggles are shown but not implemented (should be done on demand).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-07-26
+ </td><td class="dd "><ul><li><p>Added namespace to asset
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2011-09-16
+ </td><td class="dd "><ul><li><p>Initial release.
+</p></li></ul> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#inputs">Inputs</a></strong></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/rest">Rest Position</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

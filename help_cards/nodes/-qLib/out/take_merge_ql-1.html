@@ -1,0 +1,78 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Take Merge qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/COP2/max.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/COP2/max.png")'>Take Merge qL<span class="posttitle"> render node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Merges specified takes together into a (temporary) new take, then renders the result.</p><p>The takeMerge ROP merges all the specified takes together, then calls the specified
+output driver.
+</p><p>It allows you to work around the hierarchical nature of takes: they will behave
+more like 'tags' or 'labels' (or 'overrides' in other applications).
+</p><p>Examples of...
+</p><table class="dl"><tr class="defn"><td class="dt ">...what can be stored in takes
+ </td><td class="dd "><ul><li><p>render layer settings (object flags) (say <em>character</em>, <em>background</em>)
+</p></li><li><p>settings for single-frame mplay or output image sequence (say <em>singleframe</em>, <em>sequence</em>)
+</p></li><li><p>render quality settings (say <em>draft</em>, <em>production</em>)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">...how do you combine (merge) them
+ </td><td class="dd "><ul><li><p>'<em>draft</em> <em>singleframe</em>' to get a quick render of the scene
+</p></li><li><p>'<em>production</em> <em>character</em> <em>singleframe</em>' to get a production-quality single frame render of the character
+</p></li><li><p>'<em>draft</em> <em>background</em> <em>sequence</em>' to get a rough-quality image sequence of the background layer
+</p></li></ul> </td></tr></table><p>With regular hierarchical takes all of the above is much harder to achieve.
+</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="hqueue_mode">HQueue Mode
+ </td><td class="dd "><p>Enable this if the resulting render will be distributed using HQueue.
+(see “Usage with HQueue” below for instructions).
+</p> </td></tr><tr class="defn"><td class="dt " id="merged_take_name">Merged Take Name
+ </td><td class="dd "><p>The name of the new take (the merge result) that will be rendered.
+</p><p>The default settings is to inherit the name of the node,
+as it is recommended to <em>give each takeMerge node the name of the render layer it represents</em>.
+</p><p>This take is temporary: it exists only during render and gets deleted on completion.
+</p><div class="alert warning"><p class="alerttitle">Warning <span> The name of this take must be unique: no take should exist with the same name.</span>
+ </p><div class="alertcontent"> </div></div> </td></tr><tr class="defn"><td class="dt " id="output_driver">Output Driver
+ </td><td class="dd "><p>The name of the ROP node that is called after the merged take is activated.
+</p><div class="alert warning"><p class="alerttitle">Warning <span> The Output Driver ROP node must be set to render the '(Current)' take.</span>
+Also, the Output Driver <strong>must be specified with an absolute path</strong>.
+ </p><div class="alertcontent"> </div></div> </td></tr><tr class="defn"><td class="dt " id="takes">Takes
+ </td><td class="dd "><p>The list of take names to be merged.
+Each text field can contain multiple take names (this allows for
+more flexible editing.)
+</p><p>Non-existing take names are silently ignored.
+</p> </td></tr><tr class="defn"><td class="dt " id="cwYSIr-CzfDHeVofDtbDnQ==">Test–Create/Update Merged Take (button)
+ </td><td class="dd "><p>This convenience button allows you to manually check the results of
+the take merge: it creates the merged take but will not render it.
+</p><p>The other button deletes the temporary take (you have to switch back
+to the Main take manually first).
+</p> </td></tr></table><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>If you want to use a single Output Driver:
+</p><ul><li><p>specify <code>$ACTIVETAKE.$F4.exr</code> (or similar) as output file name in your ROP node
+</p></li><li><p>for each takeMerge node that represents a render layer, name it after the layer it represents
+</p></li></ul><p>This way you can run all your layers through a single ROP node, and all resulting
+image sequences will be named appropriately.
+</p> </div></div><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>One reason why there are multiple 'Takes' text fields is to allow editing of single
+lines <em>when multiple nodes are selected</em> without changing the other fields.
+</p><p>This fact you can work with to your advantage (using specific fields for specific
+types of overrides ... I mean takes).
+</p> </div></div></div><div id="hqusage" class="section"><h2 class="section">Usage with HQueue</h2><p>This ROP can be used with the <a href="../../out/hq_render">HQueue Render</a> node, but frame ranges are to be set up
+in a certain way so the <a href="../../out/hq_render">HQueue Render</a> node can break down the process to smaller chunks.
+</p><p>The following steps are needed:
+</p><ul><li><p>Enable <code>HQueue Mode</code> on the Take Merge ROP.
+</p></li><li><p>Set up your desired frame range on the Take Merge ROP (range controls are hidden unless in HQueue Mode).
+</p></li><li><p>Set 'Render Any Frame' on the Output Driver called by the Take Merge ROP. (Warning: Make sure that none of the applied takes set an explicit render range on your Output Driver!)
+</p></li><li><p>Set the Take Merge ROP as the output driver for the <a href="../../out/hq_render">HQueue Render</a> node.
+</p></li><li><p>Render with the <a href="../../out/hq_render">HQueue Render</a> node.
+</p></li></ul><p>This setup is necessary because the <a href="../../out/hq_render">HQueue Render</a> node requires the frame range settings to be available
+right on the specified Output Driver (the Take Merge ROP in this case).
+</p><p>Make sure the ROP node that does the actual rendering has 'Render Any Frame' set – if it has a frame range set, it will
+render that range for each frame-render job created by HQueue!
+</p></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-09-17
+ </td><td class="dd "><p>Error messages are now properly propagated to asset container
+</p> </td></tr><tr class="defn"><td class="dt ">2013-08-31
+ </td><td class="dd "><p>Help card update.
+</p> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.3
+ </td><td class="dd "><ul><li><p>Added on/off toggle for each take list field.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Version 0.0.2
+ </td><td class="dd "><ul><li><p>Merge code rewritten in Python.
+</p></li><li><p>Lifted known limitation of ignoring contents in take hierarchy parents.
+</p></li><li><p>Changed UI to support variable number of Take lines.
+</p></li><li><p>A Prettier icon. :)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>First prototype.
+Known limitation: hierarchical parent contents for takes not included when merging.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#hqusage">Usage with HQueue</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul></div></div></div></body></html>

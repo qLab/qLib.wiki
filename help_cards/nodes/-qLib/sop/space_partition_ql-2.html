@@ -1,0 +1,48 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Space Partition qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/COP2/mosaic.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/COP2/mosaic.png")'>Space Partition qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 2</strong>
+</p><p class="summary">Groups geometry components into a spatial grid.</p><p>This operator groups points or primitives based on a 3d-spatial grid.
+</p><p>It can be useful whenever a large amount of geometry has to be split spatially
+into multiple segments (e.g. large particle systems broken down into multiple
+mantra delayed-load sequences, etc.)
+</p><p><span class=""><img src="space_partition_ql-2/space_partition_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Partitioning of a particle system, to split into multiple mantra delayed-load archives.</em>
+<em>(Color-coding indicates individual partitions.)</em>
+</p></li></ul><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="class">Class
+ </td><td class="dd "><p>Component type for partitioning (points or primitives).
+</p> </td></tr><tr class="defn"><td class="dt " id="divisions">Divisions
+ </td><td class="dd "><p>The number of partition cells along each main axis.
+</p> </td></tr><tr class="defn"><td class="dt " id="attributes__groups">Attributes / Groups
+ </td><td class="dd "><p>The parameters below allows storing of partition information in various ways,
+and can be enabled or disabled independently of each other.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="index_attribute">Index Attribute
+ </td><td class="dd "><p>Name of an integer attribute to store partition indices as numeric values.
+</p> </td></tr><tr class="defn"><td class="dt " id="name_attr_prefix">Name Attr Prefix
+ </td><td class="dd "><p>Prefix for stored partition names, to be stored in the conventional
+<code>name</code> string attribute.
+</p> </td></tr><tr class="defn"><td class="dt " id="group_prefix">Group Prefix
+ </td><td class="dd "><p>Name prefix for geometry groups (created for each partition).
+</p> </td></tr></table><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Performance is best when only the index attribute option is enabled.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="show_guide">Show Guide
+ </td><td class="dd "><p>Display the spatial divisions grid as guide geometry.
+</p> </td></tr><tr class="defn"><td class="dt " id="keep_single_partition">Keep Single Partition
+ </td><td class="dd "><p>Delete all geometry except what belongs to the partition
+with the specified index.
+(Requires <em>Index Attribute</em> to be enabled.)
+</p> </td></tr><tr class="defn"><td class="dt " id="keep_index_">Keep Index #
+ </td><td class="dd "><p>Index of the single partition to keep.
+</p> </td></tr><tr class="defn"><td class="dt " id="partition_indices">Partition indices
+ </td><td class="dd "><p>A read-only parameter, displaying the maximum partition index value.
+</p> </td></tr></table></div><p>Known bugs: For planar objects, the no. of segments for the according main plane should be 1.
+</p><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 2</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-07-30
+ </td><td class="dd "><p>Major optimizations all-around –
+</p><ul><li><p>Slightly faster index attribute generation
+</p></li><li><p><em>Several orders of magnitude</em> faster <code>name</code> attribute and group generation
+</p></li></ul><p>Minor incompatibilities –
+</p><ul><li><p><em>Keep Single Partition</em> now only works if index attribute output is enabled.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-09-28
+ </td><td class="dd "><p>First version.
+</p><p>Improvements:
+</p><ul><li><p>Cleaned up parameters / UI layout
+</p></li><li><p>Lots of performance-improvement avenues investigated before arriving back where it started. :)
+</p></li></ul> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/assemble">Assemble</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

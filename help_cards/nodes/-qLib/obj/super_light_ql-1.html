@@ -1,0 +1,48 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Super Light qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/OBJ/light_area.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/OBJ/light_area.png")'>Super Light qL<span class="posttitle"> object</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">A superellipse-shaped area light source.</p><p>...
+</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><p>For any parameter not specified below, see the <a href="../../obj/hlight">help for the Light OBJ node</a>.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="transform">Transform
+ </td><td class="dd "><p>See the “Transform” section of the <a href="../../obj/hlight">light documentation</a>.
+</p> </td></tr><tr class="defn"><td class="dt " id="light">Light
+ </td><td class="dd "><p>For parameters not specified here, see the “Light” section of the <a href="../../obj/hlight">light documentation</a>.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="light_type">Light Type
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="fast_super_light">Fast Super Light
+ </td><td class="dd "><p>A simpler but faster implementation.
+</p> </td></tr><tr class="defn"><td class="dt " id="super_light">Super Light
+ </td><td class="dd "><p>This “regular” mode provides additional controls over the “fast” version
+(alpha channel-related settings, etc).
+</p> </td></tr><tr class="defn"><td class="dt " id="grid">Grid
+ </td><td class="dd "><p>...
+</p> </td></tr><tr class="defn"><td class="dt " id="circle">Circle
+ </td><td class="dd "><p>...
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="shape">Shape
+ </td><td class="dd "><p>The parameters marked with * are available in Super Light mode only.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="shape_exponent">Shape Exponent
+ </td><td class="dd "><p>The superellipse exponent parameter, specifying the shape
+(circle to round-cornered rectangle, etc).
+</p> </td></tr><tr class="defn"><td class="dt " id="black_point">Black Point
+ </td><td class="dd "><p>...
+</p> </td></tr><tr class="defn"><td class="dt " id="white_point">White Point
+ </td><td class="dd "><p>...
+</p> </td></tr><tr class="defn"><td class="dt " id="gradient_exponent">Gradient Exponent
+ </td><td class="dd "><p>...
+</p> </td></tr><tr class="defn"><td class="dt " id="st_gain_">ST Gain *
+ </td><td class="dd "><p>...
+</p> </td></tr><tr class="defn"><td class="dt " id="independent_alpha_">Independent Alpha *
+ </td><td class="dd "><p>If enabled, an additional set of shape-adjustment parameters will
+be available to tweak the look of the light for the alpha channel.
+</p> </td></tr><tr class="defn"><td class="dt " id="E4CyXzdqMPU3YG_Orf0hBA==">(other alpha shape parameters)
+ </td><td class="dd "><p>These are the exact same shape-adjustment parameters as the above,
+but they apply to the alpha-component of the light source.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="area_light_options">Area Light Options
+ </td><td class="dd "><p>See the <a href="../../obj/hlight">light documentation</a>.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="shadow">Shadow
+ </td><td class="dd "><p>See the “Shadow” section of the <a href="../../obj/hlight">light documentation</a>.
+</p> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2013-12-21
+ </td><td class="dd "><ul><li><p>Help card and minor UI-related cleanups.
+</p></li><li><p>Added H13-style shading/lighting component support.
+</p></li></ul> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">who-knows-when
+ </td><td class="dd "><p>First version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../obj/hlight">Light</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::superellipse_ql::1">Superellipse qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

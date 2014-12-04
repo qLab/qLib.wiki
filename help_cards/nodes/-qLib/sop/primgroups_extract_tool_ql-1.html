@@ -1,0 +1,128 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>PrimGroups Extract Tool qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SHELF/extract_object.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SHELF/extract_object.png")'>PrimGroups Extract Tool qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Build separate objects (or SOPs) from SOP geometry primitive groups.</p><p>Given an input geometry with
+primitive groups in it, this operator can extract these groups by either creating a new Geometry
+or a new Object Merge SOP for each group.
+</p><p><span class=""><img src="primgroups_extract_tool_ql-1/primgroups_extract_tool_ql_main_sml.png" title="" class=""></img></span>
+</p><ul><li><p><em>Primitive groups extracted as GEO containers.</em>
+<em>(The default file box is processed with an Assemble SOP, resulting in 7 primitive groups.</em>
+<em>The extract tool created one GEO container for each group, in the OBJ network "objnet1".</em>
+<em>Some of the resulting objects are rotated manually afterwards.)</em>
+</p></li></ul><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><ul><li><p>Node creation, update and deletion is <strong>not automatic</strong>: they are performed <em>when the
+      user presses the Build/Update button</em>.
+</p></li><li><p>The created objects and Object Merge SOPs have “live” procedural connection to the
+extract tool OP, so their geometry is automatically updated if the source geometry
+is changed. Manual update is required only if the number of primitive groups changes.
+</p></li></ul> </div></div><div class="heading" id="idm482384992"><h2>Notes</h2><div class="headingcontent"><p>This operator behaves slightly differently than other SOPs (hence the “Tool” naming).
+It is more of a scene-management tool than a regular SOP.
+</p><p>It is intended mostly for the purpose of helping geometry import/export between other
+packages.
+</p><p>A few example scenarios:
+</p><ul><li><p>A rigid body fracture simulation has to be exported, but the application at the other
+end requires a separate object for each fracture, and the only way it can be handled
+if these groups are present as OBJ nodes in Houdini.
+</p><ul><li><p>Solution: a new OBJ node is created for each RBD primitive group (using our tool)
+in an OBJ network. These objects can now exported as required.
+(See the associated example scene on how to apply simulation results as
+transformation parameters on the OBJ level.)
+</p></li></ul></li><li><p>Geometry received in an esoteric CAD format, which imports as one large polymesh with
+individual objects represented as primitive groups. For various purposes it is much
+more desirable to have these groups as separate OBJ nodes in Houdini.
+</p></li></ul><p>(todo: finish these examples)
+</p><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>It is <em>not recommended</em> to use this tool for any procedural (e.g. regular Houdini) work
+as the way it works opposes the regular procedural workflow of Houdini.
+</p> </div></div><div class="heading" id="idm483538464"><h3>Custom Object Merge SOPs</h3><div class="headingcontent"><p>There is an option for explicitly specifying the operator type name of Object Merge SOPs.
+This allows using of “custom” Object Merge nodes (i.e. an user-defined digital asset, with
+the same parameters as a regular Object Merge.)
+</p><p>Such an user-defined asset can be useful for various geometry processing that can’t be
+performed before the pieces' extraction.
+</p><p>(A common example is creation/promotion of geometry detail attribute(s) with a different
+value for each resulting object: it cannot be done on the source geometry as all extracted
+pieces would inherit the same attribute value. To work around this, a new user-defined SOP
+can be created that performs the object merge, then the attribute creation.)
+</p><p>The following parameters are required on own Object Merge SOP variant(s) –
+</p><ul><li><p><code>xformtype</code> (“<em>Transform</em>” – for world/object space transformations)
+</p></li><li><p><code>objpath1</code> (“<em>Object 1</em>” – path to the geometry to merge)
+</p></li><li><p><code>group1</code> (“<em>Group 1</em>” – name of the primitive group to merge)
+</p></li></ul><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>For a practical example, see the
+<a href="/nodes/sop/qLib::primgroups_extract_piece_ql::1">PrimGroups Extract Piece qL</a>
+operator.
+</p> </div></div> </div></div> </div></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Created OPs
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Group Pattern
+ </td><td class="dd "><p>The groups the new objects should be built for.
+</p> </td></tr><tr class="defn"><td class="dt ">Display Filter
+ </td><td class="dd "><p>Various 'display' modes to have visual feedback for the specified group pattern.
+(The Group Pattern results are also displayed as guide geometry.)
+</p> </td></tr><tr class="defn"><td class="dt ">Output Path
+ </td><td class="dd "><p>Path where the new nodes should be created.
+</p><ul><li><p>If this points to an Object network (or subnet), a Geometry obj node will be created for each primitive group. (The geometry will also contain an Object Merge node that fetches only the group primitives.)
+</p></li><li><p>If this points in to a Geometry obj node, only Object Merge nodes will be created for each primitive group.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Create Subnet
+ </td><td class="dd "><p>This will create an additional subnet at the <em>Output Path</em> to put the nodes into.
+On cleanup, this subnet will also be deleted.
+</p> </td></tr><tr class="defn"><td class="dt ">Create Bundle
+ </td><td class="dd "><p>This will create a node bundle, and stores the operators for each piece.
+(On cleanup the bundle will be deleted.)
+</p><ul><li><p>When creating Object nodes (e.g. <code>/obj</code> level), the bundle will contain Obj nodes
+(but not their contents).
+</p></li><li><p>When creating SOP (e.g. Object Merge) nodes, the bundle will contain these nodes.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Nodes Prefix
+ </td><td class="dd "><p>Name prefix for the nodes to be created.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Object Merge SOPs
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Transform Type
+ </td><td class="dd "><p>The 'Transform' parameter settings for Object Merge nodes.
+</p> </td></tr><tr class="defn"><td class="dt ">Explicit SOP Path
+ </td><td class="dd "><p>SOP Path to be set on Object Merge nodes.
+(By default it’s set to an expression that returns the input SOP of our PrimGroups Extract Tool SOP.)
+</p><p>If disabled, an <code>opinputpath()</code> expression will be used, referring to this node
+(i.e. it will automatically use the input of this node).
+</p> </td></tr><tr class="defn"><td class="dt ">Relative Path
+ </td><td class="dd "><p>This flag indicates if a relative path should be set on the Object Merge nodes.
+</p> </td></tr><tr class="defn"><td class="dt ">Custom OP Type
+ </td><td class="dd "><p>This parameter allows to manually specify the type name of Object Merge SOPs
+(for example to use an own Object Merge variant that does additional processing).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">“Build/Update Objects”
+ </td><td class="dd "><p>Pressing this button will create the new Objects and/or SOPs.
+(Already existing nodes will also have their parameters updated, according to current node settings.)
+</p> </td></tr><tr class="defn"><td class="dt ">“Cleanup (Delete) Objects”
+ </td><td class="dd "><p>This will delete all nodes created by this operator.
+</p> </td></tr><tr class="defn"><td class="dt ">Delete All Subnet Contents on Updates
+ </td><td class="dd "><p>This is relevant only if a subnet is specified.
+</p><p>When doing any update (either build/update or cleanup), this will delete <em>all</em> nodes within the subnet
+(not just the primgroup-related ones). Use with care.
+</p> </td></tr><tr class="defn"><td class="dt ">Batch Mode (Suppress Dialogs)
+ </td><td class="dd "><p>If enabled, no informative dialog boxes will be displayed.
+(This can be useful if the operation is part of a more complex ROP network, for example.)
+</p><p>Error message dialogs will <em>not</em> be suppressed.
+</p> </td></tr></table></div><div id="bugs" class="section"><h2 class="section">Known Bugs</h2><ul><li><p>Creating Object Merge SOPs within SOP subnets is not currently supported (and results in a python error message).
+</p></li></ul></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Fix the SOP subnet bug
+</p></li><li><p>Finish help card
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-11-28
+ </td><td class="dd "><ul><li><p>Fixed another “doesn’t work as embedded asset” bug
+</p></li><li><p>Added support for bundles
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-25
+ </td><td class="dd "><ul><li><p>Added “Batch Mode” toggle
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-14
+ </td><td class="dd "><ul><li><p>Renamed “Rebuild” button (button_rebuild2 → button_rebuild).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-07-24
+ </td><td class="dd "><ul><li><p>Added support for <em>PrimGroup Extract Piece qL SOP</em>.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-04-05
+ </td><td class="dd "><ul><li><p>Newly created nodes now have a proper creator toolid user data
+</p></li><li><p>Object networks other than <code>/obj</code> are now supported
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-07-23
+ </td><td class="dd "><p>Added support for creating “custom” Object Merge SOPs, by explicitly specifying the operator type name.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-07-07
+ </td><td class="dd "><p>Descriptive parm now displays correct output path (i.e. it includes target subnet, if enabled).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-05-11
+ </td><td class="dd "><p>Added “Create Subnet” parameter (some more thorough testing should follow to filter out possible bugs).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-05-11
+ </td><td class="dd "><p>Added descriptive parm (info display in network view).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-02-18
+ </td><td class="dd "><p>Now uses an <code>opinputpath()</code> expression in created Object Merge SOP nodes.
+</p> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.1.0
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="miniheading"><a href="#idm482384992">Notes</a><ul><li class="miniheading"><a href="#idm483538464">Custom Object Merge SOPs</a></li></ul></li><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#bugs">Known Bugs</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::primgroups_extract_piece_ql::1">PrimGroups Extract Piece qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

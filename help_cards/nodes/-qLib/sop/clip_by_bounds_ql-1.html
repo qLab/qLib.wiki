@@ -1,0 +1,58 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Clip by Bounds qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/ROP/brickmap.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/ROP/brickmap.png")'>Clip by Bounds qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Discard geometry outside of a bounding box (or a convex shape).</p><p>This is a convenience operator, providing various ways of deleting geometry outside of
+a specified bounding box.
+</p><p>The following methods are available:
+</p><ol><li><p><strong>Delete</strong>: simple deletion of points or primitives that fall outside the bounding box.
+Fast, but can be inaccurate (as it works on entire primitives).
+</p><p>This option can be used in itself, or as a quick pre-processing for method #2 or #3
+(so the accurate clip operations would work on less geometry).
+</p></li><li><p><strong>Clip (by Bounding Box)</strong>: Performs a <a href="../../sop/clip">clipping</a> operation for each side of the bounding box.
+Provides accurate results, but can be slow for heavy geometry.
+</p></li><li><p><strong>Clip (by Individual Polygons)</strong>: Performs a series of clipping operations,
+where each polygon from the second input will be used as a clipping plane.
+</p><p>Each polygon’s centroid and face normal will determine the cutting plane placement.
+This polymesh should have as few faces as possible with properly oriented face normals.
+</p><p>Although there are no restrictions on shape, in practice only convex shapes work properly.
+A practical example is to clip with a frustrum created by 
+a <a href="/nodes/sop/qLib::camera_frustrum_ql::1">Camera Frustrum qL SOP</a>.
+</p></li></ol><div id="inputs" class="section"><h2 class="section">Inputs</h2><p>The first input is the geometry to clip, the second is a bounding box or a polygonal mesh
+(usually generated
+by a <a href="/nodes/sop/qLib::bounds_ql::1">Bounds qL SOP</a>,
+a <a href="../../sop/bound">Bound SOP</a>,
+or a <a href="/nodes/sop/qLib::camera_frustrum_ql::1">Camera Frustrum qL SOP</a>
+operator.)
+</p></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="delete_outside">Delete Outside
+ </td><td class="dd "><p>If enabled, the specified geometry components outside the bounding box will be deleted first
+(<em>before</em> doing any clipping).
+</p> </td></tr><tr class="defn"><td class="dt " id="offset">Offset
+ </td><td class="dd "><p>An extra offset for the boundary of the outside-component deletion.
+</p> </td></tr><tr class="defn"><td class="dt " id="delete_inside">Delete Inside
+ </td><td class="dd "><p>This deletes geometry <em>inside</em> the bounding box instead of outside.
+</p> </td></tr><tr class="defn"><td class="dt " id="clip_using">Clip Using
+ </td><td class="dd "><p>Perform an accurate (per-primitive) clipping of the input geometry, for the specified bounding
+box.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="off">Off
+ </td><td class="dd "><p>No geometry clipping is performed.
+</p> </td></tr><tr class="defn"><td class="dt " id="bounding_box">Bounding Box
+ </td><td class="dd "><p>Geometry will be clipped using the bounding box of the second input geometry.
+</p> </td></tr><tr class="defn"><td class="dt " id="individual_polygons">Individual Polygons
+ </td><td class="dd "><p>Geometry will be clipped using the polygons of the second input geometry:
+a clipping is performed for each polygon, using its centroid and face normal
+to determine the clipping center and direction.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="lower_upper_padding">Lower, Upper Padding
+ </td><td class="dd "><p>Additional offsets for the input bounding box.
+</p> </td></tr><tr class="defn"><td class="dt " id="xyz_">X/Y/Z -/+
+ </td><td class="dd "><p>(Only in <em>Bounding Box</em> mode) With these six toggles each main clipping plane can be
+enabled or disabled.
+</p> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-05-16
+ </td><td class="dd "><ul><li><p>2nd input “reference”
+</p></li><li><p>Added “Flip Polygon(s)” for per-poly clipping
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-09-21
+ </td><td class="dd "><ul><li><p>Added “Delete Inside” toggle.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-08-27
+ </td><td class="dd "><ul><li><p>Supports self-clipping: if no second input is given, the geometry’s own bounding box is used as clip bounds.
+</p></li><li><p>Added “Individual Polygons” clip mode (each polygon is used as a clipping plane).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-06-28
+ </td><td class="dd "><p>First version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#inputs">Inputs</a></strong></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/clip">Clip SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/bound">Bound SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::bounds_ql::1">Bounds qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::camera_frustrum_ql::1">Camera Frustrum qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

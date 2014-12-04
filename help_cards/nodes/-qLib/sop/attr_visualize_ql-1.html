@@ -1,0 +1,253 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Attr Visualize qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/BUTTONS/displayoptions.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/BUTTONS/displayoptions.png")'>Attr Visualize qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Various visualization types for geometry attributes.</p><p>This node can perform various attribute visualizations:
+</p><ul><li><p>Display scalar geometry attribute values using a color map
+</p></li><li><p>Show vector attributes (as lines; multiple vector attributes can be displayed)
+</p></li><li><p>Show <code>pscale</code>-type attribute values (by copying appropriately-scaled geometry to each point)
+</p></li></ul><p>Combinations are also supported, e.g. you can display velocity vectors and have them colored
+according to their length, etc.
+</p><p><span class=""><img src="attr_visualize_ql-1/attr_visualize_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Visualization of per-point velocities: directions are shown with lines and amplitudes with a heat map.</em>
+</p></li></ul><p>—
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This node is very useful as “visual checkpoint” when constructing complex effects involving
+more attributes. <strong>It’s a good working habit to mark important points of the node tree with visualizer nodes.</strong>
+</p> </div></div><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>By default the primitive-count limit is enabled (to avoid hanging Houdini when connecting this node
+to heavy geometry). This setting may also delete all “unused” points, so you might see some unexpected
+results if applied to point clouds.
+</p><p>Use the <em>Preprocessing/Decimation -&gt; Presets</em> menu to quickly switch between the most frequently
+used settings. For visualizing point clouds, choose <em>Point Cloud Mode</em>.
+</p> </div></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Input
+ </td><td class="dd "><p>Select which geometry input to visualize. Two (2) input slots are available.
+</p><p>Workflow-wise this allows to connect a “before” and an “after” state, and quickly switch between
+them for comparison.
+</p> </td></tr><tr class="defn"><td class="dt ">Preprocess
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Decimation &amp; Safeguards
+ </td><td class="dd "><p>Ways of reducing the amount of geometry to visualize.
+</p><table class="dl"><tr class="defn"><td class="dt ">Scrambled Order
+ </td><td class="dd "><p>Randomize point and/or primitive order.
+Can be useful to break emerging geometric patterns from geometry reduction (below).
+</p> </td></tr><tr class="defn"><td class="dt ">Keep Every Nth
+ </td><td class="dd "><p>Keep only a single item for each N points or primitives.
+</p> </td></tr><tr class="defn"><td class="dt ">Prim. # Limit
+ </td><td class="dd "><p>Keep only the specified amount of primitives before doing any visualization.
+This is a safeguard measure to avoid accidents like hanging on a very
+large geometry.
+</p><p><strong>Note: This function is intentionally enabled by default</strong>
+(to protect the visualizer from getting a too heavy “geometry hit”.)
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Attribute Promotion
+ </td><td class="dd "><p>Parameters in this tab allows visualizing other attribute types than per-point,
+by modifying the geometry itself and/or convert attribute(s) to per-point type.
+</p><table class="dl"><tr class="defn"><td class="dt ">Unique Points
+ </td><td class="dd "><p>This splits all shared geometry points, so there will be the same number of
+points as vertices – allowing per-vertex attributes to be visualized as
+per-point.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>The <em>Unique Points / Primitive Scale</em> combination can also be used
+to visualize tetrahedrons.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Primitive Scale
+ </td><td class="dd "><p>Applied to all primitives after the Unique Points operation. Especially with
+previously shared points, this can make individual points visually more
+distinct.
+</p> </td></tr><tr class="defn"><td class="dt ">Promote Attribute(s) to Per-Point
+ </td><td class="dd "><p>After the preprocessing above, all other attribute types (ie. per-vertex,
+per-primitive, etc.) can safely be converted to per-point type for
+visualization. A list of multiple attribute names is supported.
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Scalars
+ </td><td class="dd "><p>Visualization of floating-point values by mapping the values to a color ramp
+and apply the colors to the geometry accordingly.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Other visualizations inherit these colors.
+</p> </div></div><table class="dl"><tr class="defn"><td class="dt ">Attribute Name, Type, Component
+ </td><td class="dd "><p>Name of the attribute to visualize (a single attribute name only), as well as
+the attribute type (integer, float, vector) and component (X, Y, Z, length, luminance).
+</p> </td></tr><tr class="defn"><td class="dt ">Automatic Range
+ </td><td class="dd "><p>If enabled, the attribute value range (min/max value settings) will be determined automatically.
+(The Exponent setting still applies.)
+</p> </td></tr><tr class="defn"><td class="dt ">Value Min, Max
+ </td><td class="dd "><p>The value range the color ramp will be mapped to.
+</p> </td></tr><tr class="defn"><td class="dt ">Show as Geometry Color
+ </td><td class="dd "><p>This mode uses the per-point color attribute (<code>Cd</code>) to display the visualization.
+</p><table class="dl"><tr class="defn"><td class="dt ">Repeat
+ </td><td class="dd "><p>The ramp will be “repeated” for values outside the specified range
+(so values outside the visualization range can still be distinguished).
+</p> </td></tr><tr class="defn"><td class="dt ">Attribute Color Ramp
+ </td><td class="dd "><p>The ramp representing the range of values.
+(If disabled, a greyscale gradient is used.)
+</p> </td></tr><tr class="defn"><td class="dt ">Gain
+ </td><td class="dd "><p>A global color multiplier on the ramp.
+(It can be used to create red/green/blue component ramps
+to use with additive <em>Composite</em>.)
+</p> </td></tr><tr class="defn"><td class="dt ">In/Out Range Mult
+ </td><td class="dd "><p>Intensity multiplier (brightness) both for values inside and outside the
+visualization range. By default outside-range colors have an 50% brightness (<code>0.5</code>).
+</p> </td></tr><tr class="defn"><td class="dt ">Composite
+ </td><td class="dd "><p>How to mix the current colors with an already existing color
+(useful for applying layered visualizations, e.g. R/G/B composites).
+</p><p>The modes are <em>Replace</em>, <em>Add</em>, <em>Multiply</em>.
+</p> </td></tr><tr class="defn"><td class="dt ">Display Gamma
+ </td><td class="dd "><p>Color-correction for non-linear viewport settings. Set this gamma value to
+the same you set up in your viewport (<code>2.2</code> for sRGB).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Apply to Display Options
+ </td><td class="dd "><p>This mode uses the Houdini’s built-in attribute-to-color visualization options
+(<em>Display Options</em> <span class="keys"><span class="key">D</span></span> <em> -&gt; Geometry -&gt; Override Color Attribute</em>).
+</p><p>See <a href="../../../ref/windows/displayopts_3d#idm905695024">Display Options / Attributes</a> for more details.
+</p><table class="dl"><tr class="defn"><td class="dt ">Color Map
+ </td><td class="dd "><p>Type of color ramp to use for visualizing the attribute.
+</p> </td></tr><tr class="defn"><td class="dt ">Apply to Override Color Attribute
+ </td><td class="dd "><p>Apply the visualization settings (all viewports).
+</p> </td></tr><tr class="defn"><td class="dt ">Disable Override Color
+ </td><td class="dd "><p>Disable the visualization settings (all viewports).
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Vectors
+ </td><td class="dd "><p>Vector visualization (drawn as line segments from geometry points).
+</p><table class="dl"><tr class="defn"><td class="dt ">Attribute Name
+ </td><td class="dd "><p>Name of the attribute(s) to visualize (multiple attributes can be specified).
+</p> </td></tr><tr class="defn"><td class="dt ">Scale
+ </td><td class="dd "><p>An uniform scaling factor on the vectors display.
+</p> </td></tr><tr class="defn"><td class="dt ">Unit Length
+ </td><td class="dd "><p>The equivalent of unit type. This is relevant only with velocity-type vectors
+where the unit is distance-per-second. (If visualizing velocity, select “<code>Velocity</code>”
+from the preset menu.)
+</p><p>Note that this applies to all vectors being visualized.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Orient &amp; Scale
+ </td><td class="dd "><p>Orient/scale-type visualization (implemented using a Copy SOP). A geometric object is
+copied to each point of the input geometry.
+</p><ul><li><p>The size of each copy will be affected by the <code>pscale</code> attribute;
+</p></li><li><p>Orientation will be affected by existing orientation (<code>orient</code>), velocity (<code>v</code>),
+</p><p>normal (<code>N</code>) and up vector (<code>up</code>) attributes.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Markers
+ </td><td class="dd "><p>Here the specified attributes can be automatically set up as markers for viewport display
+(<strong>Display Options-&gt;Markers</strong> – press <code>D</code> in the viewport).
+</p><table class="dl"><tr class="defn"><td class="dt ">Auto-Update on Display
+ </td><td class="dd "><p>If enabled, all markers will be generated automatically when displaying this node,
+and removed when another node is displayed.
+</p><p>Use this feature with the <em>Display in views</em> parameter (see below).
+</p> </td></tr><tr class="defn"><td class="dt ">point, primitive, vertex
+ </td><td class="dd "><p>Viewport display markers will be generated for all the attributes listed in these fields.
+</p><p>(An enabled and empty field results in using all attributes).
+</p> </td></tr><tr class="defn"><td class="dt ">As Numeric
+ </td><td class="dd "><p>The attributes listed here will always be displayed in numeric (textual) format, regardless
+of their type (useful for numeric display of vector attributes).
+</p> </td></tr><tr class="defn"><td class="dt ">As Velocity
+ </td><td class="dd "><p>The attributes listed here will be considered as velocity-type attributes (they use a different
+scale setting).
+</p> </td></tr><tr class="defn"><td class="dt ">Vector Scale
+ </td><td class="dd "><p>The <code>scale</code> display setting for regular vector attributes.
+</p> </td></tr><tr class="defn"><td class="dt ">Velocity Scale
+ </td><td class="dd "><p>The <code>scale</code> display setting for velocity-type vector attributes (see above.)
+</p> </td></tr><tr class="defn"><td class="dt ">Display in views
+ </td><td class="dd "><p>All attributes listed here will have their display flag enabled for their markers
+(all viewports).
+</p> </td></tr><tr class="defn"><td class="dt ">Create/Update Markers
+ </td><td class="dd "><p>Press this button to build or update the marker list in the viewports' Display Options.
+</p> </td></tr><tr class="defn"><td class="dt ">Clear Markers
+ </td><td class="dd "><p>Pressing this button will delete all automatically created markers.
+User-defined “regular” markers will not be affected.
+</p> </td></tr><tr class="defn"><td class="dt ">Clear All Markers...
+ </td><td class="dd "><p>This button will delete <em>all</em> markers from the viewports' Display Options.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Output
+ </td><td class="dd "><p>Settings on how to output visualization results.
+</p><table class="dl"><tr class="defn"><td class="dt ">Display Mode
+ </td><td class="dd "><p>The way the geometry will be output (displayed).
+Its main purpose is to allow displaying geometry points as particles, so
+the points can be visualized without resorting manually toggling viewport
+point displays.
+</p> </td></tr><tr class="defn"><td class="dt ">Use Constant Material
+ </td><td class="dd "><p>The geometry will have a constant-shaded viewport material assigned.
+(so it will ignore scene lighing).
+This allows easier inspection of any colors or texture on the geometry.
+</p> </td></tr><tr class="defn"><td class="dt ">Point (Particle) Size
+ </td><td class="dd "><p>A shortcut to the viewport <em>Display Options-&gt;Geometry-&gt;Point Size</em> slider.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Limitation: this slider is not in sync with any other Houdini UI elements
+for point size. (Also, it has a “write only” kind of behaviour – you
+might need to “nudge” the slider a bit to update.)
+</p> </div></div> </td></tr></table> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-10-06
+ </td><td class="dd "><ul><li><p>Reintroduced “Color Scheme” parameter
+</p></li><li><p>Auto-update markers:
+</p><ul><li><p>Changing color scheme also updates them
+</p></li><li><p>Trying another colorin approach
+</p></li><li><p>Added “Clear” button for “Display in Views” field
+</p></li></ul></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-25
+ </td><td class="dd "><ul><li><p>Minor auto-display marker fixes
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-24
+ </td><td class="dd "><p>New feature: “Auto-Update on Display” (Markers tab). This automatically applies the marker
+setup when the node is displayed (and removes it if the display is switched to another node).
+</p> </td></tr><tr class="defn"><td class="dt ">2014-09-21
+ </td><td class="dd "><ul><li><p>“Markers/Display in views” parameter now works again (it used H11 viewport flags, but it’s now updated)
+</p></li><li><p>Scalar value min/max parameters now have the same slider range
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-15
+ </td><td class="dd "><ul><li><p>All inputs are now “reference” types
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-07-19
+ </td><td class="dd "><ul><li><p>Added “luminance” mode to scalar visualization of vector types.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-06-07
+ </td><td class="dd "><ul><li><p>Numeric viewport markers use dark text colors
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-04-05
+ </td><td class="dd "><ul><li><p>Geometry attribute popup menus now display attributes promoted in the Preprocess tab.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-02-07
+ </td><td class="dd "><ul><li><p>Added extra scalar vis color options (ramp/greyscale toggle, compositing)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-02-04
+ </td><td class="dd "><ul><li><p>Changed default decimation values (raised prim limit; prim limit count is now accurate)
+</p></li><li><p>Added geometry component scrambling (for breaking patterns in <code>Keep Every Nth</code> component mode)
+</p></li><li><p>Attribute selector enhancements –
+</p><ul><li><p>Now have detailed attrib menu builders (soon-to-be-universal)
+</p></li><li><p>Fixed several menu bugs (incorrect filtering of string attribs; typos)
+</p></li><li><p>Attributes are now listed from the proper (active) geometry input
+</p></li><li><p>Attribute names can now be changed even if the related visualization is off
+(to allow working faster with heavy geometry)
+</p></li></ul></li><li><p>Help card: added example screenshot
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-12-31
+ </td><td class="dd "><ul><li><p>Added “Apply to Display Options” option for scalar visualization (early beta phase)
+</p></li><li><p>Help card and minor UI updates
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-07-31
+ </td><td class="dd "><ul><li><p>Removed a leftover gamma presets popup menu from the UI.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-06-01
+ </td><td class="dd "><ul><li><p>Added option to colorize vector display when more than one vector attribute is displayed
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-19
+ </td><td class="dd "><p>UI improvements:
+</p><ul><li><p>Added button for toggling viewport background color (dark/light)
+</p></li><li><p>Input switch controls are now hidden if there’s no second input
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-19
+ </td><td class="dd "><ul><li><p>Fixed Orient &amp; Scale visualization to work with the default <code>pscale</code> attribute (oops).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-02-11
+ </td><td class="dd "><ul><li><p>Added automatic range detection to scalar-to-color visualizer.
+</p></li><li><p>Vector attribute popup menu now works in “replace” mode (although it supports multiple attributes,
+users most often want to visualize a single one.)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-01-15
+ </td><td class="dd "><p>Added attribute list that has their display enabled when building markers for them (first prototype).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-01-13
+ </td><td class="dd "><p>Added experimental <em>Output-&gt;Point Size</em> slider to quickly adjust viewport point sizes.
+</p> </td></tr><tr class="defn"><td class="dt ">2012-11-29
+ </td><td class="dd "><p>New functionality: automatic attribute marker generation for viewport display options.
+</p> </td></tr><tr class="defn"><td class="dt ">2012-11-08
+ </td><td class="dd "><ul><li><p>Bug fix: Orient &amp; Scale preview didn’t work if <code>pscale</code> attribute was already present.
+</p></li><li><p>Fixed help release notes section.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-10-24
+ </td><td class="dd "><ul><li><p>Enhancement: default primitive safeguard settings now don’t delete all points from points-only geometry.
+</p></li></ul> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">0.0.6
+ </td><td class="dd "><p>Support for multiple inputs with an input selector (allows connecting and switching between 'before'/'after' states).
+</p> </td></tr><tr class="defn"><td class="dt ">0.0.5
+ </td><td class="dd "><p><em>Floats &amp; Colors</em> section improvements:
+</p><ul><li><p>Added exponent (gamma) to value mapper
+</p></li><li><p>Added <code>Repeat</code> toggle
+</p></li><li><p>Added intensity multipliers for within and outside the value range
+</p></li><li><p>The <em>length</em> component is now the default for vector attributes
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">0.0.4
+ </td><td class="dd "><ul><li><p>Added geometry reduction/limit safeguard
+</p></li><li><p>More consolidation on both UI and internal workings
+</p></li><li><p>Minor bug fixes
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">0.0.3
+ </td><td class="dd "><ul><li><p>A rough help page
+</p></li><li><p>Minor UI cleanups
+</p></li><li><p>Added 'Visualization Geometry Only' toggle
+</p></li><li><p>Vector mode now supports multiple vectors
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">0.0.2
+ </td><td class="dd "><p>Functionality additions:
+</p><ul><li><p>Geometry preprocessing (allows visualizing non-point attr types)
+</p></li><li><p>Vector visualizations
+</p></li><li><p>pscale/Copy SOP-style visualization
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">0.0.1
+ </td><td class="dd "><p>First version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::uvquickshade_ql::1">UV QuickShade qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::group_visualize_ql::1">Group Visualize qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::attrib_builder_ql::1">Attrib Builder qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::vector_ql::1">Vector qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/color">Color</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/copy">Copy</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

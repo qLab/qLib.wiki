@@ -1,0 +1,87 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Shot Builder qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/MISC/present.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/MISC/present.png")'>Shot Builder qL<span class="posttitle"> object</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Builds Houdini scene elements from on-disk files.</p><p>This is a convenience OBJ-level operator to quickly 
+</p><p>This object-level operator provides a convenient way for creating Houdini scene elements
+from multiple geometry files on disk.
+</p><p>This enables a basically single-click importing of multiple alembic files
+(cameras, geometry, animation, etc.) exported from another application (such as Maya) –
+practically setting up a rough version of the same Maya scene.
+</p><p>Additionally, hscript .cmd files are also supported (to be used for setting
+up animation ranges, etc.), as well as channel-type file formats.
+</p><div id="filetypes" class="section"><h2 class="section">Supported file types</h2><table class="dl"><tr class="defn"><td class="dt ">alembic (*.abc)
+ </td><td class="dd "><p>The main intended format for sharing geometry between applications.
+Also the preferred format of this operator.
+</p> </td></tr><tr class="defn"><td class="dt ">hscript (*.cmd)
+ </td><td class="dd "><p>Hscript allows to set up various other aspects of the scene that are
+not related to geometry (e.g. frame ranges, resolutions, etc.)
+</p> </td></tr><tr class="defn"><td class="dt ">channel (*.clip, etc.)
+ </td><td class="dd "><p>All channel-type formats are supported, and an individual File CHOP is
+created for each in a CHOP network.
+For supported formats, see the <a href="../../chop/file">File CHOP documentation</a>.
+</p> </td></tr><tr class="defn"><td class="dt ">Other
+ </td><td class="dd "><p>Any other file is considered to be a geometry format and will be
+loaded with a File SOP.
+</p> </td></tr></table></div><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p><strong>Geometry file sequences are not supported</strong> at the moment. (Trying to import
+one will have the undesirable result of creating individual objects for each
+file.)
+</p> </div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="source_directories">Source Directories
+ </td><td class="dd "><p>A list of folders to import scene elements from.
+(Multiple folders allows separating of shared and shot-specific data, for example.)
+</p> </td></tr><tr class="defn"><td class="dt " id="source_file_patterns">Source File Patterns
+ </td><td class="dd "><p>A list of filename patterns to import (or run).
+Both wildcarded patterns and specific file names are valid.
+Also, multiple patterns can be included on a single line.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>When specifying actual file names, it’s recommended to
+have unique file names even between different source folders.
+(As the specified file will be looked for in <em>all</em> source folders.)
+</p><p>Also, <strong>no whitespace is supported</strong> in file names.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="abc_as_hierarchy">Abc as Hierarchy
+ </td><td class="dd "><p>If the file name matches one of the patterns in this field, the
+alembic file will be imported with it’s hierarchy as Houdini subnetworks.
+(This can be useful for extracting individual node transformations, etc.)
+</p><p>Otherwise, an alembic file is imported as a single OBJ
+(with an Alembic SOP within.)
+</p> </td></tr><tr class="defn"><td class="dt " id="apply_preset">Apply Preset
+ </td><td class="dd "><p>If enabled, all newly created nodes will have the specified operator preset
+applied, right after their creation. (This requires saving a preset with the
+same name for any involved node type.) If the preset doesn’t exist for a node
+type, nothing will happen.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>The preset will <em>not</em> be applied to nodes not directly created by this
+operator (e.g. nodes withing generated alembic hierarchies.)
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="node_color">Node Color
+ </td><td class="dd "><p>If enabled, new nodes will be created with this node color.
+</p> </td></tr><tr class="defn"><td class="dt " id="build_path">Build Path
+ </td><td class="dd "><p>Path to an OBJ network or subnet to import/build into.
+</p> </td></tr><tr class="defn"><td class="dt " id="op_prefix">OP Prefix
+ </td><td class="dd "><p>A name prefix added to all created operators.
+</p> </td></tr><tr class="defn"><td class="dt " id="chop_name">CHOP Name
+ </td><td class="dd "><p>Name of the CHOP network to be created for storing channel-type loaders.
+(If there are no actual channel-type files, this chopnet won’t be created.)
+</p> </td></tr><tr class="defn"><td class="dt " id="build_scene_objects">Build Scene Objects
+ </td><td class="dd "><p>Pressing this button will run the import procedure.
+</p> </td></tr><tr class="defn"><td class="dt " id="rebuild_existing_objects">Rebuild Existing Objects
+ </td><td class="dd "><p>If enabled, already existing nodes will be deleted and re-created.
+(Otherwise already nodes that already import existing geometry will
+be skipped.)
+</p> </td></tr></table></div><div id="todo" class="section"><h2 class="section">Todo</h2><ul><li><p>parameter: <em>exclusion</em> file name pattern
+</p></li><li><p>Support importing of python scripts
+</p></li><li><p>Support geometry file sequences (if it’s still common enough)
+</p></li><li><p>Implement Misc Functions
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-11-13
+ </td><td class="dd "><ul><li><p>Sets the builder node’s parent as parent (obj input) for the created objects.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-04-05
+ </td><td class="dd "><ul><li><p>Added toolid/toolcount user data creation for newly created nodes.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-01-23
+ </td><td class="dd "><ul><li><p>Source file patterns won’t try to strip filesystem paths
+if the parameter contains a backtick expression.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-06-07
+ </td><td class="dd "><ul><li><p>Options for creating new nodes with the specified preset and/or node color.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-06-05
+ </td><td class="dd "><ul><li><p>Bug fix: directory and file pattern on/off switches weren’t working.
+</p></li><li><p>Added support for channel file formats
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-06-04
+ </td><td class="dd "><p>First prototype.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#filetypes">Supported file types</a></strong></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">Todo</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/obj/qLib::shot_ql::1">Shot qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/obj/qLib::environment_ql::1">Environment qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../obj/alembicarchive">Alembic Archive</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/file">File SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/alembic">Alembic SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../chop/file">File CHOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

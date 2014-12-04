@@ -1,0 +1,151 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Trail Scatter qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/DOP/particlefluidemitter.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/DOP/particlefluidemitter.png")'>Trail Scatter qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Scatters points along the motion trail of a geometry (for particle/fluid emission).</p><p>This node is a general-purpose particle emission helper, to support artifact-less
+emission from geometry. It works with all particle types (regular POP, particle fluids, etc.)
+It’s also a intended as a direct replacement for flip fluid emitter SOPs.
+</p><div class="heading" id="idm546856576"><h2>Continuous particle emission</h2><div class="headingcontent"><p>This operator scatters points along the motion trail of an animated or deforming geometry.
+The motion trail segment length is one frame long by default (when no substepping involved).
+</p><p>The generated trail-scattered points can be used as emission source to get a continuous
+particle stream (as opposed to emitting directly from the surface, which will results in
+the usual “segmented emission” artifact).
+</p><p>The trail is calculated using <em>cardinal interpolation</em>, so it always produces nicely curved
+trails that follow the curvature of the geometry’s movement.
+</p><p>A very important aspect is that <strong>there’s no need to use substepping at all</strong> to get a
+continuous emission. (Also, keep in mind that substepping only reduces the problem but
+doesn’t eliminate it.)
+</p><p>This node also provides support for implementing subframe-accurate particle emission and death
+(e.g. for particle simulations that has to be timewarped or retimed into slow-motion).
+It can generate subframe-accuracy attributes to be inherited by particles
+(<code>birthtime</code> and <code>phase</code>, the latter being the fractional sub-frame birth time).
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This node is faster, more controllable, and gives more accurate results
+than the built-in (volume-based) FLIP fluid emitters (in Houdini 12.0.xxx).
+</p><p>To use it with particle fluids, create the fluid emitter as usual (from the shelf),
+then replace the fluid source SOP with this node.
+</p> </div></div> </div></div><div class="heading" id="idm546158752"><h2>Drawbacks</h2><div class="headingcontent"><ol><li><p>Speed —
+</p><p>To get those nicely-curved, <em>cardinal-interpolated</em> trails, the input geometry is sampled
+at 3 different time samples, which can be expensive. If the geometry input is built from
+lots of SOPs, it’ll be faster if cached before wiring it into the Trail Scatter SOP
+(e.g. with a <a href="../../sop/cache">Cache</a> or a <a href="/nodes/sop/qLib::waypoint_ql::1">Waypoint qL SOP</a> node).
+</p></li><li><p>Topology —
+</p><p>This operator doesn’t support geometry with changing topology.
+As an alternative, the <a href="/nodes/sop/qLib::pointjitter_ql::1">PointJitter qL SOP</a> can be used
+to jitter the source geometry along its velocity vectors, before using it as an emitter.
+</p><p>For the same reason the <code>Scatter based on primitive area</code> toggle is also not recommended –
+the scattered point locations change so much from frame to frame that the Trail Scatter
+can’t construct a valid trail.
+(It might work for non-deforming geometry, though.)
+</p></li></ol> </div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="scatter">Scatter
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="num_points_scale_">Num Points Scale %
+ </td><td class="dd "><p>This value acts as a multiplier on the number of scattered points.
+It can be used to apply gradual changes to particle emission amounts.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Use this value for animating emission (this is explicitly designed for that purpose).
+Do <strong>not</strong> animate the <em>Number of Points</em> parameter.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="exponent">Exponent
+ </td><td class="dd "><p>An additional exponent value applied to the multiplier. (The default value of <code>2</code>
+results of linear changes to the above parameter to appear linear “visually”.)
+</p> </td></tr></table><p>See the <a href="../../sop/scatter">Scatter SOP</a> help for other parameter descriptions.
+</p><p>(Note that for deforming geometry it’s usually better to turn off
+<em>Scatter Based on Primitive Area</em>.)
+</p> </td></tr><tr class="defn"><td class="dt " id="interpolator">Interpolator
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="dop_sub_steps">DOP Sub Steps
+ </td><td class="dd "><p>Substep (or oversampling) setting of the related DOP (or POP) simulation.
+Make sure the values match (the easiest way of it is to link the DOP or POP
+network’s <em>Substep</em> or <em>Oversampling</em> value to this parameter).
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>It’s good practice to <em>always</em> link your DOP network’s <code>Sub Steps</code>
+(for POPs, <code>Oversampling</code>) parameter to this field.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="add_particle_system">Add Particle System
+ </td><td class="dd "><p>Creates the resulting points as a particle system. This is required for particle
+fluids (for the DOP network emitter).
+</p> </td></tr><tr class="defn"><td class="dt " id="add_point_group">Add Point Group
+ </td><td class="dd "><p>Creates a point group, containing all points.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This can be convenient if used with a <a href="../../dop/sourcevolume">Source Volume DOP</a>,
+as it requires a source group by default (from Houdini 13).
+</p> </div></div> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="segment">Segment
+ </td><td class="dd "><p>Parameters for controlling the generated trail.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="trail_direction">Trail Direction
+ </td><td class="dd "><p>The direction to extend the trail along (backwards or forwards).
+</p> </td></tr><tr class="defn"><td class="dt " id="subframe_min_max">Subframe Min, Max
+ </td><td class="dd "><p>Start and end of the trail, within the current trail time domain.
+(Usually there’s no need to adjust them.)
+</p> </td></tr><tr class="defn"><td class="dt " id="placement_exponent">Placement Exponent
+ </td><td class="dd "><p>This parameter acts as a bias on the uniform distribution of trail points.
+(Usually there’s no need to adjust.)
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="attributes">Attributes
+ </td><td class="dd "><p>Additional generated attributes on the trail points.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="birth_phase">Birth Phase
+ </td><td class="dd "><p>A <code>[0..1]</code> normalized value for each trail point, specifying its relative
+position within the trail.
+</p> </td></tr><tr class="defn"><td class="dt " id="birth_time">Birth Time
+ </td><td class="dd "><p>This is <em>subframe-accurate birth time</em>.
+</p><p>Since the trail represents a time range (e.g. one frame for substep <code>1</code>),
+each trail point has an individual birth time within this range. This
+can be stored in this attribute.
+</p><p>This attribute can be used to calculate subframe-accurate particle deaths
+(see <a href="/nodes/sop/qLib::timeblend_ql::1">TimeBlend qL SOP</a>).
+</p> </td></tr><tr class="defn"><td class="dt " id="rel_birth_time">Rel. Birth Time
+ </td><td class="dd "><p>Same as <code>Birth Time</code> above, but relative to the nearest whole frame.
+This can be used for subframe-accurate particle evaluation
+(see <a href="/nodes/sop/qLib::timeblend_ql::1">TimeBlend qL SOP</a>).
+</p><p>The value ranges for a substep of <code>1</code>:
+</p><ul><li><p>Backwards: <code>[-1/$FPS ... 0]</code>
+</p></li><li><p>Forwards: <code>[0 ... 1/$FPS]</code>
+</p></li></ul><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This can be calculated using the expression <code>$T % (1.0/$FPS)</code>.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="fps_time">FPS, Time
+ </td><td class="dd "><p>The current frames-per-second settings and the current time to pass along to
+the interpolation function.
+Used for generating values for the above attributes.
+Usually there’s no need to touch these.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="velocity_components">Velocity Components
+ </td><td class="dd "><p>Controls for the velocity values generated on the points of the trail scatter.
+(It is a weighted sum of multiple velocity sources – make sure the sum of the
+weights (“%”) doesn’t exceed <code>1</code>.)
+</p><table class="defntable"><tr class="defn"><td class="dt " id="emit_velocity_">Emit Velocity %
+ </td><td class="dd "><p>This is the velocity calculated from the trajectory of the moving
+geometry (individual vector directions are adjusted according to their relative
+position in the trail).
+</p> </td></tr><tr class="defn"><td class="dt " id="input_velocity_">Input Velocity %
+ </td><td class="dd "><p>This is the velocity attribute inherited from the source geometry (if exists).
+</p> </td></tr><tr class="defn"><td class="dt " id="-G0hQ-7DjImY8obEz5xotQ==">Jitter Along Input Velocity
+ </td><td class="dd "><p>This applies a jitter to the scattered points, along the input velocity vectors (see above).
+This is similar to the method described in <a href="/nodes/sop/qLib::pointjitter_ql::1">Point Jitter qL SOP</a>.
+</p> </td></tr></table><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>If not set properly, these settings can re-introduce some of the “segmented emission look”
+or similar artifacts. In non-trivial cases some trial-and-error experimenting
+might be needed to get the desired look.
+</p><p>(As a guideline, stick to either Emit or Input velocity and don’t mix them if possible.)
+</p> </div></div> </td></tr></table></div><p>----
+</p><p>pros:
+</p><ul><li><p>emission from the generated point cloud gives gap-free emitted particles;
+</p></li><li><p>calulates velocity vectors both for obj and sop level transformations;
+</p></li><li><p>it is faster and more accurate fluid emitter than the built-in one;
+</p></li></ul><p>practical
+</p><p>cons/bugs:
+</p><ul><li><p>(FIXED) animated 'seed' value is not yet supported
+</p></li><li><p>(FIXED) forwards/backwards get screwed up at substep 5, 10, (...)
+</p><ul><li><p>'fix': hackety-hack at world_space/emitter_source_worldspace/slice param
+</p><ul><li><p>should be okay up to about 20 substeps ( blame floating point! :( )
+</p></li></ul></li></ul></li></ul><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>jitter points along resulting velocity vectors
+</p></li><li><p>make sure emitter velocity has the same magnitude, independent of any substep settings (i think its ok)
+</p></li><li><p>velocity scale parameters should work in the negative range as well
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-02-07
+ </td><td class="dd "><ul><li><p>Added 2nd random seed missing from the UI
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-01-15
+ </td><td class="dd "><ul><li><p>Can now create a point group for the resulting points (in accord with the H13 fluid emitter).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-03
+ </td><td class="dd "><ul><li><p>LOD multiplier value
+</p></li><li><p>Descriptive parm (info displayed in network view)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-01
+ </td><td class="dd "><ul><li><p>If enabled, <code>phase</code> and <code>birthtime</code> attributes now define their local variable counterparts.
+</p></li><li><p>Added <code>relbirthtime</code> attribute support.
+</p></li><li><p>Better Help card (still wip, though).
+</p></li></ul> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.2
+ </td><td class="dd "><p>Added support for creating birth time and birth phase attributes on the generated points
+(allows for subframe-exact particle interpolation).
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>The first version included in qLib.</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="miniheading"><a href="#idm546856576">Continuous particle emission</a></li><li class="miniheading"><a href="#idm546158752">Drawbacks</a></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::scatter_ql::1">Scatter qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::timeblend_ql::1">Time Blend qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::pointjitter_ql::1">PointJitter qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::waypoint_ql::1">Waypoint qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/scatter">Scatter</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/trail">Trail</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

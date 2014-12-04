@@ -1,0 +1,187 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Point Topology qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/VIEW/display_particle_origins.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/VIEW/display_particle_origins.png")'>Point Topology qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Performs various topology-related (or other specific) queries and stores the results in point attributes.</p><p>This operator can generate point attributes and/or point groups, based on the points'
+topological properties. There’s a built-in visualizer to quickly display the results.
+</p><p><span class=""><img src="point_topology_ql-1/point_topology_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Detecting coincident points (the un-fused points at the tube caps' edges).</em>
+<em>The integrated visualizer is enabled to display the results.</em>
+</p></li></ul><p>Use cases include:
+</p><ul><li><p>Finding and visualizing coincident points (“un-Fused”, see image above)
+</p></li><li><p>Counting topological neighbours (and group endpoints for curves)
+</p></li><li><p>Visualizing points on geometry borders (to detect possible “geometry leaks”)
+</p></li></ul><p>It can also generate other miscellaneous “convenience” attributes
+(e.g. relative age for particles).
+</p><div id="description" class="section"><h2 class="section">Description</h2><p>Various queries are available:
+</p><table class="dl"><tr class="defn"><td class="dt ">Coincident Point Count
+ </td><td class="dd "><p>Finds out how many points occupy the same spatial coordinate.
+(Can be useful to detect un-<a href="../../sop/fuse">Fused</a> points.)
+Optionally, multiple coincident points can be grouped.
+The visualization mode can be used to quickly inspect geometry for un-fused points.
+</p> </td></tr><tr class="defn"><td class="dt ">Neighbour Count
+ </td><td class="dd "><p>Determines the number of topological neighbours for each point
+(ie. connected with an edge).
+Optionally, points with small neighbour count (e.g. curve endpoints
+or “lonely” points) can be grouped.
+</p> </td></tr><tr class="defn"><td class="dt ">Borders
+ </td><td class="dd "><p>For each geometry point, it determines if it is on a geometry boundary,
+and stores the information in an attribute and/or group(s).
+</p> </td></tr><tr class="defn"><td class="dt ">Indices &amp; Attributes (point, vertex, etc.)
+ </td><td class="dd "><p>This section has options for creating various convenience attributes
+for several geometry classes (regular geometry, particles, L-systems).
+</p><table class="dl"><tr class="defn"><td class="dt ">Geometry
+ </td><td class="dd "><p>Stores point or vertex indices (vertex counts, etc.) as per-point attribute(s).
+The vertex index is relative to the primitive the point belongs to.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Most vertex- and primitive-related values are usually ambiguous on polyhedra, since most points belong to
+more than one primitive. These values make more sense on curves, or row/column based geometry
+(e.g. NURBS or meshes).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Particles, L-Systems
+ </td><td class="dd "><p>Various per-point attributes can be created
+(such as relative age for particles/L-systems, etc.)
+</p> </td></tr></table> </td></tr></table></div><p><span class=""><img src="point_topology_ql-1/point_topology_ql_sop_neighbours.png" title="" class=""></img></span>
+</p><ul><li><p><em>For each point, the number of topological neighbours (i.e. connected with an edge) is stored in an attribute</em>
+<em>(with the visualizer displaying 3 neighbours with black, 7 with bright yellow.)</em>
+</p></li></ul><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="visualization">Visualization
+ </td><td class="dd "><p>Enable visualization of various topological properties. If enabled, a <code>Visualization</code> tab will appear in
+all parameter sections that support it. (All visualizations are layered on top of each other in an additive
+fashion.)
+</p><table class="defntable"><tr class="defn"><td class="dt " id="disabled">Disabled
+ </td><td class="dd "><p>No visualization.
+</p> </td></tr><tr class="defn"><td class="dt " id="colors">Colors
+ </td><td class="dd "><p>A specified value range is mapped to a color ramp, then displayed as per-point colors.
+</p> </td></tr><tr class="defn"><td class="dt " id="colors__points">Colors + Points
+ </td><td class="dd "><p>A particle system is added to the geometry points to make them visually more distinctive.
+</p> </td></tr><tr class="defn"><td class="dt " id="colors_points_only">Colors, Points Only
+ </td><td class="dd "><p>All geometry but the point particles will be removed (all topology-related calculations will
+still be correct).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="base_color">Base Color
+ </td><td class="dd "><p>The default (base) color for the various visualization layers.
+</p><p>If the input geometry already has a color attribute, this parameter will be ignored.
+(Use the “set” switch on the right to always force-override with the base color.)
+</p> </td></tr><tr class="defn"><td class="dt " id="coincident_points">Coincident Points
+ </td><td class="dd "><p>Points are considered coincident if they are closer than a specified minimum distance (tolerance).
+</p><table class="defntable"><tr class="defn"><td class="dt " id="count_coincident_points">Count Coincident Points
+ </td><td class="dd "><p>Enable counting of coincident points.
+</p> </td></tr><tr class="defn"><td class="dt " id="search_radius">Search Radius
+ </td><td class="dd "><p>Distance tolerance for coincident point detection.
+Points closer than this distance are considered coincident.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Using larger values for this radius can emulate behaviour similar to the
+nearest-neighbour calculation of the <a href="../../sop/scatter">Scatter</a> SOP.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="max_points">Max Points
+ </td><td class="dd "><p>The maximum number of points to be considered as coincident within the search radius.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This limit applies even if there are more points occupying the same location.
+(In that case try increasing this value.)
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="attribute_variable">Attribute, Variable
+ </td><td class="dd "><p>Attribute to store the point count. (All coincident points will have the same count value.)
+</p> </td></tr><tr class="defn"><td class="dt " id="group">Group
+ </td><td class="dd "><p>Name of a point group to be created, based on a point count criterion (see below).
+</p> </td></tr><tr class="defn"><td class="dt " id="grouping_criterion">Grouping Criterion
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="equal_or_greater">Equal or Greater
+ </td><td class="dd "><p>Group points which have the given number of coincidents, or more.
+</p> </td></tr><tr class="defn"><td class="dt " id="equal">Equal
+ </td><td class="dd "><p>Group points that have exactly the same coincidents as specified.
+</p> </td></tr><tr class="defn"><td class="dt " id="equal_or_less">Equal or Less
+ </td><td class="dd "><p>Group points which have the given number of coincidents, or less.
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="neighbours">Neighbours    
+ </td><td class="dd "><p>Topological neighbour counting.
+Points are considered neighbours if they are connected through a single edge.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="count_neighbours">Count Neighbours
+ </td><td class="dd "><p>Enable counting of neighbours for each point.
+</p> </td></tr></table><p>For description of parameters see the <code>Coincident Points</code> section above.
+</p> </td></tr><tr class="defn"><td class="dt " id="borders">Borders
+ </td><td class="dd "><p>Determines if a point is on a geometry boundary or border.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="detect_border_points">Detect Border Points
+ </td><td class="dd "><p>Enable geometry boundary point detection.
+</p> </td></tr><tr class="defn"><td class="dt " id="attribute_variable">Attribute, Variable
+ </td><td class="dd "><p>Attribute to store the on-boundary status.
+</p> </td></tr><tr class="defn"><td class="dt " id="values_border_inside">Values (Border, Inside)
+ </td><td class="dd "><p>Attribute values for border and inside status, accordingly.
+</p> </td></tr><tr class="defn"><td class="dt " id="0q9Vds4vaUGjCjuLEMHQgA==">Border Group, Inside Group
+ </td><td class="dd "><p>If enabled, points are added to the group(s) where they belong.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="indices__attributes">Indices &amp; Attributes
+ </td><td class="dd "><p>Storing of various index counts (or other convenience values) as per-point attributes.
+(Note that most vertex-related indices are make best sense for curves or row/column based surfaces –
+e.g. curves, etc.)
+</p><table class="defntable"><tr class="defn"><td class="dt " id="geometry">Geometry
+ </td><td class="dd "><p>Extract various geomety-related indices.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="point_index">Point Index
+ </td><td class="dd "><p>Store the point index of each point.
+(This is slightly analogous to the <code>origin</code> attribute in POP networks.)
+</p> </td></tr><tr class="defn"><td class="dt " id="point_idx_01">Point Idx [0..1]
+ </td><td class="dd "><p>Store point indices in a percentage-type format (in the range of <code>[0..1]</code>).
+</p> </td></tr><tr class="defn"><td class="dt " id="vertex_index">Vertex Index
+ </td><td class="dd "><p>Store vertex indices.
+(Note that in order to get proper results for a polymesh, its points have to be un<a href="../../sop/fuse">Fuse</a>d first.)
+</p> </td></tr><tr class="defn"><td class="dt " id="vertex_idx_01">Vertex Idx [0..1]
+ </td><td class="dd "><p>Store vertex indices, percentage-style (in the range <code>[0..1]</code>).
+(Note that for curves this is actually very similar to uniform parametrization.)
+</p> </td></tr><tr class="defn"><td class="dt " id="vertices_on_prim">Vertices on Prim
+ </td><td class="dd "><p>Store the vertex count of the related primitive, for each point.
+</p> </td></tr><tr class="defn"><td class="dt " id="primitive_index">Primitive Index
+ </td><td class="dd "><p>Store the index of the primitive the given points belongs to.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="particles">Particles
+ </td><td class="dd "><p>Extract various particle-related convenience values.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="age_01">Age [0..1]
+ </td><td class="dd "><p>Store per-particle normalized age as a new attribute.
+(Same as the <code>$LIFE</code> local variable.)
+</p> </td></tr><tr class="defn"><td class="dt " id="current_age_life_span">Current Age, Life Span
+ </td><td class="dd "><p>The values of <code>age</code> and <code>life</code> VEX variables returned as attributes.
+</p> </td></tr><tr class="defn"><td class="dt " id="velocity_length">Velocity Length
+ </td><td class="dd "><p>The magnitudes of per-point velocity vectors <code>v</code>.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="lsystems">L-Systems
+ </td><td class="dd "><p>Various L-system-related convenience attributes.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="generation_01">Generation [0..1]
+ </td><td class="dd "><p>Store the normalized value of the L-system <code>gen</code> attribute as a new attribute.
+(Requires the <code>gen</code> per-point attribute to be present.)
+</p><p>(The <code>gen</code> attribute stores the L-system generation depth, but it has the same
+value for each point in the same L-system primitive.)
+</p> </td></tr><tr class="defn"><td class="dt " id="age_01">Age [0..1]
+ </td><td class="dd "><p>Store the normalized value of the L-system <code>lage</code> attribute as a new attribute.
+(Requires the <code>lage</code> per-point attribute to be present.)
+</p><p>(The <code>lage</code> attribute is similar to <code>gen</code>, but it increases within the same
+L-system primitive as well – it act as a parametrization of some sort.)
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="remove_attribs">Remove Attribs
+ </td><td class="dd "><p>After generating the new attribute(s), this convenience field allows old attributes
+to be deleted (if they're not needed any further).
+</p> </td></tr></table></div><div id="todo" class="section"><h2 class="section">Todo</h2><ul><li><p>Borders' visualization now works only if the attribute is generated
+</p></li><li><p>Option for outputting integers or floats where ints are applicable by default
+</p></li><li><p>...
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-10-18
+ </td><td class="dd "><ul><li><p>Added “Velocity Length” particle option (magnitude of per-point <code>v</code> attribute)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-15
+ </td><td class="dd "><ul><li><p>Prefixed all internal vopsop params so they wouldn’t collide
+with regular geometry attributes (e.g. “radius”, etc.)
+</p></li><li><p>Added Point Group parameter for Coincident Points and Neighbours tabs
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-08
+ </td><td class="dd "><ul><li><p>Added “Borders” tab (to detect geometry border edge points)
+</p></li><li><p>Added display gamma
+</p></li><li><p>“Base Color” can now be switched off
+</p></li><li><p>Minor UI cleanups
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-10-01
+ </td><td class="dd "><ul><li><p>Changed all visualization ramps to HSV mode (it’s usually much more useful in visualizations).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-08-21
+ </td><td class="dd "><ul><li><p>Added support for the following attributes (“life” decoupling) —
+</p><ul><li><p>Particle current age, life span
+</p></li></ul></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-19
+ </td><td class="dd "><ul><li><p>Renamed some parameters (“Point Index”, “Vertex Index”, coi_grp_num – this should bump to interface v2)
+</p></li><li><p>Added default expressions for all variable fields
+</p></li><li><p>Added descriptive parm (displays extra info in the network view)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-07
+ </td><td class="dd "><ul><li><p>Now deletes detail attributes as well (optional post-operation attribute cleanup).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-02-15
+ </td><td class="dd "><ul><li><p>Added support for the following attributes —
+</p><ul><li><p>Particle normalized age
+</p></li><li><p>L-system normalized generation and age
+</p></li></ul></li><li><p>Added post operation: remove a list of specified attributes
+</p></li><li><p>Improved performance when vertex-related indices are not queried.
+</p></li></ul> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.3
+ </td><td class="dd "><ul><li><p>Added visualization modes for coincidents and neighbours.
+</p></li><li><p>Help card enhancements.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Version 0.0.2
+ </td><td class="dd "><p>Interfacelift; better Help card.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#description">Description</a></strong></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">Todo</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::attrib_builder_ql::1">Attrib Builder qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::attr_visualize_ql::1">Attr Visualize qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::attrib_ramp_ql::1">Attrib Ramp qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/fuse">Fuse</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/facet">Facet</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

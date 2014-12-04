@@ -1,0 +1,35 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Twist qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/twist.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/twist.png")'>Twist qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 2</strong>
+</p><p class="summary">Twists and/or twirls geometry along an axis.</p><p><span class=""><img src="twist_ql-2/twist_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>The twist deformer applied to the Stanford Bunny.</em>
+</p></li></ul><p>This is an enhanced version of the original <a href="../../sop/twist">Twist SOP</a>.
+</p><p>This deformer rotates geometry points around the main axis of the deformer.
+Rotation amount can be adjusted at the top and the bottom of the effect,
+and between the center and the outer perimeter for each end.
+</p><p>This total of four angle parameters allow for twist- or twirl-like effects,
+or any combination of the two.
+</p><p><span class=""><img src="twist_ql-2/twist_ql_sop_twirl.png" title="" class=""></img></span>
+</p><ul><li><p><em>A simple twirl deformation (the preset button was used to set up the proper parameter links).</em>
+</p></li></ul><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="angle_setup_presets">Angle setup presets
+ </td><td class="dd "><p>Menu items to quickly set up expression links to have either twist- or twirl-like effects.
+(All other angular parameter values will be reset as well.)
+</p> </td></tr><tr class="defn"><td class="dt " id="start_angles">Start Angles
+ </td><td class="dd "><p>Rotation angles at the top end of the axis.
+</p> </td></tr><tr class="defn"><td class="dt " id="end_angles">End Angles
+ </td><td class="dd "><p>Rotation angles at the bottom end of the axis.
+</p> </td></tr><tr class="defn"><td class="dt " id="startend_biasgain">Start-End Bias/Gain
+ </td><td class="dd "><p>Bias and gain interpolation modifiers, top-down along the main axis.
+</p> </td></tr><tr class="defn"><td class="dt " id="inout_biasgain">In-Out Bias/Gain
+ </td><td class="dd "><p>Bias and gain interpolation modifiers, center-to-edge from the main axis.
+</p> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 2</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-02-23
+ </td><td class="dd "><ul><li><p>Fully brought up-to-date to contain all the deformer-related goodies there is
+</p></li><li><p>Bumped to <em>interface version 2</em> (the asset is not experimental, and lots of parameter names are changed)
+</p></li></ul> </td></tr></table><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-02-18
+ </td><td class="dd "><ul><li><p>Minor UI/help updates
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-01-03
+ </td><td class="dd "><ul><li><p>Internal cleanups &amp; cosmetics
+</p></li><li><p>Now uses the new deformer building block nodes
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">...
+ </td><td class="dd "><p>Previous versions.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::bend_ql::2">Bend Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::bias_deformer_ql::1">Bias Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::deform_pcloud_ql::1">Deform by Point Cloud qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::deformbysurface_ql::1">Deform by Surface qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::mountain_deformer_ql::1">Mountain Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::noise_ql::1">Noise qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::pointjitter_ql::1">PointJitter qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::taper_ql::1">Taper Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::twist_ql::2">Twist Deformer qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

@@ -1,0 +1,70 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Sweep Plus qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/sweep.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/sweep.png")'>Sweep Plus qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Creates a surface by sweeping cross-sections along a backbone curve with ramp parameters controling scale and twist.</p><p>This node is a replacement of the original <a href="../../sop/sweep">Sweep SOP</a>, providing additional features,
+such as reversing input curve directions, refining of the path curve, scale/twist/roll driven by per-point
+attributes and/or ramp controls, and basic UV coordinate generation.
+</p><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Sweep
+ </td><td class="dd "><p>See the <a href="../../sop/sweep">Sweep</a> documentation for parameters.
+Additional parameters are described below.
+</p><table class="dl"><tr class="defn"><td class="dt ">Default Tube Radius
+ </td><td class="dd "><p>Radius of the default circular profile (available only if no profile curve connected).
+</p> </td></tr><tr class="defn"><td class="dt ">Backbone Refine
+ </td><td class="dd "><p>The number of divisions to create along the path spline (if enabled).
+</p><p>This can be useful if the resulting surface doesn’t follow the path curve
+accurately enough (might happen with path curves with points placed
+too un-evenly along the curve).
+</p> </td></tr><tr class="defn"><td class="dt ">Reverse Cross Section(s), Reverse Backbone
+ </td><td class="dd "><p>Reverse the direction of the profile and/or path curve(s).
+</p><p>(e.g.: if the surface normals of the resulting geometry point inwards, reverse cross-section curve direction.)
+</p> </td></tr><tr class="defn"><td class="dt ">Scale
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Scale Multiplier
+ </td><td class="dd "><p>Global scale multiplier for profile scale.
+</p> </td></tr><tr class="defn"><td class="dt ">Profile Scale
+ </td><td class="dd "><p>Modulates the profile along the backbone, default is 1.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Twist        
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Twist Multiplier
+ </td><td class="dd "><p>Multiplyer of the <em>Profile Twist</em> parameter in degrees.
+</p> </td></tr><tr class="defn"><td class="dt ">Profile Twist
+ </td><td class="dd "><p>Modulates the twist parameter along the backbone, default is 0 (no twist).
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Output
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Add Texture UVs
+ </td><td class="dd "><p>A quick convenience switch to generate basic UV coordinates for the resulting surface.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>It is geared towards working with parametric-type geometry, so make sure all inputs
+are of that type (NURBS curves, etc.)
+</p><p>Also, make sure the <em>Cycle Type</em> parameter is set to a mode that supports UV generation
+(marked with <code>*</code> in the UI).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Cross Section(s), Backbone
+ </td><td class="dd "><p>Parametrization setting for UV coordinates generation for the cross section and backbone curves.
+(See the <a href="../../sop/texture">UV Texture SOP</a> for description.)
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>The <em>Arc Length Spline</em> mode can cause some “swimming” of the texture for animated path geometry.
+</p> </div></div> </td></tr></table> </td></tr></table></div><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>To have proper UV texturing coordinates, do the following:
+</p><ul><li><p>Assign UVs to the backbone spline using an <a href="../../sop/texture">UV Texture</a>, SOP (using one of its <em>Spline</em> modes)
+</p></li><li><p>Assign UVs to the cross section curve(s) the same way, but rotate the UVs by <code>-90</code> degrees.
+</p></li><li><p>Set <em>Cycle Type</em> to “One Primitive at a Time” (or “Cycle Primitives”).
+</p></li></ul> </div></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-02-20
+ </td><td class="dd "><ul><li><p>Backbone-related parameters now work properly if there is a reference path (3rd input)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-07
+ </td><td class="dd "><ul><li><p>Generates a tube if no profile connected (“quick tube” mode – with a single radius parameter.)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-08-12
+ </td><td class="dd "><ul><li><p>Sweep Plus qL is retired, the name is Sweep qL now;
+</p></li><li><p>Completely removed the coincident path points' merging option (the user can fall back to using a Fuse SOP if this is needed)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-08-12
+ </td><td class="dd "><ul><li><p>'Remove Coincident Points on Path' is now <em>off</em> by default.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-08-11
+ </td><td class="dd "><ul><li><p>Options for reversing direction of profile and path curves
+</p></li><li><p>Option for refining backbone (path) resolution
+</p></li><li><p>Options for generating basic UV coordinates for the resulting surface
+</p></li><li><p>Minor UI fixes/changes.
+</p></li></ul> </td></tr></table><p>—
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.1.3
+ </td><td class="dd "><ul><li><p>Fixed last-vertex mismatch in scale/twist ramp evaluation
+</p></li><li><p>Support for per-point scale and roll attributes on backbone curve 
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Version 0.1.2
+ </td><td class="dd "><p><em>Turns</em> parameter deleted. 
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.1
+ </td><td class="dd "><p>Added Profile Scale Multiplier/Turns.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.0
+ </td><td class="dd "><p>Initial release.</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/sweep">Sweep</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/texture">UV Texture</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

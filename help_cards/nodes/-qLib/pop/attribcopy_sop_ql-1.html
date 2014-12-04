@@ -1,0 +1,35 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>AttribCopy SOP qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/attribcopy.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/attribcopy.png")'>AttribCopy SOP qL<span class="posttitle"> particle node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Copy the specified attribute from a SOP geometry to the corresponding particles.</p><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Activation
+ </td><td class="dd "><p>...
+</p> </td></tr><tr class="defn"><td class="dt ">Source Group
+ </td><td class="dd "><p>...
+</p> </td></tr><tr class="defn"><td class="dt ">SOP
+ </td><td class="dd "><p>Path/name of the SOP node to copy attribute values from.
+</p> </td></tr><tr class="defn"><td class="dt ">Point Indexing
+ </td><td class="dd "><p>These parameters provide help for mapping the SOP geometry point order to the point order
+of the POP particles.
+</p><table class="dl"><tr class="defn"><td class="dt ">Use Origin Attribute
+ </td><td class="dd "><p>The <code>origin</code> attribute is a per-point index: for each particle it stores the point index
+for its corresponding (source) SOP geometry point.
+</p><p>The origin attribute will be used for SOP-to-POP mapping if this toggle is enabled.
+</p> </td></tr><tr class="defn"><td class="dt ">Origin Attr Name
+ </td><td class="dd "><p>Name of the aforementioned origin attribute (called <code>origin</code> by default).
+</p> </td></tr><tr class="defn"><td class="dt ">Origin Index
+ </td><td class="dd "><p>...
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Attributes
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Attribute Type
+ </td><td class="dd "><p>Type of the source attribute on the SOP geometry (<code>float</code>, <code>vector</code> or <code>vector4</code> type).
+</p> </td></tr><tr class="defn"><td class="dt ">Input Attribute
+ </td><td class="dd "><p>Name of the input attribute to copy from the SOP geometry.
+</p> </td></tr><tr class="defn"><td class="dt ">Output/POP Attribute
+ </td><td class="dd "><p>Name of the attribute to copy to in the POP network.
+</p> </td></tr><tr class="defn"><td class="dt ">Out Local Variable
+ </td><td class="dd "><p>Name of the local variable associated with the output (POP) attribute.
+</p> </td></tr></table> </td></tr></table></div><div id="todo" class="section"><h2 class="section">Todo</h2><p>Finish this help.
+</p></div><div id="Release_Notes" class="section"><h2 class="section">Release Notes</h2><p>interface version 1 —
+</p><table class="dl"><tr class="defn"><td class="dt ">2012-11-10
+ </td><td class="dd "><ul><li><p>Added parameter field for output local variable.
+</p></li><li><p>Improved the help card a bit.
+</p></li></ul> </td></tr></table><p>older versions —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>Initial release.</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">Todo</a></strong></li><li class="minisection"><strong><a href="#Release_Notes">Release Notes</a></strong></li></ul></div></div></div></body></html>

@@ -1,0 +1,97 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Source qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/POP/source.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/POP/source.png")'>Source qL<span class="posttitle"> particle node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">A more convenient alternative for the original Source POP.</p><p>This operator is a wrapper around the original Source POP, providing the following additional/alternative features:
+</p><ul><li><p>Birth rates have multiplier values (for easier gradual emission adjustment)
+</p></li><li><p>A global birth rate multiplier is also provided (to reduce overall particle count, for faster previews, etc.)
+</p></li><li><p>Useful presets for activations and birth rates
+</p></li><li><p>Lifespan variance is specified using min/max values
+</p></li><li><p>Restrictive default settings for attribute inheritance (not inheriting all attributes by default, just velocity and up vector)
+</p></li></ul><div id="Parameters" class="section"><h2 class="section">Parameters</h2><p>(Only the additional parameters are described here.
+See the <a href="../../pop/source">Source POP</a> documentation for the regular node parameters.)
+</p><table class="dl"><tr class="defn"><td class="dt ">POP Network
+ </td><td class="dd "><p>Name of the POP network that contains this node. The path “<code>..</code>” is usually fine – this parameter needs to be set
+only if the Source node is within a subnet in the POP network.
+</p><p>The container POP network path is needed for certain operations (e.g. creating a global rate multiplier) or
+expressions (e.g. preset for first frame-only emission).
+</p> </td></tr><tr class="defn"><td class="dt ">Create &amp; Link to Popnet Global Rate
+ </td><td class="dd "><p>This button will create a “<code>Global Rate Mult %</code>” parameter on the parent POP network container and links this parameter
+to the same parameter on the Source SOP.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>By linking all Sources to the container this way, the total amount of processed particles can be easily controlled.
+(The fastest way is to link one Source, then copy the <code>ch()</code> expression from that node to all the other Sources.)
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Source (tab)
+ </td><td class="dd "><p>No additional features.
+</p> </td></tr><tr class="defn"><td class="dt ">Birth (tab)
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Global Rate Mult %
+ </td><td class="dd "><p>An overall emission rate multiplier, affecting all emission types.
+All emission rates get multiplied with this value.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>(todo: tip about wedged particles workflow)
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Impulse Activation
+ </td><td class="dd "><p>Same as the original Source POP parameter.
+</p><p>There is a menu preset that provides emission on the first frame
+of the particle simulation (also takes preroll into account).
+</p> </td></tr><tr class="defn"><td class="dt ">Impulse Birth Rate
+ </td><td class="dd "><p>Same as the original Source POP parameter. Note that this is
+a <em>per-frame</em> emission amount.
+</p> </td></tr><tr class="defn"><td class="dt ">Impulse Mult %
+ </td><td class="dd "><p>A multiplier on the impulse birth rate. Useful to add gradual changes
+to emission rates (e.g. animation) without animating the rate
+parameter itself.
+</p> </td></tr><tr class="defn"><td class="dt ">Constant Activation
+ </td><td class="dd "><p>See <em>Impulse Activation</em> above (same presets provided).
+</p> </td></tr><tr class="defn"><td class="dt ">Constant Birth Rate
+ </td><td class="dd "><p>Same as the original Source POP parameter. Note that this is
+a <em>per-second</em> emission amount (i.e. per-frame values should be
+multiplied by <code>$FPS</code> to get the expected result).
+</p> </td></tr><tr class="defn"><td class="dt ">Constant Mult %
+ </td><td class="dd "><p>See <em>Impulse Mult %</em> above.
+</p> </td></tr><tr class="defn"><td class="dt ">Life Expectancy Type
+ </td><td class="dd "><p>The way of specifying particle lifespan settings.
+</p><table class="dl"><tr class="defn"><td class="dt ">Min/max
+ </td><td class="dd "><p>Lifespan values will be chosen at random from a min/max value range.
+</p> </td></tr><tr class="defn"><td class="dt ">Life +- variance
+ </td><td class="dd "><p>Lifespans will be generated by randomly picking numbers, centered at
+the expectancy value with the given variance (default Houdini behaviour).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Life Min, Max
+ </td><td class="dd "><p>Lifespan range of the emitted particles (<em>per-second</em>).
+</p><p>These are min/max settings, meaning that all particles will live
+at least as long as <em>Life Min</em>, but no particle will live longer
+than <em>Life Max</em>.
+</p> </td></tr><tr class="defn"><td class="dt ">Life Expectancy, Life Variance
+ </td><td class="dd "><p>Lifespan settings for life/variance mode. (This is the original
+emitter behaviour.)
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Attributes (tab)
+ </td><td class="dd "><p>No additional features.
+</p> </td></tr><tr class="defn"><td class="dt ">Add Attributes (tab)
+ </td><td class="dd "><p>No additional features.
+</p> </td></tr></table></div><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>LIMITATION: Most of the local variables specific to the original Source POP
+are not available in the node parameter fields (most notably <code>$NPT</code>
+which refers to the point count of the emission source geometry).
+</p><p>The exceptions (where all local variables are available) are
+the <strong class="ui">emission rate</strong> and <code>originindex</code> parameter fields. (Due to technical
+issues, these can’t display their proper numeric values, but all variables
+work properly.)
+</p><p>(It’s possible to fix this behaviour for all params, but it would turn node
+internals ugly. As usual, user feedback will decide this question: btw, that means
+<em>you</em> too.)
+</p> </div></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2013-05-25
+ </td><td class="dd "><ul><li><p>Replaced some preset double-quotes to single-quotes to avoid a recurring Houdini bug
+that generates large amount of backslash characters in assets over time.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-20
+ </td><td class="dd "><ul><li><p>Added <code>oversample</code> parameter (linked to container popnet by default).
+Currently it used for emission amount compensation
+(i.e. the source emits the same amount of particles per frame, regardless of POP oversampling settings.)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-19
+ </td><td class="dd "><ul><li><p>Minor UI changes (<code>activation</code> values of <code>0</code> disable related controls)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-01
+ </td><td class="dd "><ul><li><p>Added <code>birthtime</code>, <code>relbirthtime</code> and <code>phase</code> as default inheritable attribute (subframe particle accuracy support)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-01-22
+ </td><td class="dd "><ul><li><p>Minor UI fixes and changes
+</p></li><li><p>More restrictive default settings for attribute inheritance
+</p></li><li><p>Original Source POP variables (e.g. <code>$NPT</code>) now work (but only in the Birth Rate and <code>originindex</code> fields right now)
+</p></li><li><p>Now supports both lifespan (expectancy) modes (min/max and lifespan/variance)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-01-21
+ </td><td class="dd "><p>First version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../pop/source">Source</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::pointattr_ql::1">PointAttr qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::attr_visualize_ql::1">Attr Visualize qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

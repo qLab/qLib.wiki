@@ -1,0 +1,49 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Tile Loader qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/BUTTONS/colors.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/BUTTONS/colors.png")'>Tile Loader qL<span class="posttitle"> compositing node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Builds a single image from a sequence, using the individual images as tiles.</p><p>...
+</p><p><span class=""><img src="tile_loader_ql-1/tile_loader_ql_cop2_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>A sequence of 20 images (pyro sim variations) assembled into a single image.</em>
+<em>An additional "hilite" mask is also created for some specified tile indices,</em>
+<em>and used to highlight certain tiles.</em>
+</p></li></ul><p>...
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This operator uses a texture function to load the images that might apply
+some additional pixel filtering. Although the difference is minimal, the
+results will <em>not</em> be pixel-perfect matches, compared to the original images.
+</p> </div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="source_tile_size">Source Tile Size
+ </td><td class="dd "><p>Resolution of a single tile to be read.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>The output image resolution is the <em>Source Tile Size</em>
+multiplied by <em>Tiles X/Y</em>.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="size_scale">Size Scale
+ </td><td class="dd "><p>An overall scale factor of the entire image.
+</p> </td></tr><tr class="defn"><td class="dt " id="AYnvexGb2mUNwLY6LBowPQ==">Basename, Index Pattern, Postfix
+ </td><td class="dd "><p>Image file name components.
+</p> </td></tr><tr class="defn"><td class="dt " id="tiles_x_y">Tiles X, Y
+ </td><td class="dd "><p>The number of tiles.
+</p> </td></tr><tr class="defn"><td class="dt " id="tile_index_offset">Tile Index Offset
+ </td><td class="dd "><p>...
+</p> </td></tr><tr class="defn"><td class="dt " id="normalize_index_channel">Normalize Index Channel
+ </td><td class="dd "><p>...
+</p> </td></tr><tr class="defn"><td class="dt " id="hilite_mask_tiles">Hilite Mask Tiles
+ </td><td class="dd "><p>If enabled, an additional image channel will be created (named “hilite”).
+This will contain masks for the tiles listed in this field.
+</p> </td></tr><tr class="defn"><td class="dt " id="transformations">Transformations
+ </td><td class="dd "><p>These transformations are applied to each tile before fitting it to
+the output image. (This allows to crop or zoom in on a certain area on
+all tiles.)
+</p> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>finish this help (how to name file sequences, etc.)
+</p></li><li><p>more reasonable default filename parameters (esp. basename)
+</p></li><li><p>index/hilite channels are float32, regardless of any setting?
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-09-19
+ </td><td class="dd "><ul><li><p>Bug fixes:
+</p><ul><li><p>Tile scale was working the opposite way – fixed
+</p></li><li><p>Disabled texture/wrap in tile loading
+</p></li></ul></li><li><p>Enhancements:
+</p><ul><li><p>Should produce better image quality when scaling down tiles
+(attempts to calculate texture derivatives – scale only)
+</p></li></ul></li><li><p>Issues:
+</p><ul><li><p>Loaded tiles are somewhat blurry (?)
+</p></li></ul></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-16
+ </td><td class="dd "><ul><li><p>First version.
+</p></li></ul> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"></ul></div></div></div></body></html>

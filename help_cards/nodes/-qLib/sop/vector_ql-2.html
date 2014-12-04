@@ -1,0 +1,129 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Vector qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/DATATYPES/angle.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/DATATYPES/angle.png")'>Vector qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 2</strong>
+</p><p class="summary">Performs common operations between per-point vector attributes on the input geometry.</p><p>The most common vector-related operations encapsulated in one node. One of the most frequently used operators.
+</p><p><span class=""><img src="vector_ql-2/vector_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>A very useful technique: generating per-point velocity vectors using the difference between
+  the original geometry and its transformed version (by subtracting point positions from each other).
+  The resulting vectors and heat map -- representing vector lengths --
+  are displayed using an </em><a href="/nodes/sop/qLib::attr_visualize_ql::1">Attr Visualize qL SOP</a><em>.</em>
+</p></li></ul><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Although this node might seem a bit monolithic, it encapsulates the most frequently
+required vector-related operations (and it does that within a single VOP SOP, so it is <em>fast</em>).
+</p><p>If the second input is unconnected, it assumes the geometry of the first input.
+</p> </div></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Point Group
+ </td><td class="dd "><p>The group of points affected.
+</p> </td></tr><tr class="defn"><td class="dt ">Operation
+ </td><td class="dd "><p>The main vector operation to be performed.
+The following operations are available.
+</p><table class="dl"><tr class="defn"><td class="dt ">Add
+ </td><td class="dd "><p>Vector addition. (Output components will be the sum of respective A/B input components.)
+</p> </td></tr><tr class="defn"><td class="dt ">Substract (A-B), (B-A)
+ </td><td class="dd "><p>Substraction. Output components will be set the difference between respective A/B input components.
+</p> </td></tr><tr class="defn"><td class="dt ">Mix
+ </td><td class="dd "><p>The A and B vector individual component values will be mixed
+using a blend value (or per-point attribute).
+</p> </td></tr><tr class="defn"><td class="dt ">Cross Product (AxB), (BxA)
+ </td><td class="dd "><p>The output vector will be perpendicular to the plane defined by the two input vectors.
+</p> </td></tr><tr class="defn"><td class="dt ">Multiply (per-component)
+ </td><td class="dd "><p>Output components will be the respective A/B input components, multiplied.
+</p> </td></tr><tr class="defn"><td class="dt ">Pass 1st/2nd Input (A/B)
+ </td><td class="dd "><p>Output the first (or the second) vector input.
+</p><p>All pre- and post-processing operations still apply (including the optional
+dot product and angle calculations.)
+</p> </td></tr><tr class="defn"><td class="dt ">Make Perpendicular
+ </td><td class="dd "><p>The first vector direction will be adjusted to be perpendicular with the
+second vector (while remaining in the same plane, defined by the two vectors).
+</p><p>(Equivalent of performing an AxB then a BxA cross products.)
+</p> </td></tr><tr class="defn"><td class="dt ">Reflect (A, normal B)
+ </td><td class="dd "><p>Calculate reflection direction vectors, using input A as the incoming ray direction,
+and input B as surface normal.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Input
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Vector A/B
+ </td><td class="dd "><p>The two tabs represent separate settings for each of the two sets of vectors.
+All these settings are applied to the vectors (in order) before the main operation.
+</p><table class="dl"><tr class="defn"><td class="dt ">Pre-Compute Normal
+ </td><td class="dd "><p>Precompute normals for the input geometry.
+</p> </td></tr><tr class="defn"><td class="dt ">Vector
+ </td><td class="dd "><p>Type of vector (geometry attribute or constant).
+</p> </td></tr><tr class="defn"><td class="dt ">Attribute Name
+ </td><td class="dd "><p>The name of the vector attribute. (If the second input is not connected
+the attribute is read from the first input.)
+</p> </td></tr><tr class="defn"><td class="dt ">Constant
+ </td><td class="dd "><p>Vector value for the Constant type.
+</p> </td></tr><tr class="defn"><td class="dt ">Normalize
+ </td><td class="dd "><p>Normalize vector value. (Applies to the constant value as well.)
+</p> </td></tr><tr class="defn"><td class="dt ">Scale with
+ </td><td class="dd "><p>Scale the vector with the specified (float) attribute.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Mix Settings
+ </td><td class="dd "><p>These settings are used in <code>Mix</code> mode only.
+</p><table class="dl"><tr class="defn"><td class="dt ">Blend Value
+ </td><td class="dd "><p>A constant mixing value.
+</p> </td></tr><tr class="defn"><td class="dt ">Blend Attribute
+ </td><td class="dd "><p>A per-point float attribute to use as mix value.
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Output
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Normalize Output
+ </td><td class="dd "><p>Applies length normalization right after the main operation.
+</p> </td></tr><tr class="defn"><td class="dt ">Length Multiplier
+ </td><td class="dd "><p>A post-multiplier value for the output vector.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p><strong>Use this value to convert</strong> between <em>regular</em> (per-frame) and <em>velocity</em> (per-second) vectors.
+</p> </div></div><p>Velocity (<code>v</code>) for instance is measured as distance per second – this means a regular unit-length vector
+should be multiplied with <code>$FPS</code> in order to apply this conversion.
+</p><p>There is a small preset menu provided for <code>Multiply</code> for converting between unit-length
+and second-based vector lengths.
+</p> </td></tr><tr class="defn"><td class="dt ">Scale
+ </td><td class="dd "><p>An additional length scale factor for the output vector.
+</p> </td></tr><tr class="defn"><td class="dt ">Scale with
+ </td><td class="dd "><p>Scale the output vector with the specified (float) per-point attribute.
+</p> </td></tr><tr class="defn"><td class="dt ">Invert Result
+ </td><td class="dd "><p>Negate the output vector (so it will point to the opposite direction).
+</p> </td></tr><tr class="defn"><td class="dt ">Output Attributes
+ </td><td class="dd "><p>Names and toggles of various attributes to output.
+</p><table class="dl"><tr class="defn"><td class="dt ">Vector
+ </td><td class="dd "><p>The target attribute of the vector operation result.
+</p> </td></tr><tr class="defn"><td class="dt ">Length
+ </td><td class="dd "><p>The length of the result vector.
+(This vector is <em>not</em> normalized–the Scale factor applies, though.)
+</p> </td></tr><tr class="defn"><td class="dt ">* Dot Product
+ </td><td class="dd "><p>Dot product of the two input vectors.
+</p> </td></tr><tr class="defn"><td class="dt ">* Angle
+ </td><td class="dd "><p>Angle between the two input vectors.
+</p><table class="dl"><tr class="defn"><td class="dt ">Angle In Degrees
+ </td><td class="dd "><p>Output angle in degrees instead of radians.
+</p> </td></tr></table> </td></tr></table><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>* These are calculated between the vectors for <em>all</em> main operations,
+including <code>Pass 1st</code> and <code>2nd Input</code>.
+</p> </div></div> </td></tr></table> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 2</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-03-22
+ </td><td class="dd "><ul><li><p>Quick fix: position (<code>P</code>) attribute couldn’t be specified as output (fixed).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-03-10
+ </td><td class="dd "><ul><li><p>interface version 2:
+</p><ul><li><p>parameter renames for more consistency
+</p></li><li><p>rebuilt internally (as a single wrangler node)
+</p></li><li><p>upcoming possible major features (vexpressions)
+</p></li></ul></li></ul> </td></tr></table><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-01-31
+ </td><td class="dd "><ul><li><p>Minor descriptive parm changes.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-07-09
+ </td><td class="dd "><ul><li><p>Added optional scaling of output with a specified per-point (float) attribute.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-19
+ </td><td class="dd "><ul><li><p>Improvements to descriptive parm.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-17
+ </td><td class="dd "><ul><li><p>Added “descriptive parm” (shows mode in network view). Experimental with minor update problems.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-09
+ </td><td class="dd "><ul><li><p>Added 'Reflect (A, normal B)' mode.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-11-18
+ </td><td class="dd "><ul><li><p>Added 'Make Perpendicular' mode.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-11-16
+ </td><td class="dd "><ul><li><p>Added Multiply (per-component) mode.
+</p></li><li><p>Added a post-multiply parameter for more convenient conversion between regular and per-second based (velocity) vectors.
+</p></li><li><p>Some UI + help card improvements.
+</p></li></ul> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.1.1
+ </td><td class="dd "><ul><li><p>Added options for scaling both input vectors with a scalar (float) attribute before main operation.
+</p></li><li><p>Some UI fixes, consolidations, cosmetics.
+</p></li><li><p>Help card revision.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Version 0.1.1
+ </td><td class="dd "><p>Interface updated. One thread per processor is now the default.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.0
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::attr_visualize_ql::1">Attr Visualize qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::attrib_builder_ql::1">Attrib Builder qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::vector_jitter_ql::2">Vector Jitter qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::vector_store_ql::1">Vector Store qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/point">Point</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/facet">Facet</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

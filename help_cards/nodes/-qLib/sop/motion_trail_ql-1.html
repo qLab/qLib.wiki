@@ -1,0 +1,33 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Motion Trail qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SHELF/followpath.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SHELF/followpath.png")'>Motion Trail qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Builds a motion path curve of an object (and computes motion-related attributes).</p><div id="Credits" class="section"><h2 class="section">Credits</h2><p>This operator is inspired by the Motion Trail OBJ node created by <strong>Edward Lam</strong>, <strong>Jason Iversen</strong> and
+<strong>Graham Thompson</strong>. The qLib version is recreated as a SOP node and added more options regarding the
+output geometry. You can find the original version at its 
+<a href="http://www.sidefx.com/exchange/info.php?fileid=671&amp;versionid=671">Houdini Exchange Link</a>.
+</p></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Target
+ </td><td class="dd "><p>The object which creates the trail.
+</p> </td></tr><tr class="defn"><td class="dt ">Frame Range
+ </td><td class="dd "><p>Start/End/Step of the frame range that limits the trail creation in time.
+</p> </td></tr><tr class="defn"><td class="dt ">Geometry Type
+ </td><td class="dd "><p>Geometry type of the curve that gets created.
+</p> </td></tr><tr class="defn"><td class="dt ">Order
+ </td><td class="dd "><p>The order of the curve for NURBS and Bezier types.
+</p> </td></tr><tr class="defn"><td class="dt ">Velocity Attribute
+ </td><td class="dd "><p>If enabled, per-point velocity attributes are computed and stored.
+</p> </td></tr><tr class="defn"><td class="dt ">Acceleration Attribute
+ </td><td class="dd "><p>If enabled, per-point acceleration attributes are computed and stored.
+</p> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Compute angular velocity/acceleration
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-07-15
+ </td><td class="dd "><ul><li><p>Bug fix: geometry was incorrect if start frame was different from <code>1</code>. Fixed.
+</p></li><li><p>Added multipliers for velocity and acceleration attributes.
+</p></li><li><p>Added <code>frame</code> attribute option.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-06-22
+ </td><td class="dd "><ul><li><p>Bug fix: frame step now works
+</p></li></ul> </td></tr></table><p><em>previous versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.1.1
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Bug fixes
+ </td><td class="dd "><ul><li><p>The correct number of path points are created if frame step is greater than 1.
+</p></li><li><p>The appropriate velocity values are returned, regardless of the frame step setting.
+</p></li></ul> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Version 0.1.0
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Credits">Credits</a></strong></li><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul></div></div></div></body></html>

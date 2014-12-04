@@ -1,0 +1,59 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Occlusion qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/VIEW/shadow_quality_high.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/VIEW/shadow_quality_high.png")'>Occlusion qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 2</strong>
+</p><p class="summary">Calculates ambient occlusion and stores it in per-point attribute(s).</p><p>This operator calculates ambient occlusion. It also can be tuned to compute “edge maps”.
+</p><p><span class=""><img src="occlusion_ql-2/occlusion_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Occlusion attribute calculated for the stanford dragon model.</em>
+</p></li></ul><p><span class=""><img src="occlusion_ql-2/occlusion_ql_sop_edgemap.png" title="" class=""></img></span>
+</p><ul><li><p><em>An example set of parameters for computing an "edge map".</em>
+</p></li></ul><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This is a “naive” implementation (without any acceleration techniques),
+so it can be slow for large number of samples.
+</p><p>Some recommended workarounds are
+</p><ul><li><p>Post-process (blur) the resulting attribute(s)
+</p></li><li><p>Compute occlusion for a lower-resolution model, then transfer the results
+</p></li></ul> </div></div><p><span class=""><img src="occlusion_ql-2/occlusion_ql_sop_scatter.png" title="" class=""></img></span>
+</p><ul><li><p><em>A Scatter SOP driven by the calculated </em><code>occlusion</code><em> attribute.</em>
+</p></li></ul><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="parameters">Parameters
+ </td><td class="dd "><p>Settings for the ambient occlusion computation.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Make sure geometry normals are correct (i.e. pointing outwards).
+</p> </div></div><table class="defntable"><tr class="defn"><td class="dt " id="max_distance">Max Distance
+ </td><td class="dd "><p>Sampling radius for the ambient occlusion.
+</p> </td></tr><tr class="defn"><td class="dt " id="normal_attrib">Normal Attrib
+ </td><td class="dd "><p>If enabled, this (per-point vector) attribute will be used as surface normal
+for the computations. (Also see tip about normals above.)
+</p> </td></tr><tr class="defn"><td class="dt " id="flip_normal_direction">Flip Normal Direction
+ </td><td class="dd "><p>Reverses the surface normal direction.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This can be useful for computing edge maps.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="angle_exponent">Angle, Exponent
+ </td><td class="dd "><p>Occlusion aperture cone angle.
+(The exponent value can be used to bias the ray distribution within the aperture cone.)
+</p> </td></tr><tr class="defn"><td class="dt " id="num_samples">Num Samples
+ </td><td class="dd "><p>Number of occlusion rays to be cast. Can get very slow for large numbers.
+</p> </td></tr><tr class="defn"><td class="dt " id="ray_bias">Ray Bias
+ </td><td class="dd "><p>Self-intersection tolerance value.
+</p> </td></tr><tr class="defn"><td class="dt " id="range_exponent">Range, Exponent
+ </td><td class="dd "><p>Additional corrections on computed occlusion value.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="output">Output
+ </td><td class="dd "><p>Output attribute settings. All attributes are per-point types.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="occlusion_attrib">Occlusion Attrib
+ </td><td class="dd "><p>Output occlusion as a per-point float attribute (in the <code>[0..1]</code> range).
+</p> </td></tr><tr class="defn"><td class="dt " id="color_attrib">Color Attrib
+ </td><td class="dd "><p>Map the <em>Occlusion Attrib</em> to a color ramp and output it as a color attribute.
+</p> </td></tr><tr class="defn"><td class="dt " id="distance_attrib">Distance Attrib
+ </td><td class="dd "><p>Output the computed average distance as a float attribute.
+(The occlusion value is this value divided by <em>Max Distance</em>.)
+</p> </td></tr></table> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 2</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-08-28
+ </td><td class="dd "><ul><li><p>Added <em>Flip Normal Direction</em> toggle.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-06-10
+ </td><td class="dd "><p>Interface version 2, initial version.
+</p><ul><li><p>Occlusion aperture is now specified with an angle
+</p></li><li><p>Better structured output options
+</p></li><li><p>Output attribute local variables are now properly defined
+</p></li><li><p>UI/Help card improvements, internal cleanups
+</p></li><li><p>Internal calculation is the same (slow)
+</p></li></ul> </td></tr></table><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>Initial version. (Slow – an alternative, pointcloud-based method would be much faster.)
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul></div></div></div></body></html>

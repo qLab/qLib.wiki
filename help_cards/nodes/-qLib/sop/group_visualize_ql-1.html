@@ -1,0 +1,91 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Group Visualize qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/BUTTONS/colors.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/BUTTONS/colors.png")'>Group Visualize qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Visualization of geometry groups (points or primitives).</p><p>This operator applies color to geometry components, based on their group memberships.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This node is very useful as “visual checkpoint” when constructing complex effects involving
+more geometry groups. It’s good practice to keep (maintain) visualizer node(s) at important points of
+the node tree.
+</p> </div></div><p><span class=""><img src="group_visualize_ql-1/group_visualize_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Visualizing three primitive groups, prefixed "</em><code>partition</code><em>" (created by a Space Partition qL SOP).</em>
+</p></li></ul><p>For visualizing memberships, a <em>group mask</em> is to be specified. Each group will be assigned an
+own color from a color ramp, and group members will be colored accordingly.
+</p><p>Additionally, a <em>"hilite" mask</em> can also be specified – geometry that are members of a “hilited”
+group will be applied a color with a different brightness (hilite intensity – as opposed by
+regular group color intensity). This functionality allows highlighting one (or few) particular
+group(s).
+</p><p><span class=""><img src="group_visualize_ql-1/group_visualize_ql_sop_main_2.png" title="" class=""></img></span>
+</p><ul><li><p><em>Visualizing primitive groups (prefixed "</em><code>piece</code><em>") created by a Voronoi Fracture SOP (with a few pieces highlighted).</em>
+</p></li></ul><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>This operator currently cannot detect overlapping groups (i.e. primitives belonging more than
+one group in the specified group pattern).
+</p> </div></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Input
+ </td><td class="dd "><p>Select which geometry input to visualize. Two (2) input slots are available.
+</p><p>Workflow-wise this allows to connect a “before” and an “after” state, and quickly switch between
+them for comparison.
+</p> </td></tr><tr class="defn"><td class="dt ">Points / Primitives
+ </td><td class="dd "><p>This radio button group specifies the type of groups to be visualized (point or primitive).
+</p><table class="dl"><tr class="defn"><td class="dt ">Group Mask
+ </td><td class="dd "><p>A list (or pattern) of groups to be visualized.
+</p> </td></tr><tr class="defn"><td class="dt ">Hilite Mask
+ </td><td class="dd "><p>An optional list of individual group(s) that should be visualized with a highlighted
+color intensity. (Usually a single group, but multiple elements can be used as well.)
+</p> </td></tr><tr class="defn"><td class="dt ">Display Points
+ </td><td class="dd "><p>Visualize points by turning them into particles (point groups only).
+</p> </td></tr><tr class="defn"><td class="dt ">Keep Points Only
+ </td><td class="dd "><p>Delete all geometry component types except points (point groups only).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Apply Highlighting
+ </td><td class="dd "><p>If this switch is disabled, <em>Hilite Mask_s won't be applied.
+
+    Keep Highlighted Only:
+        Delete all geometry except the pattern specified in _Hilite Mask</em>.
+</p> </td></tr><tr class="defn"><td class="dt ">Group Colors (Ramp)
+ </td><td class="dd "><p>A ramp to pick colors from for each individual group.
+</p> </td></tr><tr class="defn"><td class="dt ">Intensity (Regular, Hilite)
+ </td><td class="dd "><p>Color intensity (brightness) for both the regular and the highlighted geometry
+pieces, if a <em>Hilite Mask</em> is specified.
+</p> </td></tr><tr class="defn"><td class="dt ">Brightness, Lookup Offset, Frequency
+ </td><td class="dd "><p>These parameters affect which color from the ramp will be mapped to each
+geometry group.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>If a frequency of <code>0</code> is given, all groups will get the same color from the ramp
+(which can be changed using the <em>offset</em> parameter). This can be useful if you
+want to use <em>hilite</em>-ing but without visual flamboyance.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Display Gamma
+ </td><td class="dd "><p>Setting of the gamma-correction applied to all group colors.
+</p> </td></tr><tr class="defn"><td class="dt ">Default Color
+ </td><td class="dd "><p>Color of geometry components with no or irrelevant membership.
+</p> </td></tr></table></div><div id="todo" class="section"><h2 class="section">Todo</h2><ul><li><p>Add a “number of groups” mode (to visually indicate how many groups an element belongs to)
+</p></li><li><p>Implement coloring by name attribute (both points/primitives)
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-09-16
+ </td><td class="dd "><ul><li><p>Added “Clear” buttons for highlight mask fields
+</p></li><li><p>All inputs are now “reference” types
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-09
+ </td><td class="dd "><ul><li><p>Fixed “the usual miscount-by-one” bug in color ramp lookups
+</p></li><li><p>Fixed hilite parameters' popup menus
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-28
+ </td><td class="dd "><ul><li><p>FUG BIX: <em>Primitives/Keep Highlighted Only</em> toggle wasn’t working – fixed.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-01
+ </td><td class="dd "><ul><li><p>Major optimizations for both points and prims (ported all to VEX);
+</p></li><li><p>Added various convenience params (apply hilite, keep hilite only, brightness);
+</p></li><li><p>Slightly incompatible behaviour
+(regular/hilite brightnesses only apply if there’s a hilite mask specified)
+</p></li><li><p>Fixed inputs (2nd input now works again –
+all input-related UI stuff is imported from Attr Visualize qL SOP)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-07-31
+ </td><td class="dd "><ul><li><p>Minor UI changes;
+</p></li><li><p>Help card update.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-19
+ </td><td class="dd "><ul><li><p>Added descriptive parm (additional info displayed in network editor).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-02-28
+ </td><td class="dd "><p>Fix: for exactly 2 groups, point group display displayed the same color for both, this is now fixed
+(applied to primitive mode, too, to prevent similar possible problems).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-02-07
+ </td><td class="dd "><ul><li><p>Performance improvements (way faster for primitives, <em>much</em> faster for point groups. More improvements come as soon as Houdini supports vex processing of primitives.)
+</p></li><li><p>Default ramp colors are less more aesthetic, responds better to hilite brightness adjustments.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-11-09
+ </td><td class="dd "><p>First version.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>The implementation could be slow on large amounts of geometry.
+(Once the exact functionality details are agreed upon, some internals
+could be replaced with python code – especially the primitive processing parts.)
+</p> </div></div> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">Todo</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::attr_visualize_ql::1">Attr Visualize qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::pointattr_ql::1">Point Attr qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/color">Color</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>
