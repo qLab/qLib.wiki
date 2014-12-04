@@ -1,0 +1,55 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>PrimGroup Add IDs qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/VIEW/display_primitive_numbers.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/VIEW/display_primitive_numbers.png")'>PrimGroup Add IDs qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>Version 0.0.2</strong>
+</p><p class="summary">Creates the per-primitive piece ID attribute for geometry pieces (PrimGroup family SOP).</p><p>Takes an input geometry with primitive ('piece') groups, assigns an unique ID for each group, then
+creates a per-primitive attribute that stores this ID for all primitives.
+</p><p>This SOP creates the same <code>__origpt</code> attribute that is created by the <a href="../../sop/voronoifracture">Voronoi Fracture</a> node,
+for other SOPs (such as the 'Xform by Points qL') might require this attribute.
+</p><p>In general, it is useful in any case where geometry is fractured/partitioned in some other way than with
+the <a href="../../sop/voronoifracture">Voronoi Fracture</a> SOP, but a compatible geometry setup is expected (e.g. the
+<a href="../../sop/assemble">Assemble</a> SOP doesn’t generate this attribute).
+</p><p>This node is usually used together with other <em>PrimGroup family</em> SOPs – for example, it can read the
+group ID attributes from the <code>PrimGroup Centroids qL</code> SOP, and the results can be passed to the
+<code>Xform by Points qL</code> SOP.
+</p><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Mode
+ </td><td class="dd "><p>Mode for detecting each geometry fracture (by primitive groups or name attribute).
+</p> </td></tr><tr class="defn"><td class="dt ">Group Mask
+ </td><td class="dd "><p>Primitive groups matching this mask will be used for geometry pieces.
+</p> </td></tr><tr class="defn"><td class="dt ">Attrib Name
+ </td><td class="dd "><p>Name of the attribute used to determine the geometry pieces.
+</p> </td></tr><tr class="defn"><td class="dt ">Tolerance
+ </td><td class="dd "><p>A tolerance value name attribute values (in case it contains numerical values, e.g. fracture indices).
+Values that differ less than the tolerance are considered equal.
+</p> </td></tr><tr class="defn"><td class="dt ">Group ID Attribute
+ </td><td class="dd "><p>Name of the attribute to create. The default name is <code>__origpt</code> (to emulate the output of the
+<a href="../../sop/voronoifracture">Voronoi Fracture</a> SOP).
+</p> </td></tr><tr class="defn"><td class="dt ">Group IDs from
+ </td><td class="dd "><p>The way of determining the index number of each piece group.
+</p><table class="dl"><tr class="defn"><td class="dt ">Group List Order
+ </td><td class="dd "><p>Index numbers are assigned incrementally for each piece group in the order they are
+considered.
+</p> </td></tr><tr class="defn"><td class="dt ">Stored Detail Attributes
+ </td><td class="dd "><p>Use a previously stored detail attribute list for determining indices for the piece groups.
+The geometry with these attributes is to be connected to the second input (if not,
+they will be looked for in the first input).
+</p><p>The attributes are expected in a way where the attribute <em>name</em> is the same as the <em>group name</em>,
+and the attribute <em>value</em> specifies the index number (integer).
+(For more details of these attributes, see the 'PrimGroup Centroids qL' SOP help.)
+</p> </td></tr><tr class="defn"><td class="dt ">Detail Attribs (Unchecked)
+ </td><td class="dd "><p>Same as the previous mode but with disabled error checking for missing groups and/or
+attributes. It <em>might</em> be slightly faster for a very large number of pieces.
+</p> </td></tr></table><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>An <code>__origpt</code> index (or ID) of <strong><code>-1</code></strong> means that the source group could not be determined
+for a particular primitive. (It usually means some improper parameter settings).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Delete Groups
+ </td><td class="dd "><p>No not retain the piece groups once the ID attributes are created.
+</p> </td></tr><tr class="defn"><td class="dt ">Delete Detail Attributes
+ </td><td class="dd "><p>If the group ID information came as detail attributes from the first input, delete those
+attributes.
+</p> </td></tr></table></div><div id="Release_Notes" class="section"><h2 class="section">Release Notes</h2><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.2
+ </td><td class="dd "><p>Support for fracture grouping with a name attribute (H12+).
+</p><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>Introduced parameter changes that break backwards-compatibility.
+</p><ul><li><p>parameter 'mode' became 'idmode'
+</p></li><li><p>a new 'mode' parameter is introduced
+</p></li></ul> </div></div> </td></tr><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#Release_Notes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a class="missing" href="../../sop/primgroup_centroids_ql">PrimGroup Centroids qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a class="missing" href="../../sop/xform_by_points_ql">Xform by Points qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/voronoifracture">Voronoi Fracture</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/assemble">Assemble</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/explodedview">Exploded View</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

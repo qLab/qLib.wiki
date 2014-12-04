@@ -1,0 +1,104 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Group qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/group.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/group.png")'>Group qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Group creation and editing using a series of operations.</p><p>This operator provides an alternative to the original <a href="../../sop/group">Group SOP</a>. It provides roughly
+the same functionality, but instead of having a fixed order, operations can be freely
+arranged.
+</p><p><span class=""><img src="group_ql-1/group_ql_sop_multi_bb.png" title="" class=""></img></span>
+</p><ul><li><p><em>Creating multiple geometry groups using several new Bounding primitives.</em>
+</p></li></ul><p><span class=""><img src="group_ql-1/group_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>User-defined order of group operations (rename, convert, combine).</em>
+</p></li></ul><div id="editbounds" class="section"><h2 class="section">How to edit group bounds visually</h2><p>Since this operator allows to specify more than one boundary selection
+when creating groups, there is a mechanism for visually editing any
+of such boundaries.
+</p><p>To edit a “New-&gt;Bounding” boundary visually, do the following:
+</p><ul><li><p>Find the appropriate boundary parameter tab in the Parameters view.
+Beside “Bounding Type”, there is a button labeled “<strong>Manipulate...</strong>”.
+</p></li><li><p>Press the <strong>Manipulate...</strong> button –
+</p><ul><li><p>This will set the bounds as “currently being edited” state,
+with additional controls appearing in the Parameter View.
+The additional controls are <strong>Adjust: Center</strong>, <strong>Adjust: Size</strong>
+and <strong>Done Editing</strong>.
+</p></li><li><p>Go to the viewport and press <em>Enter</em>, then edit the boundary visually.
+</p></li><li><p>Once finished, go to the Parameters view, and press <strong>Done Editing</strong>.
+</p></li><li><p>Pressing this button is an <em>important</em> step, as it
+finalizes the edits of the boundary.
+</p></li></ul></li></ul><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Make sure to follow these steps or you might end up editing the
+wrong boundary.
+</p> </div></div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="default_group_name">Default Group Name
+ </td><td class="dd "><p>A name that will be used by all “new” operations, by default.
+</p> </td></tr><tr class="defn"><td class="dt " id="highlight_group">Highlight Group
+ </td><td class="dd "><p>Name of a single geometry group to highlight.
+This parameter can be useful if the operator is set up to create multiple groups.
+</p><p>(The operator can determine the group name automatically if only a single group is being created.)
+</p> </td></tr><tr class="defn"><td class="dt " id="show_guides">Show Guide(s)
+ </td><td class="dd "><p>Display group boundary shapes as guides.
+</p> </td></tr><tr class="defn"><td class="dt " id="guide_details">Guide Details
+ </td><td class="dd "><p>Display a mode detailed guide variant, with color-coding and numeric indicators.
+</p> </td></tr><tr class="defn"><td class="dt " id="operations">Operations
+ </td><td class="dd "><p>A series of group-related operations. Make sure to read the <a href="../../sop/group">Group SOP documentation</a>.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="new">New
+ </td><td class="dd "><p>Create a new group based on various criteria.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="bounding">Bounding
+ </td><td class="dd "><p>... (todo: describe “Manipulate...”)
+</p><p>See the section above on <a href="#editbounds">how to visually edit boundaries</a> in the viewport.
+</p> </td></tr><tr class="defn"><td class="dt " id="random">Random
+ </td><td class="dd "><p>Select components in a random fashion.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="ratio">Ratio
+ </td><td class="dd "><p>The ratio between selected and unselected components.
+</p> </td></tr><tr class="defn"><td class="dt " id="seed">Seed
+ </td><td class="dd "><p>Random seed.
+</p> </td></tr></table><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This is a work-in-progress feature with the following limitations:
+</p><ul><li><p>It requires another “New” method to be enabled
+(i.e. just enable “New-&gt;Number” as a quick workaround)
+</p></li><li><p>It doesn’t work on edge groups for the moment
+</p></li><li><p>It might be slow for large geometry
+</p></li></ul><p>(These issues will be resolved in the future.)
+</p> </div></div> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="combine">Combine
+ </td><td class="dd "><p>Combine existing groups using boolean (set) operations.
+</p> </td></tr><tr class="defn"><td class="dt " id="rename">Rename
+ </td><td class="dd "><p>Rename group(s).
+</p><p>Note that renaming of multiple groups is supported (as per the regular Group SOP):
+to do this, use an asterisk (*) in both old and new name fields.
+</p> </td></tr><tr class="defn"><td class="dt " id="convert">Convert
+ </td><td class="dd "><p>Convert group(s) to one type to another.
+</p> </td></tr><tr class="defn"><td class="dt " id="delete">Delete
+ </td><td class="dd "><p>Delete the specified group(s). A pattern specifying multiple groups is accepted.
+</p> </td></tr></table> </td></tr></table></div><div id="limitations" class="section"><h2 class="section">Limitations</h2><ul><li><p>No proper error messages (unfortunately)
+</p></li><li><p>...
+</p></li></ul></div><table class="dl"><tr class="defn"><td class="dt ">TODO
+ </td><td class="dd "><ul><li><p>add grow/shrink functions
+</p></li><li><p>UI should make use of collapsible layouts once H14 is out
+</p></li><li><p>should be working from the viewport (and set up selection properly)
+</p></li><li><p>document extra features in help page (bbox prim manip, etc.)
+</p></li><li><p>(WIP) implement New-&gt;Random
+</p></li><li><p>(DONE) convert should really convert multiple groups with wildcards and everything
+</p></li><li><p>(DONE) bounding object primitive group support (ie. use not the entire object but a specified sub-group)
+</p></li><li><p>(DONE) correct disable behaviour of convert/omit
+</p></li><li><p>(DONE) variable <code>$N</code> must be supported in creation parameters (Number, Edges tabs)
+</p></li><li><p>parameter linking should be supported in all fields (or, wherever appropriate)
+</p></li></ul> </td></tr></table><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-11-30
+ </td><td class="dd "><ul><li><p>Work-in-progress New-&gt;Random implementation
+</p><ul><li><p>Might be slow (uses hscript expressions)
+</p></li><li><p>Doesn’t work for edges
+</p></li><li><p>Requires another “New” option to be enabled (doesn’t work by itself)
+</p></li></ul></li><li><p>Minor UI improvements
+</p><ul><li><p>descriptive parm now shows group name
+</p></li><li><p>Set group name from OP name and vice versa
+</p></li><li><p>Group name menu allows choosing an existing group name
+</p></li></ul></li><li><p>(Hopefully) better visual distinctions for multiple group bound guides
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-10-03
+ </td><td class="dd "><ul><li><p>Minor UI improvements
+</p><ul><li><p>Added “Default Group Name” (helps easier construction of a single group)
+</p></li><li><p>Manipulate/done editing workflow improvement
+</p></li><li><p>Added UI for new/Random mode (not yet implemented)
+</p></li></ul></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-10-01
+ </td><td class="dd "><ul><li><p>Added descriptive parm
+</p></li><li><p>Added group highlighting support
+</p></li><li><p>Trying to fix issues that prevent it from actual use :o
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-01-24
+ </td><td class="dd "><p>First prototype ready.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-01-23
+ </td><td class="dd "><p>Started working on first prototype.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#editbounds">How to edit group bounds visually</a></strong></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#limitations">Limitations</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/group">Group</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::pointattr_ql::1">PointAttr qL</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

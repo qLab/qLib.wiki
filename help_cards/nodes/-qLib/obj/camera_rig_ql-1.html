@@ -1,0 +1,54 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Camera Rig qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/TOOLS/track.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/TOOLS/track.png")'>Camera Rig qL<span class="posttitle"> object</span></h1></div> </div><div id="container"><div id="content"><p><strong>Version 0.1.2</strong>
+</p><p class="summary">Camera rig for cinematic camera motion creation.</p><div id="Inputs" class="section"><h2 class="section">Inputs</h2><table class="dl"><tr class="defn"><td class="dt ">Position Parent
+ </td><td class="dd "><p>Parent of the Position point.
+</p> </td></tr><tr class="defn"><td class="dt ">Look At Parent
+ </td><td class="dd "><p>Parent of the Look At point.
+</p> </td></tr><tr class="defn"><td class="dt ">Crane Head Parent
+ </td><td class="dd "><p>Parent of the Crane base.
+</p> </td></tr></table></div><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Use the parent inputs to achieve more complex motions, like switching between different Look At points or
+rotating the Position point around an arbitrary pivot point. Also if you want to move your rig as one unit, create
+a parent null above your 'position' and 'look at' inputs and move and/or rotate them together.
+</p> </div></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Use Look At
+ </td><td class="dd "><p>Use the Look At point to calculate camera rotation.
+</p> </td></tr><tr class="defn"><td class="dt ">Use Crane
+ </td><td class="dd "><p>Use the Crane to calculate the Crane Head position.
+</p> </td></tr><tr class="defn"><td class="dt ">Position
+ </td><td class="dd "><p>Position of the camero or the crane base if crane is enabled.
+</p> </td></tr><tr class="defn"><td class="dt ">Look At
+ </td><td class="dd "><p>Position of the Look At point.
+</p> </td></tr><tr class="defn"><td class="dt ">Up Vector
+ </td><td class="dd "><p>Up vector used by the look at calculation and the 'Pan' parameter.
+It is relative to the rotation of the Position Parent, to allow easy whole rig placement and rotation.
+</p> </td></tr><tr class="defn"><td class="dt ">Pan
+ </td><td class="dd "><p>Horizontal rotation of the camera axis.
+</p> </td></tr><tr class="defn"><td class="dt ">Tilt
+ </td><td class="dd "><p>Vertical rotation of the camera axis.
+</p> </td></tr><tr class="defn"><td class="dt ">Roll
+ </td><td class="dd "><p>Roll of the camera axis.
+</p> </td></tr><tr class="defn"><td class="dt ">Arm Turn
+ </td><td class="dd "><p>Rotation of the Crane Arm around its vertical axis.
+</p> </td></tr><tr class="defn"><td class="dt ">Arm Elevation
+ </td><td class="dd "><p>Elevation of the Crane Arm.
+</p> </td></tr><tr class="defn"><td class="dt ">Arm Length
+ </td><td class="dd "><p>Length of the Crane Arm.
+</p> </td></tr><tr class="defn"><td class="dt ">Crane Head
+ </td><td class="dd "><p>Position of the Crane Head.
+</p> </td></tr><tr class="defn"><td class="dt ">Guides
+ </td><td class="dd "><p>Display flag of the different guide geometries.
+</p> </td></tr></table></div><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>For technical reasons several manipulators are handled by separate Guides on the rig. For example the Crane
+controls are separated into three different handles. Set <strong>Persistent</strong> on the handles to achieve a more confortable
+workflow if needed.
+</p> </div></div><div id="Limitations" class="section"><h2 class="section">Limitations</h2><p>Crane head rotation is not implemented. Crane head transform inheritance selectors not implemented.
+</p></div><div id="Release_Notes" class="section"><h2 class="section">Release_Notes</h2><table class="dl"><tr class="defn"><td class="dt ">Version 0.1.2
+ </td><td class="dd "><p>Disabled unnecessary parameters.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.1
+ </td><td class="dd "><p>Renamed to 'Camera Rig' from 'Cinema Rig'. Arm elevation parameter negated.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.0
+ </td><td class="dd "><p>Complete overhaul. All the secondary motion stuff is dropped from the asset. Use the separate “Motion” tools for
+adding secondary motions. Pan, tilt and roll is included.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.0.2
+ </td><td class="dd "><p>Squashed a bug which prevented the rig for working more than 10 seconds. :)
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>Early preview release, for testing and evaluation purposes only.</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Inputs">Inputs</a></strong></li><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#Limitations">Limitations</a></strong></li><li class="minisection"><strong><a href="#Release_Notes">Release_Notes</a></strong></li></ul></div></div></div></body></html>

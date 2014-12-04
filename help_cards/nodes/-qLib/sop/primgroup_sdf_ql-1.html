@@ -1,0 +1,40 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>PrimGroup SDF qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/VOP/texture3dbox.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/VOP/texture3dbox.png")'>PrimGroup SDF qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p class="summary">Generate a separate SDF volume representation for each primitive group (PrimGroup family SOP).</p><p>This SOP can be used to generate SDFs of different resolutions for multiple primitive groups (pieces)
+of a geometry – based on the size of each piece. These SDFs can then be used in DOP networks
+(e.g. for RBD fractured object).
+</p><p>This allows varying the SDF resolution on pieces of an RBD fractured object. Using less resolution
+for smaller pieces means using less memory.
+</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="group_mask">Group Mask
+ </td><td class="dd "><p>Primitive groups matching this mask will be used.
+</p> </td></tr><tr class="defn"><td class="dt " id="prefix">Prefix
+ </td><td class="dd "><p>Prefix for the created volume primitives (one for each primitive group).
+</p> </td></tr><tr class="defn"><td class="dt " id="mode">Mode
+ </td><td class="dd "><p>How to determine the resolution for each volume.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="same_num_of_divisions">Same Num of Divisions
+ </td><td class="dd "><p>Use the same number of divisions for all volumes. (All volumes will have the same resolution.)
+</p> </td></tr><tr class="defn"><td class="dt " id="samesized_divisions">Same-Sized Divisions
+ </td><td class="dd "><p>Use the same division size for all volumes. (Larger volumes will have more divisions.)
+</p> </td></tr><tr class="defn"><td class="dt " id="OcfN6c9u0xl1t5T3I-S8Vg==">Divisions Based on Object Sizes
+ </td><td class="dd "><p>Minimum/maximum object sizes and their corresponding number of divisions can be set explicitly.
+(See parameters below.)
+</p> </td></tr><tr class="defn"><td class="dt " id="0w3QjbNM8IqAh3QNm8tXOg==">BBox Preview (Colored Object Sizes)
+ </td><td class="dd "><p>This mode provides visual aid for setting up the appropriate min/max values for the previous
+mode. 
+</p><p>...
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="geo_size_minmax">Geo Size Min/Max
+ </td><td class="dd "><p>Minimum and maximum object sizes.
+</p> </td></tr><tr class="defn"><td class="dt " id="divisions_minmax">Divisions Min/Max
+ </td><td class="dd "><p>The corresponding volume divisions for the minimum/maximum geometry sizes.
+</p><p>...
+</p> </td></tr><tr class="defn"><td class="dt " id="output_type">Output Type
+ </td><td class="dd "><p>Type of the generated volumes. (Use SDF for RBD collision volumes).
+</p> </td></tr><tr class="defn"><td class="dt " id="create_output_groups">Create Output Groups
+ </td><td class="dd "><p>Create a primitive group for each volume, with the same name (this makes matching
+of RBDs and the volumes easier at the dopnet end).
+</p> </td></tr><tr class="defn"><td class="dt " id="isosurface_display_mode">Isosurface Display Mode
+ </td><td class="dd "><p>Set display mode of the volumes to <code>Isosurface</code> (to see volume resolutions in
+wireframe modes).
+</p> </td></tr></table></div><table class="dl"><tr class="defn"><td class="dt ">TODO
+ </td><td class="dd "><p>Add implicit box, sphere modes.
+</p> </td></tr></table><div id="Release_Notes" class="section"><h2 class="section">Release_Notes</h2><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#Release_Notes">Release_Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a class="missing" href="../../sop/proxy_primgroups_ql">Proxy PrimGroups qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a class="missing" href="../../sop/primgroup_centroids_ql">PrimGroup Centroids qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a class="missing" href="RBD Fetch SDF qL"><span class="replace" title="RBD Fetch SDF qL#title">RBD Fetch SDF qL</span></a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

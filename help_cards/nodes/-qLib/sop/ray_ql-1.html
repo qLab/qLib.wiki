@@ -1,0 +1,93 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Ray qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/VOP/intersect.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/VOP/intersect.png")'>Ray qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">An alternative version of the original <a href="../../sop/ray">Ray SOP</a> (with some extra features).</p><p><span class=""><img src="ray_ql-1/ray_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Ray and Stick: on the left, points are rayed on a torus, and intersection attributes are stored;
+  on the right, the points are sticked on the deformed geometry (based on the intersection attribs).</em>
+</p></li></ul><p>There are both advantages and disadvantages, compared to the original Ray SOP.
+</p><table class="dl"><tr class="defn"><td class="dt ">Advantages
+ </td><td class="dd "><ul><li><p><strong>Much faster, especially on large data sets</strong> and multi-threaded (the main reason for this OPs existence).
+</p></li><li><p>Can create both ray hit and ray miss point groups
+</p></li><li><p><strong>“Stick” mode</strong>: once points are rayed to a geometry,
+they can be sticked onto a deforming version of the geometry,
+using the generated primitive index and U/V attributes
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Limitations
+ </td><td class="dd "><ul><li><p>Can only work in Project Rays mode (no Minimum Distance mode)
+</p></li><li><p>No multiple ray samples (although that’s very useful for geometry with holes)
+</p></li></ul> </td></tr></table><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>The <em>poly soup</em> geometry type can be used as a collider and it’s <em>much faster</em> to triangulate
+than regular polygons (can be 10-15 <em>times</em> faster).
+</p> </div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="triangulate_collider">Triangulate Collider
+ </td><td class="dd "><p>Triangulate the collision (2nd) geometry.
+</p><p>Non-planar polygons as ray colliders might give inaccurate results
+(usually resulting in “spikes” appering in the projected geometry).
+If this happens, try enabling this option.
+</p><p>This option can be slow for large geometry (see <em>Optimize</em> below).
+</p> </td></tr><tr class="defn"><td class="dt " id="optimize_pretriangulate">Optimize (Pre-Triangulate)
+ </td><td class="dd "><p>This option “optimizes” the collision geometry before triangulation
+(currently it converts it to a poly soup, as it is very fast to triangulate).
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>When building a Ray/Stick workflow, do <strong>not</strong> enable <em>Triangulate</em> or <em>Optimize</em>
+(they change the topology), and don’t use the poly soup type as collider.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="ray">Ray
+ </td><td class="dd "><p>Regular ray mode – projection of points onto a collision geometry.
+</p><p>For most parameter descriptions see <a href="../../sop/ray">the original Ray SOP documentation</a>.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="ray_attribute">Ray Attribute
+ </td><td class="dd "><p>Create a vector attribute that points from the intersection points back to their
+original positions.
+</p> </td></tr><tr class="defn"><td class="dt " id="flip">Flip
+ </td><td class="dd "><p>Reverse the direction of the <em>Ray Attribute</em> vectors.
+</p> </td></tr><tr class="defn"><td class="dt " id="distance_attribute">Distance Attribute
+ </td><td class="dd "><p>Store individual ray distances in a float attribute.
+</p> </td></tr><tr class="defn"><td class="dt " id="ray_hit_group">Ray Hit Group
+ </td><td class="dd "><p>Add points to this group that hit the target surface.
+</p> </td></tr><tr class="defn"><td class="dt " id="ray_miss_group">Ray Miss Group
+ </td><td class="dd "><p>Add points to this group that missed the target surface.
+</p> </td></tr><tr class="defn"><td class="dt " id="EAjpGbqFUNyj04WvJAnqVg==">Import Attributes from Hits
+ </td><td class="dd "><p>If enabled, the specified per-point attributes will be retrieved from the
+hit points of the collision geometry.
+</p> </td></tr><tr class="defn"><td class="dt " id="YmbLrToWJlsGx2FVz14CyQ==">Keep Intersection Attribs
+ </td><td class="dd "><p>If enabled, all intersection information (intersected primitive number, U/V coordinates)
+will be preserved.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>The intersection U/V attributes are per-primitive barycentric coordinates
+(and <em>not</em> regular UV texture coordinates).
+</p> </div></div><table class="defntable"><tr class="defn"><td class="dt " id="prim_u_v_attribs">Prim, U, V Attribs
+ </td><td class="dd "><p>Names of the extra intersection attributes.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="debug_show_code">Debug (Show Code)
+ </td><td class="dd "><p>Temporary, debugging-related parameter (will be removed).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="stick">Stick
+ </td><td class="dd "><p>This mode sticks points (from the first input) to the surface of the geometry
+connected to the second input.
+</p><p>Sticking requires per-point attributes for primitive index and U/V coordinates
+on each point of the 1st geometry.
+(These attributes can be generated with a Ray qL SOP in regular Ray mode.)
+</p><p>Stick works <em>only with regular polygons</em> (i.e. no poly soups).
+</p><table class="defntable"><tr class="defn"><td class="dt " id="envelope_weighting_etc">Envelope, Weighting, etc.
+ </td><td class="dd "><p>The standard issue deformer-weighting parameters.
+</p> </td></tr><tr class="defn"><td class="dt " id="prim_num_u_v_attrib">Prim Num, U, V Attrib
+ </td><td class="dd "><p>Names of the per-point intersection attributes for sticking each point
+to the surface of the secondary input geometry.
+</p> </td></tr></table> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do:</h2><ul><li><p>Support multiple ray samples
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-08-09
+ </td><td class="dd "><ul><li><p>Minor help page fixes.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-07-17
+ </td><td class="dd "><p>Since poly soups turned out to be crazy fast to triangulate...
+</p><ul><li><p>Added pre-triangulate Optimize option
+</p></li><li><p>Updated help page accordingly (with info on poly soups)
+</p></li><li><p>Minor UI c.c.'s
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-06-19
+ </td><td class="dd "><ul><li><p>Added Triangulate option
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-03-26
+ </td><td class="dd "><ul><li><p>Descriptive parm
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-03-25
+ </td><td class="dd "><ul><li><p>Added “Show Guide Geometry” toggle
+</p></li><li><p>Set 2nd input as reference
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-02-19
+ </td><td class="dd "><p>Added “Stick” mode.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-12-13
+ </td><td class="dd "><p>Friday the 13th: Updated to H13 (hopefully).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-08-14
+ </td><td class="dd "><p>Added “Import Attributes from Hits” (experimental).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-08-03
+ </td><td class="dd "><p>First version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do:</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/ray">Ray</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

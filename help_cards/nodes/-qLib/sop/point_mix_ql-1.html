@@ -1,0 +1,25 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Point Mix qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/VOP/mix.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/VOP/mix.png")'>Point Mix qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>Version 0.3.0</strong>
+</p><p class="summary">Blends point attributes between two inputs by a control attribute.</p><div id="Usage" class="section"><h2 class="section">Usage</h2><p>Connect the two geometries that you want to blend to the operator. Define a float attribute on one of the
+input geometries that will controll the mix, and set the <em>Control Attribute</em> parameter to this. Set the <em>Attributes
+    To Mix</em> parameter to a list of attributes that you want to mix. Non-Mixed attributes will be copied verbatim from the
+first input.
+</p></div><div id="Limitations" class="section"><h2 class="section">Limitations</h2><p>Currently float, vector and vector4 type attributes are supported only as mix targets. If you feed any other type to
+mix the result will be garbage at best.
+</p></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Group
+ </td><td class="dd "><p>The group of points the operator affects.
+</p> </td></tr><tr class="defn"><td class="dt ">Attributes To Mix
+ </td><td class="dd "><p>List of attributes to mix.
+</p> </td></tr><tr class="defn"><td class="dt ">Control Attrib
+ </td><td class="dd "><p>Name of the attribute which controls the mix.
+</p> </td></tr><tr class="defn"><td class="dt ">On
+ </td><td class="dd "><p>Get control attribute from first or second input.
+</p> </td></tr><tr class="defn"><td class="dt ">Invert
+ </td><td class="dd "><p>Invert the effect of the mix.
+</p> </td></tr><tr class="defn"><td class="dt ">Envelope
+ </td><td class="dd "><p>A global multiplier of the effect.
+</p> </td></tr></table></div><div id="Release_Notes" class="section"><h2 class="section">Release_Notes</h2><table class="dl"><tr class="defn"><td class="dt ">Version 0.3.0
+ </td><td class="dd "><p>Supports vector4 attribs. Tailored to work with H12.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.2.0
+ </td><td class="dd "><p>Supports arbitrary number of attributes.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.0
+ </td><td class="dd "><p>Initial release.</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Usage">Usage</a></strong></li><li class="minisection"><strong><a href="#Limitations">Limitations</a></strong></li><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#Release_Notes">Release_Notes</a></strong></li></ul></div></div></div></body></html>

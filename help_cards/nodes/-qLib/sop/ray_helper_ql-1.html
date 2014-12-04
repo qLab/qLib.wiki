@@ -1,0 +1,30 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Ray qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/VOP/intersect.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/VOP/intersect.png")'>Ray qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">An alternative version of the original <a href="../../sop/ray">Ray SOP</a>.</p><p>There are both advantages and disadvantages, compared to the original Ray SOP.
+</p><table class="dl"><tr class="defn"><td class="dt ">Advantages
+ </td><td class="dd "><ul><li><p><strong>Much faster, especially on large data sets</strong> and multi-threaded (the main reason for this OPs existence).
+</p></li><li><p>Can create both ray hit and ray miss point groups
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Limitations
+ </td><td class="dd "><ul><li><p>Can only work in Project Rays mode (no Minimum Distance mode)
+</p></li><li><p>No multiple ray samples (yet – although it’s very useful for geometry with holes)
+</p></li><li><p>Cannot import attributes from ray hits (<a href="../../sop/attribtransfer">AttribTransfer</a> can be used as a workaround)
+</p></li></ul> </td></tr></table><div id="parameters" class="section"><h2 class="section">Parameters</h2><p>For most parameter descriptions see <a href="../../sop/ray">the original Ray SOP documentation</a>.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="ray_attrib">Ray Attrib
+ </td><td class="dd "><p>Create a vector attribute that points from the intersection points back to their
+original positions.
+</p> </td></tr><tr class="defn"><td class="dt " id="flip">Flip
+ </td><td class="dd "><p>Reverse the direction of the <em>Ray Attrib</em> vectors.
+</p> </td></tr><tr class="defn"><td class="dt " id="distance_attrib">Distance Attrib
+ </td><td class="dd "><p>Store individual ray distances in a float attribute.
+</p> </td></tr><tr class="defn"><td class="dt " id="ray_hit_group">Ray Hit Group
+ </td><td class="dd "><p>Add points to this group that hit the target surface.
+</p> </td></tr><tr class="defn"><td class="dt " id="ray_miss_group">Ray Miss Group
+ </td><td class="dd "><p>Add points to this group that missed the target surface.
+</p> </td></tr></table></div><table class="dl"><tr class="defn"><td class="dt ">TODO
+ </td><td class="dd "><ul><li><p>Support multiple ray samples
+</p></li><li><p>Attributes from ray hits? (Can’t see any other way than attribtransfer right now...)
+</p></li></ul> </td></tr></table><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2013-08-14
+ </td><td class="dd "><p>Started implementing hit attribute import.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-08-03
+ </td><td class="dd "><p>First version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/ray">Ray</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

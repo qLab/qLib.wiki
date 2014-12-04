@@ -1,0 +1,110 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>VDB Export qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/NETWORKS/rop.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/NETWORKS/rop.png")'>VDB Export qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Exports VDB volume(s) in a way that allows easier use in other applications (such as Maya).</p><p><span class=""><img src="vdbexport_ql-1/vdbexport_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>A pyro simulation and its generated related geometry (visualization and bounds).</em>
+</p></li></ul><p>This operator builds bounding boxes and visualization proxies for the input volume(s),
+and export all the volumes and their related geometry in the specified output directory.
+</p><p>The exported geometry can be used to represent both the bounding boxes and the
+actual contents of each volume.
+</p><p>The following files are exported:
+</p><table class="dl"><tr class="defn"><td class="dt ">&lt;prefix&gt;.####.vdb
+ </td><td class="dd "><p>VDB files (one file per frame), containing data from all the volumes.
+</p> </td></tr><tr class="defn"><td class="dt ">&lt;prefix&gt;.abc
+ </td><td class="dd "><p>Alembic file, containing geometry for each volume
+(animated – visualization and bounds).
+</p> </td></tr></table><p>The alembic geometry file contains the following objects (for each volume):
+</p><table class="dl"><tr class="defn"><td class="dt ">vis_<code>&lt;volumename&gt;</code>
+ </td><td class="dd "><p>An animated geometry, indicating (approximate) voxel values.
+</p> </td></tr><tr class="defn"><td class="dt ">volume_<code>&lt;volumename&gt;</code>
+ </td><td class="dd "><p>An animated bounding box, representing the bounds of the volume
+on each frame.
+</p> </td></tr></table><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p><em>All exported geometry have consistent, non-changing topology</em>
+(even voxel field proxies with changing boundaries), so they
+can be safely retimed in any way in other applications
+without “motion artifacts”.
+</p> </div></div><div id="inputs" class="section"><h2 class="section">Inputs</h2><table class="dl"><tr class="defn"><td class="dt ">Input Volume(s)
+ </td><td class="dd "><p>The input geometry, which should consist only of named volume primitives.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Unnamed volumes are <em>not</em> supported – all volumes should have a <code>name</code> attribute.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Max Volume Bounds (Manual)
+ </td><td class="dd "><p>An optional geometry, specifying the maximum bounding box
+of the volume(s). This should include all animation of the volume(s).
+</p><p>If not connected, the boundaries will be calculated automatically
+from the input volumes (over the given frame range).
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>The operator might have to go through its specified frame range multiple times.
+It is recommended to have simulation(s) cached to disk, before doing any
+export operation from this node.
+</p> </div></div> </td></tr></table></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="convert_to_vdbs">Convert to VDBs
+ </td><td class="dd "><p>If enabled, an automatic conversion is run on all primitives
+to make sure they are in the VDB format.
+</p> </td></tr><tr class="defn"><td class="dt " id="output_directory">Output Directory
+ </td><td class="dd "><p>Full path to the directory to contain the VDB file sequence(s)
+and geometry (alembic) files.
+</p> </td></tr><tr class="defn"><td class="dt " id="file_prefix">File Prefix
+ </td><td class="dd "><p>File name prefix for all created files within the <em>Output Directory</em>
+(e.g. <code>prefix.0001.vdb</code>, <code>prefix.abc</code>).
+</p> </td></tr><tr class="defn"><td class="dt " id="startendinc">Start/End/Inc
+ </td><td class="dd "><p>Frame range to process and export.
+</p> </td></tr><tr class="defn"><td class="dt " id="bounds_range_step">Bounds Range Step
+ </td><td class="dd "><p>Frame step for the automatic volume boundaries detection
+(only every <em>n</em>-th frame is considered, <em>n</em> being this value).
+</p> </td></tr><tr class="defn"><td class="dt " id="bounds_scale">Bounds Scale
+ </td><td class="dd "><p>An uniform scale, applied to all volume bounding boxes.
+</p><p>For certain renderer/shader configurations, having 100% sized bounds
+can result in a default volume density “seeping in” at the volume bounds
+(resulting in incorrect renders).
+</p><p>A slight uniform scaling down of the bounds solves the problem.
+This is what’s this setting is for (the default value is suitable for
+most situations).
+</p> </td></tr><tr class="defn"><td class="dt " id="proxy_vol_step_size">Proxy Vol Step Size
+ </td><td class="dd "><p>Size of one “voxel” in the geometry-proxy representation of a volume.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Start with a <em>very</em> high value and work your way down.
+</p><p>The lower this value the more dense proxy geometry are generated –
+it’s recommended to use as high values as possible
+(while still suited for visualization purposes).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="proxy_voxel_shape">Proxy Voxel Shape
+ </td><td class="dd "><p>Shape of a single voxel (Box, Tetrahedron, Tri-Plane).
+</p> </td></tr><tr class="defn"><td class="dt " id="vis_range_source_dest">Vis Range Source, Dest
+ </td><td class="dd "><p>Value range remapping, from original voxel values to their
+proxy representations.
+</p> </td></tr><tr class="defn"><td class="dt " id="K75qKZXdBI46HTQF_uRHnw==">Strip Empty Visualization Areas
+ </td><td class="dd "><p>If enabled, voxels that have zero values throughout the entire
+frame range will not have visualization geometry.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Using this option usually allows for more detailed proxy geometry
+(i.e. lower <em>Step Size</em> values).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="t4kIlBPAbRv1gWGtRKUwuQ==">Strip Using Field, Min Value
+ </td><td class="dd "><p>A voxel will be considered empty if its value remain below the
+given <em>Min Value</em> in the specified <em>Field</em>
+(throughout the entire frame range).
+</p> </td></tr><tr class="defn"><td class="dt " id="display_only">Display Only
+ </td><td class="dd "><p>If enabled, only the specified geometry will be displayed (or used as
+SOP output).
+<em>This does not affect geometry export.</em>
+</p> </td></tr><tr class="defn"><td class="dt " id="show_guide">Show Guide
+ </td><td class="dd "><p>Show all volume bounds as guide geometry.
+</p> </td></tr><tr class="defn"><td class="dt " id="export">Export
+ </td><td class="dd "><p>Run the export process.
+</p> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>(done: to test) Have an explicit max bounding box option
+</p></li><li><p>Options for applying “preprocess motion blur” to all fields
+(using velocity volumes)
+</p></li><li><p>...
+</p></li></ul></div><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>To apply “preprocess motion blur” to simulated volumes, take a look at
+the (experimental) “Volume Wrangle: Blur Density by Velocity” gallery item
+</p> </div></div><div id="dependencies" class="section"><h2 class="section">Dependencies</h2><ul><li><p><a href="/nodes/sop/qLib::bounds_ql::1"><span class="replace" title="/nodes/sop/qLib::bounds_ql::1#title">qLib::bounds_ql::1</span></a>
+</p></li><li><p><a href="/nodes/sop/qLib::attrib_builder_ql::1"><span class="replace" title="/nodes/sop/qLib::attrib_builder_ql::1#title">qLib::attrib_builder_ql::1</span></a>
+</p></li><li><p><a href="/nodes/sop/qLib::primgroups_extract_tool_ql::1"><span class="replace" title="/nodes/sop/qLib::primgroups_extract_tool_ql::1#title">qLib::primgroups_extract_tool_ql::1</span></a>
+</p></li><li><p><a href="/nodes/out/qLib::rop_tool_ql::1"><span class="replace" title="/nodes/out/qLib::rop_tool_ql::1#title">qLib::rop_tool_ql::1</span></a>
+</p></li><li><p>...
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-10-09
+ </td><td class="dd "><p>First qLib version. (What started out as a quick-and-dirty thing
+is now in a state that it is not shameful to present in in public. :))
+</p> </td></tr><tr class="defn"><td class="dt ">2014-09-29
+ </td><td class="dd "><ul><li><p>Enabled “Batch Mode” on obj extract tool
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-??-??
+ </td><td class="dd "><ul><li><p>Previous versions (in-house^2)
+</p></li></ul> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#inputs">Inputs</a></strong></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#dependencies">Dependencies</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::pre_export_ql::2">Pre-Export qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

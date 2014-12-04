@@ -1,0 +1,179 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>TimeBlend qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/timeblend.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/timeblend.png")'>TimeBlend qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">An enhanced version of the original <a href="../../sop/timeblend">TimeBlend</a> operator.</p><p>This operator is an enhanced version of the <a href="../../sop/timeblend">TimeBlend</a> SOP,
+with emphasis on accurate particle evaluation for arbitrary sub-frames.
+</p><p>It supports the following additional features:
+</p><ul><li><p><em>Support for sub-frame samples:</em>
+some file formats like Alembic can support multiple geometry samples per frame.
+This SOP can properly utilize more than one samples per frame.
+</p></li><li><p><em>Pure velocity-based interpolation:</em>
+current point positions are calculated using only their velocity vectors
+(e.g. particles without <code>id</code> attribute, or other simulated/generated geometry.)
+</p></li><li><p><em>Extrapolation of dying particles</em>:
+motion of particles at the end of their lifespan
+will be extrapolated using their velocity vectors.
+</p></li><li><p><em>Deletion of "future" or not-yet-born particles:</em>
+if particles have their accurate birth time stored,
+particles with birth times larger than the current time
+can be deleted.
+This is useful to get rid of 'emission popping'
+when retiming particle simulations.
+(See <a href="/nodes/sop/qLib::trail_scatter_ql::1">Trail Scatter qL</a>
+node <strong>Birth Time</strong> related settings.)
+</p></li></ul><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>When dealing with cached geometry (<a href="../../sop/cache">Cache</a> or <a href="../../sop/file">File</a> SOP, etc.), be aware that the
+<code>$F</code> variable is <em>rounded</em> (it will be rounded <em>up to the next frame</em> for subframe 0.5 and higher).
+</p><p>To get the nearest whole frame number use an expression like <code>floor($FF)</code>.
+</p> </div></div><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Using <a href="/nodes/sop/qLib::trail_scatter_ql::1">Trail Scatter qL</a>-based emission together with the
+death/birth extrapolation options on this node, particle simulations can be retimed to any degree
+without artifacts (and without the use of simulation oversampling).
+</p><p>The retiming features rely on a few extra per-point particle attributes
+(called <code>birthtime</code>, <code>relbirthtime</code> by default).
+Make sure the emitted particles inherit these attributes when generating them using SOPs.
+</p><p>See the example scene(s) for the Trail Scatter SOP for various techniques.
+</p> </div></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Sample Slice Size
+ </td><td class="dd "><p>The step between each frame sample in the incoming geometry. The slice size can be calculated using
+the formula  <strong><em>1 / &lt;no. of samples per frame&gt;</em></strong> .
+</p><p>E.g.: the value for 20 samples per frame is <em>1 / 20 ==</em> <code>0.05</code>.
+</p><p>This can be useful for file formats that can store multiple samples for each frame (e.g. Alembic).
+</p><p>Do <em>not</em> adjust this value for regular File or Cache sequences.
+</p> </td></tr><tr class="defn"><td class="dt ">Toggle 'Integer Frames'
+ </td><td class="dd "><p>A convenience button that toggles the
+<em>Global Animation Options -&gt; Playback / Integer Frame Values</em>
+switch.
+</p> </td></tr><tr class="defn"><td class="dt ">Time Blend
+ </td><td class="dd "><p>See <a href="../../sop/timeblend">the original TimeBlend SOP help</a> for the parameter descriptions.
+Additional parameters follow.
+</p><table class="dl"><tr class="defn"><td class="dt ">Interpolate Using Velocity
+ </td><td class="dd "><p>Use per-point velocity vector attributes to perform position interpolation.
+</p><p>This can be useful if the number of points change between frames and no <code>id</code> attribute
+present but velocities are available (e.g. particle fluid simulated with 'Reseed Particles').
+</p><p>Using this option implicitly enables extrapolation of dying particles (see below).
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This mode will <em>not</em> interpolate other attributes (colors, normals, etc.)
+See the related example file for a possible method of interpolating any attribute
+using a (simple and efficient) CHOP network.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Velocity Attribute
+ </td><td class="dd "><p>The vector attribute to be used for all velocity-based interpolations
+(including the extrapolation of dying particles, see below).
+</p> </td></tr><tr class="defn"><td class="dt ">Velocity Scale
+ </td><td class="dd "><p>A constant scaling applied to velocity vectors.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Particles
+ </td><td class="dd "><p>This tab contains all settings related to subframe-accurate particle interpolation.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>To see the results of the various subframe-accurate features, disable “Integer Frame Values”
+in the Global Animation Options.
+</p><p>For any age-based particle attribute mapping (e.g. color-by-age, etc.) it’s highly
+recommended to do it <em>after</em> the adjustments made by this node.
+</p> </div></div><table class="dl"><tr class="defn"><td class="dt ">Current Time, Current Frame, FPS
+ </td><td class="dd "><p>These values are used for all the internal time- and subframe-related operations.
+They can be overridden here in case of an advanced scenario, but usually there’s no need
+to change them.
+</p> </td></tr><tr class="defn"><td class="dt ">Subframe-Accurate Age
+ </td><td class="dd "><p>If enabled, per-point <code>age</code> attribute of particles will always be set to have exact values
+that are <em>accurate at any given sub-frame</em>.
+</p> </td></tr><tr class="defn"><td class="dt ">Adjust Age by (relbirthtime)
+ </td><td class="dd "><p>All per-point <code>age</code> attributes will be adjusted with another per-point attribute
+representing the <em>sub-frame</em> the particle was born (called <code>relbirthtime</code> by default).
+</p><p>This is necessary to have particle birth times distributed on the sub-frame level
+(instead of all particle popping into existence at the beginning of a frame).
+</p> </td></tr><tr class="defn"><td class="dt ">Delete Unborn/Dead Particles
+ </td><td class="dd "><p>A particle post-processing feature that eliminates the visual artifact of
+particle chunks “popping in and out of existence” for retimed (e.g. slo-mo) points.
+(A <code>birthtime</code> per-point attribute is required.)
+</p><p>This option deletes all particles that are “not born yet” (when the <code>birthtime</code> attribute
+is larger than the current time) or “should be dead” (when the – adjusted – <code>age</code>
+attribute exceeds the life span).
+</p><ol><li><p>“Not born yet”
+</p><p>Since <code>birthtime</code> values are distributed throughout the duration of a frame
+(in the range <code>[$F..$F+1]</code>), this has the result of particles
+“belonging to the future”, which should be deleted until the appropriate time
+(or sub-frame) is reached.
+</p></li><li><p>“Should be dead”
+</p><p>After the particle ages adjusted for sub-frame accuracy (see features above),
+some particles might reach or exceed their lifespan limit.
+These particles will be deleted as well.
+</p></li></ol><p>This option will have its effect when blending between timesteps: instead of particles
+popping into existence in chunks, it will look as if particles appear gradually.
+</p> </td></tr><tr class="defn"><td class="dt ">Birth Time Attrib
+ </td><td class="dd "><p>The per-point attribute that stores <em>subframe-exact</em> particle birth times.
+</p> </td></tr></table><p>–
+</p><table class="dl"><tr class="defn"><td class="dt ">Interpolate Dying Particles
+ </td><td class="dd "><p>Positions of particles not present in the following geometry sample (ie. on the next frame)
+will be extrapolated along their velocity vectors.
+</p> </td></tr><tr class="defn"><td class="dt ">Add Near-Death Attribute
+ </td><td class="dd "><p>Adds an attribute (float) that stores the phase of the velocity extrapolation for dying particles.
+</p><p>(In other words, it can be used to determine how close is a dying particle to actual death.)
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This can be useful for fadeout-like effects on heavily slo-mo'd particles.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Attribute Name
+ </td><td class="dd "><p>Attribute to store the near-death phase values to.
+</p> </td></tr><tr class="defn"><td class="dt ">Close-to-Life Value
+ </td><td class="dd "><p>Particles that just started dying (i.e. will not exist in the next geometry sample) will have this
+value. (Non-dying particles assume this value as well.)
+</p> </td></tr><tr class="defn"><td class="dt ">Close-to-Death Value
+ </td><td class="dd "><p>The particle will reach this value at the time of its death (at the end of its velocity-extrapolated
+sample).
+</p><p>All dying particles will have their values blended between the <em>close-to-life</em> and <em>-death</em> values accordingly.
+</p> </td></tr></table><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>To scale particles to non-existence, use <code>pscale</code> as the Near-Death Attribute, and <code>1.0</code> for near-life
+and <code>0.0</code> for near-death values.
+</p> </div></div><p>–
+</p><table class="dl"><tr class="defn"><td class="dt ">(hack) Delete Larger than Life
+ </td><td class="dd "><p>This option will delete all particles whose age exceeded their lifespan
+(before <em>any</em> of the subframe-related age correction is applied).
+</p><p>It can be useful to counter a bug where particles coming from a POP solver
+in a DOP network sometimes “refuse” to die for a few more frames after
+their lifespan ran its course.
+</p><p>Unfortunately using this toggle can ruin the regular subframe-interpolation
+results. Use it with consideration.
+</p><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>This is a temporary hack which might get removed without warning
+and an iota of caring for backwards-compatibility. You have been warned.
+</p> </div></div> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Backwards Compatible
+ </td><td class="dd "><p>If enabled, the original time blending method is used.
+Should not be necessary to use.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Please report any problems where this switch had to be enabled.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Debug
+ </td><td class="dd "><p>Display additional debuging-related parameters
+(currently the generated point-attribute interpolation code).
+</p> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Test new interpolation code (especially w/ integers)
+</p></li><li><p>Remove temporary debug switches
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-07-09
+ </td><td class="dd "><ul><li><p>Interpolation is now performed on all (numeric) per-point attributes
+</p></li><li><p>Minor UI/descriptive parm cleanups
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-25
+ </td><td class="dd "><ul><li><p>Various (particle interpolation-related) bug fixes
+</p></li><li><p>Revised subframe-accurate particle deletion (should behave much better now)
+</p></li><li><p>Internal cleanups
+</p></li><li><p>Major speedup when using Interpolate Dying Particles (dying particle detection)
+</p></li><li><p>Near-Death attribute calculation is not yet updated (==buggy)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-19
+ </td><td class="dd "><ul><li><p>Added convenience button for toggling “Integer Frame Values” playbar prefs
+</p></li><li><p>Help card cleanup
+</p></li><li><p>Added a switch to the earlier change as it can mess up otherwise proper subframe-accurate interpolations
+(called “Hack: Delete Larger than Life” – this is for POP solvers in DOP networks, where particles “refuse to die”)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-17
+ </td><td class="dd "><ul><li><p>“Delete Unborn Particles” now also deletes particles with age larger than their lifespan
+(DOP/POP networks can create such particles)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-02
+ </td><td class="dd "><ul><li><p>Parameter UI rearrangements
+</p></li><li><p>Delete Unborn Particles now also deletes “too old” ones as well (w/ lifespan exceeded)
+</p></li><li><p>Added Subframe-Accurage Age and Adjust Age by (<code>relbirthtime</code>) attribute (generated by Trail Scatter SOP)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-01
+ </td><td class="dd "><ul><li><p>Fixed internal collision with <code>phase</code> geometry attribute.
+</p></li><li><p>Help card and other misc improvements.
+</p></li></ul> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.4
+ </td><td class="dd "><ul><li><p>Minor UI changes
+</p></li><li><p>Optimization: should be way faster when not using Interpolate Dying Particles (needs TESTING if it works as expected)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Version 0.0.3
+ </td><td class="dd "><ul><li><p>Added “Delete Unborn Particles” feature
+</p></li><li><p>UI and help cleanup
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Version 0.0.2
+ </td><td class="dd "><p>Added “Near-Death Attribute” features.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/timeblend">TimeBlend</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::trail_scatter_ql::1">Trail Scatter qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::pointjitter_ql::1">PointJitter qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

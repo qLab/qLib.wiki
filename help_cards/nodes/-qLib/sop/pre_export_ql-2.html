@@ -1,0 +1,207 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Pre-Export qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/DOP/split.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/DOP/split.png")'>Pre-Export qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 2</strong>
+</p><p class="summary">Processes geometry to be more compatible with other 3d/CG applications (such as Maya).</p><p>This operator modifies geometry so it would contain only components that are
+accepted (and recognized) by other 3d applications, such as Maya.
+</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="general_settings">General Settings
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="convert_all_to_polygons">Convert All to Polygons
+ </td><td class="dd "><p>Convert all input geometry to polygons.
+(Can be useful to turn “exotics”, such as packed prims or NURBS
+into regular polygons.)
+</p> </td></tr><tr class="defn"><td class="dt " id="PlKHk6bOBr20PPi67Fin4A==">Fix Particle Fluid Surface SOP results (experimental)
+ </td><td class="dd "><p>An experimental method of fixing <em>Particle Fluid Surface SOP</em> results.
+With the new VDB meshing modes, this might be considered obsolete.
+</p> </td></tr><tr class="defn"><td class="dt " id="LWfbbprnxxk6XCT6bpY8lw==">Decouple Particle Age/Lifespan Attributes
+ </td><td class="dd "><p>Convert the single particle attribute to two distinct attributes
+(so they can be properly exported.)
+</p><table class="defntable"><tr class="defn"><td class="dt " id="age__lifespan_attribute">Age / Lifespan Attribute
+ </td><td class="dd "><p>Names of the decoupled attributes.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="ZOmjKI6Vq2tpA3x5-Pp4Ww==">Convert Per-Point Instance Attributes to Euler
+ </td><td class="dd "><p>This converts
+<a href="../../../copy/instanceattrs">regular Houdini instancing attributes</a>
+(rotations)
+to an Euler representation, required by certain particle instancers.
+</p><p>This option is mostly useful for particle/PartIO export (for geometry instancing purposes).
+</p><table class="defntable"><tr class="defn"><td class="dt " id="xyz_rotate_attrib">XYZ Rotate Attrib
+ </td><td class="dd "><p>Name of the new attribute (per-point, vector) that stores the resulting
+Euler XYZ rotation angles.
+</p> </td></tr><tr class="defn"><td class="dt " id="xyz_scale_attrib">XYZ Scale Attrib
+ </td><td class="dd "><p>Name of the new attribute (per-point, vector) that stores the scale values
+for each local axis.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="do_geometry_cleanup">Do Geometry Cleanup
+ </td><td class="dd "><p>Same functionality as a <a href="../../sop/clean">Clean SOP</a>
+(see its documentation for details).
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>The <em>Remove Attribs</em> option will not remove any attributes created by
+the “Decouple Age/Lifespan” or “Convert Instance Attribs to Euler”
+(see above).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="add_fake_geo">Add 'Fake' Geo
+ </td><td class="dd "><p>Adds a single, very small triangular polygon to the geometry.
+This allows Maya to detect the geometry type (as polymesh),
+even if the geometry container is empty on the current frame.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="always_add">Always Add
+ </td><td class="dd "><p>The extra triangle will always be added.
+</p> </td></tr><tr class="defn"><td class="dt " id="only_for_empty_geometry">Only for Empty Geometry
+ </td><td class="dd "><p>The extra triangle will only be added if the point or primitive count is zero.
+(Based on the <code>npoints</code> and <code>nprims</code> fields from Geometry Info.)
+</p> </td></tr></table><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>The extra triangle will always be added as the first polygon
+in the geometry (with the <code>0</code>-th primitive index; point indices are <code>0-2</code>).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="centroid">Centroid
+ </td><td class="dd "><p>The 3d location of the extra triangle.
+(Although it should be of no consequence, having it always at the origin
+might affect things like bounding box calculations, hence this option.)
+</p><table class="defntable"><tr class="defn"><td class="dt " id="get">get
+ </td><td class="dd "><p>This button will copy the bounding box center values of the current geometry
+as centroid.
+(First go to a frame where there’s geometry present.)
+</p><p>Uses the field values from the Geometry Info tab.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="jitter_seed">Jitter Seed
+ </td><td class="dd "><p>If enabled, the small extra triangle will be point-jittered on each frame
+(with the specified seed). This can be used to force deformation history
+for the alembic file in Maya.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="geometry_info">Geometry Info
+ </td><td class="dd "><p>This panel provides information about the input geometry for the current frame.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="sop_path_input_output">SOP Path (Input, Output)
+ </td><td class="dd "><p>Paths to the geometry to get the information for.
+The expressions point to the connected input SOP, and the last SOP inside the asset.
+</p> </td></tr><tr class="defn"><td class="dt " id="show_for_output_geometry">Show for Output Geometry
+ </td><td class="dd "><p>This switch toggles which geometry information should be displayed
+(input geometry, or the resulting output of all the pre-export processing).
+</p> </td></tr><tr class="defn"><td class="dt " id="editable_fields">Editable Fields
+ </td><td class="dd "><p>Enabling this allows all the info fields to be edited (and a bit more readable, visually).
+No editing will affect the actual geometry, obviously.
+</p> </td></tr><tr class="defn"><td class="dt " id="bb_">BB ...
+ </td><td class="dd "><p>Bounding box size, center and dimensions information.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="geometry_alembic">Geometry (Alembic)
+ </td><td class="dd "><p>Geometry export mode.
+Tuned towards geometry preferred by Maya, through the Alembic format.
+(See <a href="/nodes/sop/werkfluss::pre_export_wf::2/notes_maya">Maya Notes</a> below
+on preferred attribute types, etc.)
+</p><table class="defntable"><tr class="defn"><td class="dt " id="velocity_from">Velocity from
+ </td><td class="dd "><p>Convert attribute to per-face vertex class (with the new name of <code>velocity</code>).
+The original attribute class and name can be specified
+(usually the defaults suffice).
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>In Maya, this will appear as a vertex color set on the geometry,
+called <code>velocity</code>.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="uv_from">UV from
+ </td><td class="dd "><p>Convert attribute to per-face vertex class.
+The original attribute class and name can be specified.
+</p><p>Make sure to switch to <em>vertex</em> if UVs are per-vertex.
+</p> </td></tr><tr class="defn"><td class="dt " id="color_from">Color from
+ </td><td class="dd "><p>Convert attribute to per-face vertex class.
+The original attribute class and name can be specified.
+</p><p>Make sure to set up the proper class for <code>Cd</code>.
+</p> </td></tr><tr class="defn"><td class="dt " id="Hz7Wr8RuyCovdsg2ISzmKw==">Auto-Detect Attribute Classes
+ </td><td class="dd "><p>This detects the class (point, vertex, etc.) of each of the above attributes,
+and sets the UI menu parameters accordingly.
+</p> </td></tr><tr class="defn"><td class="dt " id="triangulate_geometry">Triangulate Geometry
+ </td><td class="dd "><p>If enabled, all polygonal geometry will be triangulated.
+(Read “Maya Notes / Topology” below for details.)
+</p><p>Recommended for procedurally-generated geometry with “irregular”
+features (e.g. non-planar polygons, etc), such as meshed fluids.
+</p><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>This can have a considerable impact on performance
+when exporting large amounts of geometry over many frames.
+</p><p>Consider passing a poly soup geometry, if possible.
+(Poly soups can be <em>10-15x faster</em> to triangulate.)
+</p> </div></div><table class="defntable"><tr class="defn"><td class="dt " id="convert_to_poly_soup">Convert to Poly Soup
+ </td><td class="dd "><p>Converts the geometry to poly soup format right before the triangulation.
+</p> </td></tr><tr class="defn"><td class="dt " id="reference_frame">Reference Frame
+ </td><td class="dd "><p>The reference frame number for triangulation topology.
+The resulting topology will always be equivalent of this frame’s
+(i.e. there won’t be any “flipping” triangle edges over an animation).
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="particle_partio">Particle (PartIO)
+ </td><td class="dd "><p>Particle (or point cloud) export mode.
+(mostly about renaming important attribs to be compatible)
+</p><table class="defntable"><tr class="defn"><td class="dt " id="rename_velocity_id_">Rename (Velocity, ID, ...)
+ </td><td class="dd "><p>...
+</p> </td></tr></table> </td></tr></table></div><div id="notes_houdini" class="section"><h2 class="section">Houdini Notes</h2><table class="dl"><tr class="defn"><td class="dt ">Triangulation Performance
+ </td><td class="dd "><p>Triangulation can be notoriously slow on large amounts of regular polygons.
+Using poly soups however can give as much as <em>10-15x (!) speedups</em>,
+so <strong>using poly soups is highly recommended.</strong>
+</p><p>It is best to delete all primitive attributes and primitive groups
+before converting to poly soups.
+</p> </td></tr></table></div><div id="notes_maya" class="section"><h2 class="section">Maya Notes</h2><table class="dl"><tr class="defn"><td class="dt ">Geometry Topology
+ </td><td class="dd "><p>The Maya API can create polygons with arbitrary point counts, but it’s very sensitive to
+invalid (e.g. non-planar) polygons and it simply refuses to create them.
+(This is the opposite of Houdini’s tolerant behaviour.)
+Even though an alembic file can store such polygons, the Maya API won’t be able to import them,
+ending up with inconsistent topology.
+Attribute import will also fail.
+</p><p>If a message is displayed in Maya about <em>mismatching attribute array sizes and vertex counts</em>,
+usually it’s invalid-polygon related.
+</p><p><strong>Recommended:</strong> clean up and triangulate the geometry.
+</p> </td></tr><tr class="defn"><td class="dt ">Geometry Attributes
+ </td><td class="dd "><p>Maya is completely missing out on general-purpose geometry attributes –
+the only alternatives are Maya vertex colors (or “color sets”).
+This is a per-face-vertex attribute class (the equivalent of <em>"vertex"</em> in Houdini).
+Multiple color sets per geometry is supported.
+</p><p>The only way of exporting any attributes to Maya is to have them as a color type (RGB or RGBA),
+and promote them as <em>vertex</em> in Houdini. A special import flag might also be
+needed when importing in Maya (“<em>-rcs</em>”, see below).
+</p><p><strong>Recommended:</strong>
+</p><ul><li><p>Promote all desired attributes to <em>vertex</em> (called per-face-vertex in Maya)
+</p></li><li><p>In Maya, use the <em>-rcs</em> or <em>-recreateColorSets</em> flag of the <em>AbcImport</em> MEL command
+(this forces all attributes to be imported as vertex colors)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">Changing Topology, with Empty Geometry
+ </td><td class="dd "><p>Maya can get confused when the exported geometry <em>has no geometry at all at certain frames</em>
+(e.g. first and/or last frames of a fluid simulation), as it can’t detect the geometry type properly.
+</p><p><strong>Recommended:</strong> Use the <em>Add 'Fake' Geo</em> option. This adds a single triangle to the geometry.
+(This extra polygon will always be the first one in the primitive list [index 0],
+so deleting it in Maya with History enabled should work properly.)
+</p> </td></tr><tr class="defn"><td class="dt ">Changing Topology, Velocity and Motion Blur
+ </td><td class="dd "><p>Obviously Maya cannot calculate motion blur for geometry that has a different topology
+for each frame.
+</p><p>This node supports exporting the <code>v</code> attribute as a per-face-vertex class, called <code>velocity</code>,
+which will appear as a vertex color set of the same name within Maya.
+(All above notes on attributes also apply.)
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>Unfortunately it doesn’t mean that this will be utilized by the renderer on the Maya end.
+This is a Maya technical issue to be resolved (according to one’s pipeline, etc).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Particle Attributes
+ </td><td class="dd "><p>Maya only supports <em>float</em> and <em>vector</em> (3 floats) data types for per-particle attributes
+(even the particle IDs are stored as floats).
+</p><p><strong>Recommended:</strong> In case of any problems, try converting any other attribute data types
+(e.g. <em>int</em>) to a Maya-supported type.
+</p> </td></tr><tr class="defn"><td class="dt ">Particle Instancing
+ </td><td class="dd "><p>The Maya particle instancer might require instance orientations to be specified using
+an XYZ (Euler) rotation attribute (3 floats, rotation angles in degrees for each axis).
+Use the <em>Convert Per-Point Instance Attribs to Euler</em> option.
+</p> </td></tr></table></div><div id="notes_partio" class="section"><h2 class="section">PartIO Notes</h2><p>PartIO is a framework for reading various geometry file sequences into a host application
+as particles.
+PartIO has no preferred file format – it can use <strong>any geometry file format</strong> to cache
+particles.
+</p><p>In particular, the Maya plug-in allows to read <code>.bhclassic</code> geometry sequences
+as particle systems (even Maya’s particle instancer works with it).
+</p><p>Links:
+</p><ul><li><p>Walt Disney website – <em>http://www.disneyanimation.com/technology/partio.html</em>
+</p></li><li><p>GitHub repository – <em>https://github.com/wdas/partio/</em>
+</p></li></ul></div><div id="bugs" class="section"><h2 class="section">Known Issues</h2><p>...
+</p></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>option for “artifical” geometry animation by adding very small jitter to a single point
+</p></li><li><p>mark/warning about NaN geometry and/or topology changes between input and after-preprocessed stuff
+</p></li><li><p>attribute notes (color, velocity)
+</p></li><li><p>abc export attributes: v/uv/Cd “from” class auto-detect (button, see above)
+</p></li><li><p>triangulation notes (maya might not be able to read some non-triangulated geometry)
+</p></li><li><p>find an alternative, faster way of triangulation for non-changing topology (current one is slow for heavy geo)
+</p></li><li><p>partio: keep points only
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 2</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-10-09
+ </td><td class="dd "><ul><li><p>Per-point instance euler data type is now proper vector (xyz components)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-07-23
+ </td><td class="dd "><ul><li><p>Added “Per-Point Instance Attribs to Euler” options
+</p></li><li><p>Added “Triangulate as Poly Soup” option
+</p></li><li><p>“Remove NANs” is now disabled by default (as it is a performance hit)
+</p></li><li><p>Added toggle between input/output geometry in Geometry Info tab
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-02-13
+ </td><td class="dd "><ul><li><p>Added “Jitter Fake Geo” option
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-01-30
+ </td><td class="dd "><p>Added...
+</p><ul><li><p><em>Geometry Info</em> tab
+</p></li><li><p><em>Add 'Fake' Geo</em> option
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-01-22
+ </td><td class="dd "><ul><li><p>First version of i2
+</p></li><li><p>Help card
+</p></li></ul> </td></tr></table><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">dunno-when
+ </td><td class="dd "><ul><li><p>dunno-what
+</p></li></ul> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#notes_houdini">Houdini Notes</a></strong></li><li class="minisection"><strong><a href="#notes_maya">Maya Notes</a></strong></li><li class="minisection"><strong><a href="#notes_partio">PartIO Notes</a></strong></li><li class="minisection"><strong><a href="#bugs">Known Issues</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"></ul></div></div></div></body></html>

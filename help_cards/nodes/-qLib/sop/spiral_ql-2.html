@@ -1,0 +1,79 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Spiral qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/spring.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/spring.png")'>Spiral qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 2</strong>
+</p><p class="summary">Generates a spiral (with support for different variants and a backbone).</p><p>This SOP can generate an archimedean, logarithmic or arbitrary attribute-driven spiral.
+The spiral is built either on a (world-axis aligned) linear segment or around an input (“backbone”) curve.
+</p><p><span class=""><img src="spiral_ql-2/spiral_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Various supported spiral types.</em>
+</p></li></ul><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Primitive Type
+ </td><td class="dd "><p>Type of the generated geometry (polygon, NURBS, bezier, or points only).
+</p> </td></tr><tr class="defn"><td class="dt ">Origin, Axis, Height
+ </td><td class="dd "><p>Parameters of the default backbone (if no backbone curve geometry input connected).
+Origin of the generated backbone.
+</p> </td></tr><tr class="defn"><td class="dt ">Number of Points
+ </td><td class="dd "><p>Number of points along the generated spiral. The following point distribution modes are available:
+</p><table class="dl"><tr class="defn"><td class="dt ">at Even Angles
+ </td><td class="dd "><p>the angle along the spiral between generated points is evenly distributed.
+</p> </td></tr><tr class="defn"><td class="dt ">at Even Lengths
+ </td><td class="dd "><p>length of segments along the curve is evenly distibuted.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Mode
+ </td><td class="dd "><p>Settings on how the spiral shape is generated.
+</p><table class="dl"><tr class="defn"><td class="dt ">Number of Turns
+ </td><td class="dd "><p>The start radius and the number of turns is specified. 
+</p> </td></tr><tr class="defn"><td class="dt ">Start-End Radii
+ </td><td class="dd "><p>The start and the end radius is specified.
+</p> </td></tr></table><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>These parameters act as multipliers if the spiral generation is driven by attributes.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Radius %
+ </td><td class="dd "><p>An overall scale value on radii parameters.
+</p> </td></tr><tr class="defn"><td class="dt ">Turns
+ </td><td class="dd "><p>Number of turns.
+</p> </td></tr><tr class="defn"><td class="dt ">Start Radius
+ </td><td class="dd "><p>The starting radius of the generated spiral.
+</p> </td></tr><tr class="defn"><td class="dt ">End Radius
+ </td><td class="dd "><p>The ending radius of the generated spiral.
+</p> </td></tr><tr class="defn"><td class="dt ">Roll
+ </td><td class="dd "><p>Roll around backbone.
+</p> </td></tr><tr class="defn"><td class="dt ">Spiral types
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Archimedean
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Linear Factor
+ </td><td class="dd "><p>Linear factor of the calculation.
+</p> </td></tr><tr class="defn"><td class="dt ">Exponent
+ </td><td class="dd "><p>Exponent of the angle.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Logarithmic
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Linear Factor
+ </td><td class="dd "><p>Linear factor of the calculation.
+</p> </td></tr><tr class="defn"><td class="dt ">Exponent Factor
+ </td><td class="dd "><p>Exponent factor of the calculation.
+</p> </td></tr></table> </td></tr></table><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Using a <em>Linear Factor</em> of <code>0</code> results in a regular helix shape.
+</p> </div></div><table class="dl"><tr class="defn"><td class="dt ">Attribute
+ </td><td class="dd "><p>This mode requires a connected backbone curve
+(with attributes present for twist and radius).
+</p><table class="dl"><tr class="defn"><td class="dt ">Twist Attribute
+ </td><td class="dd "><p>Name of the point attribute driving the twist around the backbone.
+If turned off, a simple linear twist is applied.
+</p> </td></tr><tr class="defn"><td class="dt ">Twist Mode
+ </td><td class="dd "><p>Controls how the twist attribute gets interpreted:
+</p><ul><li><p><strong>Relative</strong>: attribute values are interpreted as the relative twist from the previous point.
+</p></li><li><p><strong>Absolute</strong>: attribute values are interpreted as the number of turns at the given point.
+</p></li></ul><p>The <em>Turn</em> parameter acts as a twist multiplier in both modes.
+</p> </td></tr><tr class="defn"><td class="dt ">Radius Attribute
+ </td><td class="dd "><p>Name of the point attribute controlling the radius of the spiral at the given point.
+If turned off, a simple linear progression between <em>Start Radius</em> and <em>End Radius</em> is used.
+</p> </td></tr><tr class="defn"><td class="dt ">Radius Mode
+ </td><td class="dd "><p>Controls how the radius attribute gets interpreted:
+</p><ul><li><p><strong>Relative</strong>: attribute values gets fitted between <em>Start Radius</em> and <em>End Radius</em>.
+</p></li><li><p><strong>Absolute</strong>: attribute values are only multiplied by <em>End Radius</em>.
+</p></li></ul> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Helix
+ </td><td class="dd "><p>Helix uses radii, turns, and height parameters only
+(so there are no additional controls).
+</p><table class="dl"><tr class="defn"><td class="dt ">Initialize Helix Shape
+ </td><td class="dd "><p>Press this button to get a regular helix-shape quickly.
+</p> </td></tr></table> </td></tr></table> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 2</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-06-21
+ </td><td class="dd "><ul><li><p>Added “Helix” mode
+</p></li><li><p>Various minor UI changes
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-11-16
+ </td><td class="dd "><p>Added support for other primitive types than polygonal (NURBS, bezier, points-only).
+</p> </td></tr><tr class="defn"><td class="dt ">2012-09-14
+ </td><td class="dd "><p>Initial release of version 2.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::superellipse_ql::1">Superellipse qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::hexagrid_ql::1">Hexa Grid qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::box_ql::1">Box qL</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

@@ -1,0 +1,121 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Scatter qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/POP/location.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/POP/location.png")'>Scatter qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Scatters points on geometry surfaces (performance-optimized).</p><p>This operator is an alternative implementation of the original Scatter SOP.
+</p><p>It can be considered as a performance-oriented Scatter variant –
+it being faster, at the expense of some additional limitations.
+</p><p>Pros:
+</p><ul><li><p><em>Performance:</em> it’s about <strong>2x-7x</strong> faster than the regular Scatter SOP
+(the preferred scenario is to generate <em>insane</em> amounts of points from
+a relatively low resolution geometry, preferably pre-triangulated).
+</p><p>If the input geometry doesn’t change, it becomes even faster as
+it only has to re-run the scatter process (e.g. interactive parameter
+tweaking is faster, too.)
+</p></li><li><p><em>Finer control over attribute inheritance:</em> there are two levels of
+attribute inheritance (regular “nearest-neighbour” inheritance, and
+accurate interpolation), and the more expensive computation is run
+only for the specified attributes.
+</p><p>(Such tradeoffs can make quite a difference when working with large
+point clouds – e.g. tens of millions of points.)
+</p></li></ul><p>Cons:
+</p><ul><li><p><em>Geometry limitations:</em> it can handle triangulated polygon meshes only
+(although mixed tri/quad meshes often work almost as well in practice).
+Cannot scatter on curves and into volumes (yet).
+</p></li><li><p><em>Attribute limitations:</em> it can only interpolate float and vector types.
+</p></li></ul><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Triangulate Geometry
+ </td><td class="dd "><p>If enabled, the input geometry will be triangulated before scatter.
+This might be needed as the scattering algorithm supports triangles only.
+</p><p>This is a <em>relatively slow operation</em>, better be avoided if possible.
+</p><p>(For the additional control parameters
+see the <a href="../../sop/divide">Divide SOP documentation</a>.)
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Although <em>in theory</em> the scatter algorithm requires triangles,
+in practice tri/quad mixtures usually work almost as well.
+</p><p>So, since triangulation takes as much time as the scattering itself,
+it’s better to keep this switch <em>off</em>, if it doesn’t cause much visual difference.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Mode
+ </td><td class="dd "><p>The mode of determining the number of points to generate.
+</p><table class="dl"><tr class="defn"><td class="dt ">Number of Points
+ </td><td class="dd "><p>An exact number of points is specified.
+</p> </td></tr><tr class="defn"><td class="dt ">Points per Point
+ </td><td class="dd "><p>The given number of points are generated for each input geometry point.
+</p> </td></tr><tr class="defn"><td class="dt ">Points per Area
+ </td><td class="dd "><p>Point count is determined by measuring the entire surface area.
+</p><table class="dl"><tr class="defn"><td class="dt ">(menu) Compute from...
+ </td><td class="dd "><p>This menu item calculates the exact points-per-area value to have the same
+number of points as specified at the <em>Number of Points</em> field.
+</p> </td></tr></table> </td></tr></table><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>There is a convenience menu item for the <em>Points per Area</em> parameter
+that calculates the points-per-area value from an explicit <em>Number of Points</em>.
+</p><ol><li><p>Switch to <em>"Number of Points"</em> mode and set <em>Number of Points</em> to the desired value.
+(Also, set <em>Num Points Scale %</em> to <code>1.0</code>)
+</p></li><li><p>Switch to <em>"Points per Area"</em> mode, and choose the <em>"Compute..."</em> menu item
+(beside the <em>Points per Area</em> field).
+</p></li><li><p>Done – the <em>Points Generated</em> field value should match the <em>Number of Points</em> field.
+(Or, if the function couldn’t succeed, an explanation dialog is displayed.)
+</p></li></ol> </div></div> </td></tr><tr class="defn"><td class="dt ">Num Points Scale %
+ </td><td class="dd "><p>Performs a percentage-based reduction to the results by deleting points randomly.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>The difference between adjusting this and <code>Number of Points</code> is that <em>this doesn't
+            change existing point positions</em> (which can be useful if a static pattern is desired
+but with a changing number of points).
+</p><p>Note that this still generates all points first (so it’s ineffective to constantly
+use a large point count/low percentage ratio).
+</p> </div></div><table class="dl"><tr class="defn"><td class="dt ">Exponent
+ </td><td class="dd "><p>An exponential correction to the scale percentage to allow for “visually correct”
+results (e.g. the default of <code>2</code> provides this for points scattered on surfaces).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Random Seed
+ </td><td class="dd "><p>Different values will result in different scattering patterns. (To have a different
+pattern for each whole frame, use <code>floor($FF)</code>.)
+</p> </td></tr><tr class="defn"><td class="dt ">Scatter Based on Primitive Area
+ </td><td class="dd "><p>Individual primitive surface area will be considered when scattering, resulting in
+an uniform distribution of points.
+</p> </td></tr><tr class="defn"><td class="dt ">Add Particle System
+ </td><td class="dd "><p>Creates a particle system primitive, containing all points.
+(This is a relatively slow operation, so don’t use it unless necessary.)
+</p> </td></tr><tr class="defn"><td class="dt ">Add Point Group
+ </td><td class="dd "><p>Creates a point group, containing all points.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This can be convenient if used with a <a href="../../dop/sourcevolume">Source Volume DOP</a>,
+as it requires a source group by default (from Houdini 13).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt ">Area Attribute
+ </td><td class="dd "><p>This is an optional (<em>per-point</em>, float) attribute
+that acts as a multiplier over the actual measured primitive area.
+</p> </td></tr><tr class="defn"><td class="dt ">Inherit Attribs
+ </td><td class="dd "><p>A list of attributes that should be inherited by the generated points.
+(A nearest neighbour-like method is used, which is fast but not accurate.)
+</p> </td></tr><tr class="defn"><td class="dt ">Interpolate Attribs
+ </td><td class="dd "><p>A list of point attributes to do interpolation for.
+This is slower but much more accurate than inheritance.
+</p> </td></tr><tr class="defn"><td class="dt ">Update Interpolation
+ </td><td class="dd "><p>Updates the operator’s internals related to attribute interpolation.
+(This is no longer necessary – this button will be removed in a next version.)
+</p> </td></tr><tr class="defn"><td class="dt ">Points Generated
+ </td><td class="dd "><p>A read-only numeric display, showing the number of points generated.
+</p> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Should work on volumes (VDB and regular, in this order)
+</p></li><li><p>Should work on curves (poly lines; NURBS, etc)
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-02-06
+ </td><td class="dd "><ul><li><p>UI Improvements:
+</p><ul><li><p>Attribute selector menus now work properly (and have the “unified” format)
+</p></li><li><p>Added <em>Add Point Group</em> option (convenience for particle fluid DOP emitters)
+</p></li><li><p>Interpolation debug options are hidden unless they're needed
+</p></li><li><p>Added numeric display for generated point count
+</p></li><li><p>Added function to compute points-per-area from explicit number of points
+</p></li></ul></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-12-13
+ </td><td class="dd "><p>Friday the 13th: Updated to H13 (replaced <code>getneighbour()</code> calls to <code>neighbour()</code>).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-09-22
+ </td><td class="dd "><p>Added presets for <code>Random Seed</code> parameter.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-08-18
+ </td><td class="dd "><p>Added <code>Num Points Scale %</code> parameter.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-08-10
+ </td><td class="dd "><p>The <code>Area Attrib</code> parameter now works (experimental – needs testing and debugging).
+Only point attributes are supported for now.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-08-01
+ </td><td class="dd "><p>Fixed a bug that occured when interpolating attributes.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-06-11
+ </td><td class="dd "><p>Issued a workaround for interpolation update issue.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-06-10
+ </td><td class="dd "><p>Attribute interpolation works, but with certain limitations
+(mostly interface problems, related to lack of a proper internal update mechanism).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-06-08
+ </td><td class="dd "><p>Initial prototype.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::trail_scatter_ql::1">Trail Scatter qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/scatter">Scatter</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/measure">Measure</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

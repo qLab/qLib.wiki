@@ -1,0 +1,19 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Arc Blend qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/visibility.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/visibility.png")'>Arc Blend qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>Version 0.1.0</strong>
+</p><p class="summary">Interpolates points of two shapes along a circular arc.</p><p>The main purpose of this node is to allow proper blending of the eyelid around the eyeball.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>If the distance of the two states of a point is not equal from the center the operator will lineary interpolate
+the distance which causes the track of the point to be an imperfect circular arc.
+</p> </div></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Group
+ </td><td class="dd "><p>The group of points the operator affects.
+</p> </td></tr><tr class="defn"><td class="dt ">Bias
+ </td><td class="dd "><p>The bias of the blend.
+</p> </td></tr><tr class="defn"><td class="dt ">Center
+ </td><td class="dd "><p>The point around the blend occures.
+</p> </td></tr><tr class="defn"><td class="dt ">Cylindrical
+ </td><td class="dd "><p>The blends occurs around a line instead of a single point.
+</p> </td></tr><tr class="defn"><td class="dt ">Axis
+ </td><td class="dd "><p>The direction of the blend axis.
+</p> </td></tr></table></div><div id="Release_Notes" class="section"><h2 class="section">Release_Notes</h2><table class="dl"><tr class="defn"><td class="dt ">Version 0.2.0
+ </td><td class="dd "><p>Cylindrical blend implemented. Also added some guide geometry and transform handles.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.1.0
+ </td><td class="dd "><p>Initial release.</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#Release_Notes">Release_Notes</a></strong></li></ul></div></div></div></body></html>

@@ -1,0 +1,41 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Plot Scanline qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/CHANNELS/view_graph.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/CHANNELS/view_graph.png")'>Plot Scanline qL<span class="posttitle"> compositing node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Draws graphs for the RGB values of the specified image scanline.</p><p>The operator looks at a single horizontal scan line of an image
+and plots the RGB values of a pixel for each X location.
+The resulting curves are drawn on the original image (overlay).
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>It is useful for graphically see how color-corrections affect an image.
+</p> </div></div><p><span class=""><img src="plotscanline_ql-1/plotscanline_ql_cop2_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Plotting a scanline from a sky environment map (right: original image, left: plotted curves).</em>
+<em>The white line indicates the plotted scanline; the darker band at the bottom indicates</em>
+<em>the [0..1] range (Range Mask).</em>
+</p><p><em>(The curves indicate overshoot-bright values at the Sun's region -- as it is a HDRI image).</em>
+</p></li></ul><p><span class=""><img src="plotscanline_ql-1/plotscanline_ql_cop2_main_2.png" title="" class=""></img></span>
+</p><ul><li><p><em>Plotting a butterfly wing. The white line on the wing indicates the scanline,</em>
+<em>with the corresponding RGB graphs displayed above.</em>
+<em>(The Target Min/Max values are used to position the graph vertically on the image.)</em>
+</p></li></ul><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This operator is the reimplementation of the classic PlotScanline node
+(from Nothing Real’s <em>Shake</em> compositing application –
+it was one of the most innovative compositing programs ever existed.)
+</p> </div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="units">Units
+ </td><td class="dd "><p>Pixel or UV units to use for scanline position.
+</p> </td></tr><tr class="defn"><td class="dt " id="scanline_uvpix">Scanline (uv/pix)
+ </td><td class="dd "><p>Position of the scan line to be plotted (vertical).
+</p> </td></tr><tr class="defn"><td class="dt " id="bg_image_">BG Image (%)
+ </td><td class="dd "><p>The amount (percentage) of the original image to be faded in
+behind the graph display.
+</p> </td></tr><tr class="defn"><td class="dt " id="range_mask_">Range Mask (%)
+ </td><td class="dd "><p>If enabled, the [0..1] brightness range will be visually indicated
+on the image (see main image.)
+</p> </td></tr><tr class="defn"><td class="dt " id="sourcetarget_min_max">Source/Target Min, Max
+ </td><td class="dd "><p>Brightness remapping for the curves' display.
+The <em>source</em> brightness range is remapped to fit into the <em>target</em> range.
+</p><p>The <em>target</em> values can be considered as vertical placement for the
+plotted curves.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Try a target min/max of <code>0.2</code> and <code>0.8</code> with <em>Range Mask</em> enabled.
+</p> </div></div> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Alpha channel plotting should work (right now for some reason it doesn't, although it is connected)
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-08-23
+ </td><td class="dd "><ul><li><p>First version.
+</p></li></ul> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a class="missing" href="PlotScanline (Shake)"><span class="replace" title="PlotScanline (Shake)#title">PlotScanline (Shake)</span></a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

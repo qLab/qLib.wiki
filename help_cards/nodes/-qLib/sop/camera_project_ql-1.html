@@ -1,0 +1,76 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Camera Project qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/TOOLS/render_region.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/TOOLS/render_region.png")'>Camera Project qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Projection of 3D geometry to a perspective camera plane.</p><p>The two inputs required are a source geometry and a perspective camera.
+</p><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Camera
+ </td><td class="dd "><p>The (perspective) camera to use for the projection.
+</p> </td></tr><tr class="defn"><td class="dt ">Near, Far Clipping
+ </td><td class="dd "><p>Depth clipping distances. Geometry outside of these will be clipped
+and not be projected.
+</p> </td></tr><tr class="defn"><td class="dt ">Overscan
+ </td><td class="dd "><p>Scale values of the camera plane (2D). They can be used to provide
+an additional 2D margin, if necessary.
+</p> </td></tr><tr class="defn"><td class="dt ">Accurate Clipping
+ </td><td class="dd "><p>If enabled, near/far clipping is performed using <a href="../../sop/clip">Clip SOPs</a>.
+This can be useful if the geometry has low resolution,
+or very accurate 2D contours are desired in the projected results.
+</p> </td></tr><tr class="defn"><td class="dt ">Keep Points Only
+ </td><td class="dd "><p>Delete all but the points from the source geometry.
+This might help conserve resources with heavy input geometry.
+</p> </td></tr><tr class="defn"><td class="dt ">Keep Unprojectables
+ </td><td class="dd "><p>After projection, do <em>not</em> delete geometry points that couldn’t be
+projected.
+</p><p>(This is mostly for purposes of “debugging” the projection. Normally
+it should be disabled, as it interferes with proper 2d projection.)
+</p> </td></tr><tr class="defn"><td class="dt ">Projection Blend
+ </td><td class="dd "><p>This blends the <code>Projected Geo</code> between its original and fully projected state.
+</p><p>Note that this settings has to be (or very near) to <code>1.0</code> to get accurate
+2d results.
+</p> </td></tr><tr class="defn"><td class="dt ">2d Padding
+ </td><td class="dd "><p>An additional padding (2D) applied to the boundary rectangle only.
+</p> </td></tr><tr class="defn"><td class="dt ">Output Space
+ </td><td class="dd "><p>Coordinate space of the projection results.
+</p><table class="dl"><tr class="defn"><td class="dt ">Object Space
+ </td><td class="dd "><p>The resulting geometry will assume the transformations of the camera,
+ending up the expected object (world) space position.
+</p> </td></tr><tr class="defn"><td class="dt ">Camera Space
+ </td><td class="dd "><p>The resulting geometry will be generated in camera local space
+(it will <em>not</em> contain any transformations from the camera).
+</p><p>In this space, the camera is assumed to be at the origin, looking
+down the <code>-Z</code> axis.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Output Geometry Groups
+ </td><td class="dd "><p>These settings specify which geometry and attribute components should
+be output. Geometry components are returned as primitive groups.
+</p><table class="dl"><tr class="defn"><td class="dt ">2D Position Attribute
+ </td><td class="dd "><p>Name of the normalized 2D (screen space) coordinates attribute
+(generated as a result of the projection).
+</p> </td></tr><tr class="defn"><td class="dt ">2D Bounds
+ </td><td class="dd "><p>Geometry representing the 2d bounding rectangle of the projection results.
+</p> </td></tr><tr class="defn"><td class="dt ">Projected Geo
+ </td><td class="dd "><p>The projected geometry itself.
+</p> </td></tr><tr class="defn"><td class="dt ">Camera Plane
+ </td><td class="dd "><p>The camera plane the geometry was projected on.
+</p> </td></tr><tr class="defn"><td class="dt ">Pre-projection Geo
+ </td><td class="dd "><p>The geometry as it was right before the projection
+(but after preprocessing – clipping, etc.)
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">2D Boundary Values
+ </td><td class="dd "><p>These fields describe the resulting 2d bounding rectangle. They can be
+used for linking to other parameters, expressions, etc.
+</p><table class="dl"><tr class="defn"><td class="dt ">Overall validity
+ </td><td class="dd "><p>It has the value of <code>1</code> if the projection has valid 2d bounding
+box results. (All resulting values are invalid otherwise.)
+</p> </td></tr><tr class="defn"><td class="dt ">Box Min, Max
+ </td><td class="dd "><p>Normalized screen-space coordinates of the corners
+of the 2d bounding box.
+</p><p>They're only valid if <code>Overall Validity</code> is non-zero.
+</p> </td></tr><tr class="defn"><td class="dt ">Coverage
+ </td><td class="dd "><p>Percentage of how much the 2d bounding box covers screen space.
+Value of <code>1.0</code> means the entire screen is covered, <code>0.0</code> is
+for the geometry not visible at all.
+</p> </td></tr><tr class="defn"><td class="dt ">Checkbox (“Editable”)
+ </td><td class="dd "><p>Allows to edit the bounding box output-expressions.
+(Normally there’s no need to do that.)
+</p> </td></tr></table> </td></tr></table></div><div id="todo" class="section"><h2 class="section">Todo</h2><ul><li><p>Extend <code>Accurate Clipping</code> to use Clip SOPs for all sides of the frustrum
+</p></li><li><p>2d positions (uv) should be much better “normalized” regardless of overscan/padding settings
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2013-08-18
+ </td><td class="dd "><p>First version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">Todo</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../obj/cam">Camera</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::camera_plane_ql::1">Camera Plane qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::camera_frustrum_ql::1">Camera Frusrum qL</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

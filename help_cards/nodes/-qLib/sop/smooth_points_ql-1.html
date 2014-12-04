@@ -1,0 +1,100 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Smooth Points qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/DOP/squishyobject.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/DOP/squishyobject.png")'>Smooth Points qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">A two-pass smoothing (“relax”) of polygon mesh points.</p><p>This operator provides relaxation of geometry points,
+using a combination of multiple methods (or passes).
+</p><p><span class=""><img src="smooth_points_ql-1/smooth_points_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Geometry smoothing -- left: original, center: proximity-based, right: topology-based smoothing.</em>
+</p></li></ul><p><span class=""><img src="smooth_points_ql-1/smooth_points_ql_sop_guide.png" title="" class=""></img></span>
+</p><ul><li><p><em>Heavily smoothed animated geometry, with guide geometry indicating the original shape (in blue).</em>
+</p></li></ul><div id="methods"><h2>Methods</h2><table class="methodindex"></table><p>The following methods (passes) are available:
+</p><ol><li><p><strong>Point proximity-based</strong>
+</p><p><em>pros: fast / cons: inaccurate</em>
+</p><p>Point positions are relaxed by averaging with spatially-close neighbours
+(without any consideration for topology).
+It is a point cloud-based approach, with the usual parameters.
+</p><p>This pass doesn’t require any geometry but points
+(so it works for particles, point clouds, etc.)
+</p><p>It is very fast, although a bit inaccurate, and better suited for static geometry
+(as opposed to one with animated deformations).
+Applying an additional topology-based pass is recommended.
+</p></li><li><p><strong>Topology-based (Laplacian)</strong>
+</p><p><em>pros: accurate / cons: slow</em>
+</p><p>This method smooths points by
+<a href="http://en.wikipedia.org/wiki/Laplacian_smoothing">averaging the positions of topological neighbours</a>.
+It requires an actual geometry topology (for point connectivity).
+It also needs to be run for multiple <em>iterations</em>
+(with run time increasing linearly).
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Take advantage of the strengths of both algorithms and avoid their weaknesses –
+try using a carefully-tuned 1st pass, so the 2nd pass could be run with fewer iterations.
+</p> </div></div></li></ol></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="point_group">Point Group
+ </td><td class="dd "><p>The group of points to be smoothed.
+</p> </td></tr><tr class="defn"><td class="dt " id="envelope_weight_name">Envelope, Weight Name
+ </td><td class="dd "><p>Standard deformer envelope and weighting-related parameters.
+</p> </td></tr><tr class="defn"><td class="dt " id="proximity_based">Proximity Based
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="proximity_">Proximity %
+ </td><td class="dd "><p>A blending ratio between the original and the proximity-smoothed geometry.
+</p> </td></tr><tr class="defn"><td class="dt " id="max_distance">Max Distance
+ </td><td class="dd "><p>The maximum distance when looking for nearby points.
+</p> </td></tr><tr class="defn"><td class="dt " id="max_points">Max Points
+ </td><td class="dd "><p>The maximum number of points to be considered.
+</p><p>If this number is reached, no further points will be looked for, regardless
+of <em>Max Distance</em> – so if adjusting <em>Max Distance</em> seems to have no effect,
+try increasing this value.
+</p> </td></tr><tr class="defn"><td class="dt " id="falloff_exponent">Falloff Exponent
+ </td><td class="dd "><p>Nearby found points are weighted according to their distance to the current point.
+This value controls weight falloff.
+</p><p>A value of <code>1</code> means linear falloff; larger values result in weights dropping
+faster with distance; smaller ones go towards more equal weights over distance.
+</p><p>A value of <code>0</code> disables falloff weighting altogether (each point will be weighted
+equally).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="topology_based">Topology Based
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="topology_">Topology %
+ </td><td class="dd "><p>A blending ratio between the pre- and the post-smoothed geometry.
+</p> </td></tr><tr class="defn"><td class="dt " id="iterations">Iterations
+ </td><td class="dd "><p>The number of times the smoothing to be applied.
+</p> </td></tr><tr class="defn"><td class="dt " id="method">Method
+ </td><td class="dd "><p>The Laplacian smoothing variant to use.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="extended_laplacian">Extended Laplacian
+ </td><td class="dd "><p>An extended version of the original Laplacian algorithm.
+</p><p>After each iteration, the original geometry coordinates are blended
+back with a given percentage (<em>Alpha</em>).
+This results in better convergence for higher iteration counts.
+</p> </td></tr><tr class="defn"><td class="dt " id="humphreys_method">Humphrey’s Method
+ </td><td class="dd "><p>A variant with more complex internal calculations for
+better convergence.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This mode is not yet implemented.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="alpha">Alpha
+ </td><td class="dd "><p>The blend-back percentage value for the Extended Laplacian method.
+</p><p>Zero (<code>0.0</code>) will provide the worst convergence, while one (<code>1.0</code>)
+will result in no smoothing at all.
+</p> </td></tr><tr class="defn"><td class="dt " id="beta">Beta
+ </td><td class="dd "><p>The “beta” variable for the HC method (to be implemented later).
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="misc">(misc)
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="save_rest_position">Save Rest Position
+ </td><td class="dd "><p>Save original point coordinates in the <code>rest</code> attribute.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This is a convenience toggle, allowing to use <code>rest</code> positions
+in a connected
+<a href="/nodes/sop/qLib::displacebydelta_ql::1">Displace by Delta qL SOP</a>.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="show_guide">Show Guide
+ </td><td class="dd "><p>Displays the guide geometry in the viewport.
+</p> </td></tr></table> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Implement HC method (Humphrey's)
+</p></li><li><p>Should work on other attributes than <code>P</code>
+</p></li><li><p>Add <code>N</code> (normal) support to point cloud mode?
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-09-04
+ </td><td class="dd "><ul><li><p>Enhanced the Laplacian smoothing algorithm, so it’ll converge better.
+</p><ul><li><p>The basic algorithm is now “Extended Laplacian”
+(use an <em>Alpha</em> value of <code>0</code> to get the original “naive” Laplacian results).
+</p></li><li><p>Another one called “Humphrey’s Classes (HC)” will also be implemented later
+</p></li></ul></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-29
+ </td><td class="dd "><ul><li><p>The default method is now the topology-based one
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-17
+ </td><td class="dd "><ul><li><p>Added help tip on rest attribute and Displace by Delta qL SOP.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-14
+ </td><td class="dd "><ul><li><p>Added deformer weighting/envelope parameters
+</p></li><li><p>Guide geometry
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-13
+ </td><td class="dd "><ul><li><p>First version. The green squshy-teddy is back! ;)
+</p></li></ul> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#methods">Methods</a></strong></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/smooth">Smooth</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="../../sop/attribtransfer">AttribTransfer</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::displacebydelta_ql::1">Displace by Delta qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::smooth_points_ql::1">Smooth Points qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::bend_ql::2">Bend Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::bias_deformer_ql::1">Bias Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::deform_pcloud_ql::1">Deform by Point Cloud qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::deformbysurface_ql::1">Deform by Surface qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::mountain_deformer_ql::1">Mountain Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::noise_ql::1">Noise qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::pointjitter_ql::1">PointJitter qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::taper_ql::1">Taper Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::twist_ql::2">Twist Deformer qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

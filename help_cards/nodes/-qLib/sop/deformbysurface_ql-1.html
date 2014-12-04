@@ -1,0 +1,35 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Deform-by-Surface qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/deform.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/deform.png")'>Deform-by-Surface qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Deforms input geometry using a NURBS surface.</p><p>An alternative to the <a href="../../sop/creep">Creep SOP</a>, with a slightly different behaviour
+and parameter set.
+</p><p><span class=""><img src="deformbysurface_ql-1/deform_by_surface_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Deforming a bunch of spikes from the XZ plane onto the surface section of a NURBS torus.</em>
+<em>(The guide shows the original geometry, as well as the spatial volume that is mapped from XYZ to UVW space.)</em>
+</p></li></ul><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="envelope_weight_etc">Envelope, Weight, etc.
+ </td><td class="dd "><p>Standard-issue qLib deformer framework weighting parameters.
+</p> </td></tr><tr class="defn"><td class="dt " id="input_bounds_min_max">Input Bounds Min, Max
+ </td><td class="dd "><p>Corners of the 3D spatial box that will be mapped to the UVW space of the NURBS surface.
+The XZ plane is mapped onto the UV coordinates; Y coordinates are mapped as distance
+from the surface (height).
+</p> </td></tr><tr class="defn"><td class="dt " id="Dir8Uu963Z89oOpqc2e8QQ==">Placement Offset, Scale, Pivot
+ </td><td class="dd "><p>Additional UVW-space placement parameters.
+</p> </td></tr><tr class="defn"><td class="dt " id="wrap_xz">Wrap X/Z
+ </td><td class="dd "><p>These can “wrap around” the deformed geometry if the surface is closed in the U or V direction.
+</p> </td></tr><tr class="defn"><td class="dt " id="moebius_z">Moebius Z
+ </td><td class="dd "><p>A “Moebius-strip” effect is supported along the V direction of the NURBS surface.
+(The target surface has to be closed in the V or direction – see “Wrap Z”).
+</p> </td></tr><tr class="defn"><td class="dt " id="inherit_uv_attrib">Inherit UV Attrib
+ </td><td class="dd "><p>If enabled, a per-point attribute will be generated for each point, containing its
+UVW coordinate.
+</p> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-06-04
+ </td><td class="dd "><ul><li><p>Added standard deformer weighting parameters (“blend” parameter is now obsolete)
+</p></li><li><p>Minor UI enhancements
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-02-24
+ </td><td class="dd "><ul><li><p>Help card update
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-09-13
+ </td><td class="dd "><ul><li><p>UI cleanup; guide options.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2012-04-24
+ </td><td class="dd "><ul><li><p>Enhancements: viewport handles; 'fit' buttons.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2011-10-01
+ </td><td class="dd "><ul><li><p>First version.
+</p></li></ul> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/creep">Creep</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::ray_ql::1">Ray qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::bend_ql::2">Bend Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::bias_deformer_ql::1">Bias Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::deform_pcloud_ql::1">Deform by Point Cloud qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::deformbysurface_ql::1">Deform by Surface qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::mountain_deformer_ql::1">Mountain Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::noise_ql::1">Noise qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::pointjitter_ql::1">PointJitter qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::taper_ql::1">Taper Deformer qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::twist_ql::2">Twist Deformer qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

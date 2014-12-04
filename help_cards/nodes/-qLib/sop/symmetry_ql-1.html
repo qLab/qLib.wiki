@@ -1,0 +1,38 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Symmetry qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/COP2/flip.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/COP2/flip.png")'>Symmetry qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>Version 0.1.0</strong>
+</p><p class="summary">Mirrors the shape of a geometry based on topological symmetry, leaving original topology and existing attributes intact.</p><p>This operator can be used when simple deleting and mirroring is not an option because of existing assymetric attributes
+or original point ordering would be lost during the process.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Use <a href="../../sop/attribmirror">AttribMirror</a> instead of this operator if you want to mirror attributes by positional proximity
+instead of topologic matching.
+</p> </div></div><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>You can mirror attributes on assymetrically shaped but topologically symmetrical geometry with the combination of
+this operator, <a href="../../sop/attribmirror">AttribMirror</a>, and <a href="../../sop/attribcopy">AttribCopy</a>.
+</p> </div></div><div id="Inputs" class="section"><h2 class="section">Inputs</h2><table class="dl"><tr class="defn"><td class="dt ">Input Geo
+ </td><td class="dd "><p>The geometry you want to make symmetric.
+</p> </td></tr><tr class="defn"><td class="dt ">Reference Geo
+ </td><td class="dd "><p>The symmetric reference geometry used by the “Reference” mode.
+</p> </td></tr></table></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Group
+ </td><td class="dd "><p>Group of points that the operator affects.
+</p> </td></tr><tr class="defn"><td class="dt ">Axis
+ </td><td class="dd "><p>The axis of mirroring.
+</p> </td></tr><tr class="defn"><td class="dt ">Opposite
+ </td><td class="dd "><p>Flips the direction of mirroring to negative side to positive side.
+</p> </td></tr><tr class="defn"><td class="dt ">Center
+ </td><td class="dd "><p>The center of the symmetry.
+</p> </td></tr><tr class="defn"><td class="dt ">Mode
+ </td><td class="dd "><p>The mode of operation.
+</p><table class="dl"><tr class="defn"><td class="dt ">Match Topology
+ </td><td class="dd "><p>If the topology of the two sides of the symmetry plane exactly matches, this mode can automatically pair
+matching points of the two sides.
+</p> </td></tr><tr class="defn"><td class="dt ">Reference
+ </td><td class="dd "><p>If only the shape of the sides and not the topology matches (for example a revolved surface) you have
+to provide a symmetric version of the geometry to the “Reference Geo” input. This mode will use this
+reference geometry to pair the points of the sides.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Tracking Points
+ </td><td class="dd "><p>In “Match Topology” mode, if the sides don’t have enough topologic detail, you may have to provide some hints
+in the form of paired points to the matching algorithm. This parameter holds the points of one side.
+</p> </td></tr><tr class="defn"><td class="dt ">Reference Points
+ </td><td class="dd "><p>This parameter holds the matching points listed in “Tracking Points” from the other side. The order of the points
+in the list is important to match.
+</p> </td></tr></table></div><div id="Release_Notes" class="section"><h2 class="section">Release_Notes</h2><table class="dl"><tr class="defn"><td class="dt ">Version 0.1.0
+ </td><td class="dd "><p>Initial release.</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Inputs">Inputs</a></strong></li><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#Release_Notes">Release_Notes</a></strong></li></ul></div></div></div></body></html>

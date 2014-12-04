@@ -1,0 +1,218 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Shot qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/ROP/framecontainer.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/ROP/framecontainer.png")'>Shot qL<span class="posttitle"> object</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Stores and manages information and settings relevant to a shot.</p><p>(alpha | work-in-progress)
+</p><p>This operator allows to store all shot-specific information on one single node
+(indepentently of any hip file).
+Once such a shot-information node is set up, it can be easily dropped into any
+new .hip file so it can be set up to match shot settings with a few mouse clicks.
+</p><div id="features" class="section"><h2 class="section">Features</h2><p>The node can store the following:
+</p><ul><li><p>Project name: full and abbreviated version, shot label
+</p></li><li><p>Frame ranges: several ranges are available by default (for runups and retimes), plus user-defined extra ranges
+</p></li><li><p>Scene unit settings: FPS, length and mass units (can be automatically set up on hip file load)
+</p></li><li><p>Misc info: “Notes” and “Related Files” fields (to pass on info to other users)
+</p></li><li><p>Shot camera(s), with nodes and look-through function
+</p></li><li><p>Scene locations, storing a list of 3d view and construction plane (grid) locations
+</p></li><li><p>Shot sequencing: allows a joint flipbook of multiple shot nodes
+</p></li><li><p>Sub-directories, with support for auto-creating subfolders on hip file load
+</p></li></ul><p>See the <em>Parameters</em> section below for details.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p><em>(wip)</em> means the functionality is work-in-progress and subject to change.
+(Undocumented parameters are also strictly w.i.p.)
+</p> </div></div></div><div id="contents" class="section"><h2 class="section">Contents</h2><table class="dl"><tr class="defn"><td class="dt ">(todo)
+BG
+ </td><td class="dd "><p>(a camera bg image copnet)
+</p> </td></tr><tr class="defn"><td class="dt ">obj
+ </td><td class="dd "><p>(an obj subnet)
+</p> </td></tr></table></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="project_name">Project Name
+ </td><td class="dd "><p>Name of the project the shot belongs to. This is usually the name of
+the movie, commercial, etc. the shot is part of.
+</p> </td></tr><tr class="defn"><td class="dt " id="project_short">Project (Short)
+ </td><td class="dd "><p>An (optional) abbreviated name of the project.
+(Might be useful for log files, folder names, etc.)
+</p> </td></tr><tr class="defn"><td class="dt " id="shot_name">Shot Name
+ </td><td class="dd "><p>Name of the shot itself. (No limitations are imposed–name it any way you like.)
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>The short project name (access as <code>chs('projs')</code> )
+and shot name (as <code>chs('shot')</code> )
+can be very useful when building shot-specific expressions,
+such as folder paths.
+</p><p>For example, if you have a project <strong><code>Hola42</code></strong> (short name <strong><code>H42</code></strong>)
+and shot <strong><code>5600a</code></strong>, the expression
+</p><p><code>/media/projects/`chs("proj")`/`chs("shot")`/shot.hip</code>
+</p><p>will result in <em>/media/projects/Hola42/5600a/shot.hip</em>.
+</p><p>(Note that this form of the expression works only on parameters of the same shot node
+since it refers to local parameters).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="globals">Globals
+ </td><td class="dd "><p>All shot-relevant information are stored under this tab.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="frame_ranges">Frame Ranges
+ </td><td class="dd "><p>This section stores frame range(s) related to the shot. Clicking the 'Set' button of a
+range will apply it to as current scene range.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="shot_frame_range">Shot Frame Range
+ </td><td class="dd "><p>Start/end frame for the shot, plain and simple.
+</p><p>The <em>Set Range</em> button here sets the <code>$FSTART</code>, <code>$FEND</code> variables.
+</p> </td></tr></table><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>For all ranges below, the <em>Set Range</em> button sets the <code>$RFSTART</code>, <code>$RFEND</code> variables.
+If having problems with setting these ranges, open the Global Animation Options window
+and disable “Restrict playback range to Start and End frames”.
+</p> </div></div><table class="defntable"><tr class="defn"><td class="dt " id="work_range">Work Range
+ </td><td class="dd "><p>An optional alternative frame range for the shot that can be used at will
+(an example is to have it as a bit extended version of the regular range
+to allow room for simulation runups, editing, etc).
+</p><p>The <em>Set Range</em> button here (and below) sets the <code>$RFSTART</code>, <code>$RFEND</code> variables.
+</p> </td></tr><tr class="defn"><td class="dt " id="nonretimed_range">Non-Retimed Range
+ </td><td class="dd "><p>If the shot has any retime, time offset or 'time warp' effect, this range can store
+the 'original' start/end frames with the retiming effects removed.
+</p> </td></tr><tr class="defn"><td class="dt " id="bk-MBNHg19AhcfNJEBSadA==">Disable “Restrict playback range”
+ </td><td class="dd "><p>Disable the global animation option of the same name.
+This allows any range to be set as playback range
+(otherwise the playback range has to be within the global animation range).
+</p> </td></tr><tr class="defn"><td class="dt " id="extra_ranges">Extra Ranges
+ </td><td class="dd "><p>Any number of extra frame ranges can be stored here, along with a note.
+(Useful for storing simulation ranges, etc.)
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="unit_settings">Unit Settings
+ </td><td class="dd "><p>This section can store various unit settings of the shot.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="E_SHzGCsGB1Xvm4yJorUxQ==">Apply Unit Settings on File Load
+ </td><td class="dd "><p>If enabled, all the active (enabled) unit setting values will be set up (applied) on scene load.
+</p> </td></tr><tr class="defn"><td class="dt " id="fps">FPS
+ </td><td class="dd "><p>Frames per second setting of the current shot.
+</p> </td></tr><tr class="defn"><td class="dt " id="unit_length_unit_mass">Unit Length, Unit Mass
+ </td><td class="dd "><p>Length and mass settings for the current shot. These are the same settings as in
+“<em>Edit-&gt;Preferences-&gt;Hip File Options...</em>”.
+</p> </td></tr><tr class="defn"><td class="dt " id="apply_to_scene_now">Apply to Scene Now...
+ </td><td class="dd "><p>By pressing this button will apply all active (enabled) unit setting values to the currently open
+scene (hip file).
+</p> </td></tr><tr class="defn"><td class="dt " id="get_settings_from_scene">Get Settings from Scene...
+ </td><td class="dd "><p>Pressing this button will read all active (enabled) unit setting values from the currently open
+scene, and store the values in the appropriate parameter fields.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="information">Information
+ </td><td class="dd "><p>Miscellaneous scene info, to pass written information and related file references
+between users.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="echo_notes_on_file_load">Echo Notes on File Load
+ </td><td class="dd "><p>If this is enabled, all Description/Note field contents will be written to the
+standard error.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>This can be useful for sending feedback when doing batch render operations
+(note that variables are expanded).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="description__notes">Description &amp; Notes
+ </td><td class="dd "><p>A multi-line text field for storing shot description, notes, and the like.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>These notes are automatically copied to the node’s Node Comment field
+whenever edited (so they can be read by pressing MMB on the node
+in a network view).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="BVNggPO773qobtJwLZZA1Q==">Get from Node Comment, Copy to Node Comment
+ </td><td class="dd "><p>Buttons for transfer notes between the parameter fields and the node comment.
+</p> </td></tr><tr class="defn"><td class="dt " id="related_files">Related Files
+ </td><td class="dd "><p>This section stores a list of files (and an optional note for each).
+Useful for quickly accessing any file related to the shot, such as concept
+drawings, reference images or movies, etc.
+</p> </td></tr></table> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="views">Views
+ </td><td class="dd "><p><em>(wip)</em>
+This tab provides functionality for storing (and describing) shot cameras.
+It also allows to save and restore 3D viewing locations of the scenario
+(view and related construction plane both).
+</p><p>The latter can be useful if you have to work with multiple spatial locations
+in a single shot (e.g. simulations at different places, etc).
+</p><table class="defntable"><tr class="defn"><td class="dt " id="3d_viewport">3D Viewport
+ </td><td class="dd "><p>Name of the 3d viewport to work with. If empty, the current active 3d
+viewport will be used.
+</p> </td></tr><tr class="defn"><td class="dt " id="shot_cameras">Shot Camera(s)
+ </td><td class="dd "><p><em>(wip)</em>
+A list of camera objects (with notes) for quickly access (look through, select, etc.)
+individual shot-related cameras.
+</p><p>(Only the names (paths) are stored–the cameras themselves have to exist
+in the scene.)
+</p> </td></tr><tr class="defn"><td class="dt " id="scene_locations">Scene Locations
+ </td><td class="dd "><p>This section provides functions for saving/restoring 3d view locations
+(along with construction plane settings). This is like the viewports'
+memory buttons, but with some additions:
+</p><ul><li><p>Saved views can (and should) have a description
+</p></li><li><p>Any view/c-plane setting combination can be saved/restored
+</p></li><li><p>Since the view locations are stored on a node, it can be saved/loaded, copy/pasted, etc.
+</p></li></ul><p>The <em>Construction Planes</em> and <em>Views</em> toggles can be used to specify what is to
+be saved to a location slot, and what is to be restored.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="construction_planes">Construction Planes
+ </td><td class="dd "><p>If enabled, construction plane settings will be saved/restored. (Even if you saved
+cplane settings for a view location, it will be restored only if this toggle is on.)
+</p> </td></tr><tr class="defn"><td class="dt " id="views">Views
+ </td><td class="dd "><p>If enabled, view location settings will be saved/restored. (No view location will
+be restored if this toggle is <em>off</em>.)
+</p> </td></tr></table><p><em>To store a new view location</em>...
+</p><ul><li><p>Enable what you'd like to store (view, c-plane)
+</p></li><li><p>Add a new location to the list
+</p></li><li><p>Enter a name of the location (the additional controls will only appear if the location is named)
+</p></li><li><p>Click the location slot’s <em>Save</em> button.
+</p></li></ul><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>The most practical way of usage is to enable both <em>Construction Planes</em> and <em>Views</em>
+when <em>saving</em>, then use the toggles as filters when restoring a view (so you can
+restore cplane settings, view location, or both).
+</p><p>The <code>c</code>/<code>v</code> letters indicate if a view slot has c-plane/view saved.
+</p> </div></div> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="shot_sequence">Shot Sequence
+ </td><td class="dd "><p><em>(wip)</em>
+Within this tab a <em>sequence of shots</em> can be defined (where each entry is a Shot qL node).
+From this shot sequence, a joint flipbook can be generated.
+</p> </td></tr><tr class="defn"><td class="dt " id="paths">Paths
+ </td><td class="dd "><p><em>(wip)</em>
+This section deals with filesystem paths related to the shot.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="Eon9ojnpy7CCgTDNWyi1ug==">Create sub-folders on File Load
+ </td><td class="dd "><p>If enabled, all specified sub-folders will be created during the loading of the scene hip file.
+This can be useful for situations where file output node(s) expect a subfolder that might not exist.
+</p> </td></tr><tr class="defn"><td class="dt " id="root_directory">Root Directory
+ </td><td class="dd "><p>Path to the working root folder. (The path to the current hip file by default.)
+</p> </td></tr><tr class="defn"><td class="dt " id="folders">Folders
+ </td><td class="dd "><p>A space-separated list of subdirectories that should exist under the root directory.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="WNLUI6CbloHyK3miL91EuA==">Create/Update Sub-Directories...
+ </td><td class="dd "><p>Click this button to create any sub-folders that does not exist.
+</p> </td></tr></table> </td></tr></table> </td></tr></table></div><div id="todo" class="section"><h2 class="section">Todo</h2><ul><li><p>option for “obj” subnet contents to be invisible outside of shot range
+</p></li><li><p><em>ssi_length#</em> parameter expression is buggy (hou bug, more than one “#”-s in expression are not substituted → log this)
+</p><ul><li><p><code>ch(chsop("ssi_op#")+'/'+chs('ss_rangeparm')+'y') - ch(chsop("ssi_op#")+'/'+chs('ss_rangeparm')+'x') + 1</code>
+</p></li></ul></li><li><p>finish “shot sequence” functions
+</p></li><li><p>a flipbook with various captions over it – how to achieve?
+</p><ul><li><p>finish fake OSD
+</p><ul><li><p>constant shading (both OpenGL and mantra)
+</p></li><li><p>font size independent of camera field-of-view
+</p></li></ul></li></ul></li><li><p>The 'open folder' function should work cross-platform (currently it’s linux-only, calling nautilus on the folder)
+</p></li><li><p>The 'open file' button should work on <em>any</em> platform :(
+</p></li><li><p>Have some way to quickly display images (concepts/references), preferably using mplay (like <a href="/nodes/obj/qLib::note_ql::1">Note qL</a>)
+</p></li><li><p>Utilize node’s Comment field to store logs of shot-related events
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-10-12
+ </td><td class="dd "><ul><li><p>New Shot qL OPs are now created as non-displayed and non-selectable (viewport)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-08
+ </td><td class="dd "><ul><li><p>“Name Shot Node” button now uses project short name for naming
+</p></li><li><p>Shot Sequencing: added Houdini workaround for “extra first frame” bug
+</p><ul><li><p>(no need: it was a daily build bug that already got fixed)
+</p></li></ul></li><li><p>Added “fb/Within Range” parameter (value is <code>1</code> if current frame is within the shot’s frame range)
+</p></li><li><p>Both Camera OSD and OBJ Subnet have “Display” parameters (with a preset menu that can connect them to “within range”)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-05
+ </td><td class="dd "><ul><li><p>Added editable “RENDER” subnet (for OpenGL flipbook ROPs, etc.)
+</p></li><li><p>WIP: Adding “OSD” geo (workaround on-screen display)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-03
+ </td><td class="dd "><ul><li><p>First working version of shot sequence flipbooking
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-09-02
+ </td><td class="dd "><ul><li><p>Added editable “obj” subnet (for adding “payload”, e.g. camera, etc.)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-19
+ </td><td class="dd "><ul><li><p>Minor UI changes
+</p></li><li><p>...
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-08-08
+ </td><td class="dd "><p>Imported multi-platform file/dir open function from Waypoint qL SOP.
+</p><ul><li><p>The <em>Related Files -&gt; Open</em> button now works for files and folders both (on any platform)
+</p></li><li><p>..
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-08-31
+ </td><td class="dd "><p>Added a “hidden” feature – a COP network that generates a shotinfo image that can be used as viewport display background.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-07-10
+ </td><td class="dd "><p>Frame ramge 'Set Range' buttons related stuff.
+</p><ul><li><p>Global animation range is adjusted only when pressed for 'Shot Frame Range', other ranges
+change only the playback range.
+</p></li><li><p>An attempt to fix frame/time conversion inaccuracies when setting up global animation range.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-19
+ </td><td class="dd "><p>Added descriptive parm (info display in network editor).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-02-09
+ </td><td class="dd "><p>Description &amp; Notes are now copied to the node’s comment field (hence can be read when pressing MMB on node, etc).
+</p> </td></tr><tr class="defn"><td class="dt ">2013-02-08
+ </td><td class="dd "><p>Added support for storing and applying scene unit settings: FPS, Unit Length, Unit Mass
+(can also be set up automatically on scene load.)
+</p><p>Option for automatically creating sub-folders on scene load.
+</p><p>Option for printing notes on the standard error on scene load (for batch render logs, etc).
+</p> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#features">Features</a></strong></li><li class="minisection"><strong><a href="#contents">Contents</a></strong></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">Todo</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/obj/qLib::environment_ql::1">Environment qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/obj/qLib::shot_ql::1">Shot qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/obj/qLib::note_ql::1">Note qL</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

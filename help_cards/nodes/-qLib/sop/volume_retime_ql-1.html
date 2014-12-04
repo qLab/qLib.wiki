@@ -1,0 +1,57 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Volume Retime qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/volumevelocity.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/volumevelocity.png")'>Volume Retime qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Evaluates an already-simulated volumetric at any subframe, using velocity-based advection.</p><p>This operator uses DOP-network advection microsolvers to generate in-between subframes
+from the actual frames of volumetric simulation results.
+This allows arbitrary retiming of simulations (including slow-motion).
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This operator <em>requires</em> a velocity vector field called <code>vel</code>.
+</p> </div></div><div id="Inputs" class="section"><h2 class="section">Inputs</h2><table class="dl"><tr class="defn"><td class="dt ">Input Volumes
+ </td><td class="dd "><p>Connect a geometry consisting of volumetric primitives.
+A velocity field (called <code>vel</code>) is required.
+</p><p>All other fields except velocity will be processed.
+</p> </td></tr><tr class="defn"><td class="dt ">Source Mask(s)
+ </td><td class="dd "><p>(not implemented yet)
+Connect source volume(s) here to compensate for any advection
+artifacts appearing at emission areas.
+</p> </td></tr></table></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Frame
+ </td><td class="dd "><p>The frame number to evaluate the input volumes for.
+It can be a fractional frame number – in that case, all volumes
+will be reconstructed using the two nearest whole frames'
+volumes (using their velocity fields and advection).
+</p> </td></tr><tr class="defn"><td class="dt ">Advect by Velocity
+ </td><td class="dd "><p>If enabled, volumes will be advected by their velocity fields.
+Otherwise simple frame-blending is applied
+(based on the fractional part of the frame number).
+This can be useful for debugging purposes.
+</p> </td></tr><tr class="defn"><td class="dt ">Velocity Mult
+ </td><td class="dd "><p>A multiplier on all velocity field values (applied before advection).
+</p> </td></tr><tr class="defn"><td class="dt ">Advection Type, Advection Method, etc.
+ </td><td class="dd "><p>See the <a href="../../dop/gasadvectfield">Gas Advect Field DOP</a> documentation for details.
+</p> </td></tr><tr class="defn"><td class="dt ">Vel Field Scale
+ </td><td class="dd "><p>Scaling of the output velocity field.
+</p><p>Especially if the volume is retimed heavily, the velocity field
+has to be scaled accordingly, or the amount of motion blur will
+be incorrect.
+</p><p>Various presets are provided for convenience:
+</p><table class="dl"><tr class="defn"><td class="dt ">Default (1.0)
+ </td><td class="dd "><p>Resets the field to its default (constant) value.
+</p> </td></tr><tr class="defn"><td class="dt ">Compute from “Frame”
+ </td><td class="dd "><p>An expression that calculates the amount of scaling from
+the <em>Frame</em> parameter’s value change from the current frame to the next.
+</p><p>The <em>Frame</em> parameter has to be animated (keyframes or CHOPs),
+otherwise the expression returns <code>0</code>.
+</p> </td></tr><tr class="defn"><td class="dt ">Compute (limited max value)
+ </td><td class="dd "><p>Same as the above, but the expression has an upper limit of <code>1.0</code>.
+</p> </td></tr></table> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Velocity field name should be a parameter and not hardcoded
+</p></li><li><p>Add frame clamping (as in TimeOffset SOP)
+</p></li><li><p>Implement 2nd input (source volume mask)
+</p></li><li><p>Specify field name(s) to process? (maybe not that important)
+</p></li><li><p>Test if it works for non-scalar volumes (e.g. color – it already should)
+</p></li><li><p>Should also be able to <em>directional blur</em> (“smear”) with the vel field? (fake motion blur)
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-11-22
+ </td><td class="dd "><ul><li><p>Bug fix: velocity field was missing from output.
+</p></li><li><p>Added post-advection scaling of velocity field
+(so render-time motion blur will be adjusted to retimed speed)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-11-19
+ </td><td class="dd "><ul><li><p>First version.
+</p></li></ul> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Inputs">Inputs</a></strong></li><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::volume_flatten_ql::1">Volume Flatten qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

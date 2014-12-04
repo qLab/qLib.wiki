@@ -1,0 +1,85 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Fluid Source qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/volume.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/volume.png")'>Fluid Source qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">An optimized variant of the original Fluid Source SOP.</p><p>This is a drop-in replacement of the original <a href="../../sop/fluidsource">Fluid Source SOP</a> –
+meaning that those nodes can be replaced with the “Change Type” menu item to this node type,
+and it will produce (almost) the same results.
+(Make sure to enable “Keep Parameters” when switching the node type.)
+</p><p>This operator is tested and should work in source, sink, pump, collide and expand modes.
+</p><p>Certain internal optimizations are applied, the most important being <strong>VDB</strong> operators used
+for volume construction (both scalar/density and velocity).
+</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><p>For all parameters not mentioned here, see the <a href="../../sop/fluidsource">Fluid Source SOP</a> documentation.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="enable">Enable
+ </td><td class="dd "><p>A global on/off switch for the node.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>For certain modes (e.g. collide field mode) this will
+<em>not</em> work, and the source has to be disabled in the DOP network.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="division_voxel_size">Division (Voxel) Size
+ </td><td class="dd "><p>Global voxel size setting.
+</p> </td></tr><tr class="defn"><td class="dt " id="size_reduction_">Size Reduction (%)
+ </td><td class="dd "><p>A reduction percentage on voxel size. (A value of <code>0.5</code> <em>reduces</em> field density –
+effectively doubling the voxel size, but reducing the number of overall voxels.)
+</p> </td></tr><tr class="defn"><td class="dt " id="use_optimizations">Use Optimizations
+ </td><td class="dd "><p>If disabled, the original internal mechanisms (non-VDB) will be used.
+Can be useful for backwards-compatibility testing.
+</p> </td></tr><tr class="defn"><td class="dt " id="show_guides">Show Guides
+ </td><td class="dd "><p>Display guide geometry.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>This operator displays velocity fields as guide geometry
+(so they are only built for display and won’t affect simulation times).
+</p> </div></div> </td></tr></table></div><p>—
+</p><div id="knownbugs" class="section"><h2 class="section">Known incompatibilities</h2><ul><li><p>Scalar Volumes
+</p><ul><li><p>SDF From Volume
+</p><ul><li><p>“Minimum Distance” doesn’t work (use “Empty Interior” instead)
+</p></li><li><p>...
+</p></li></ul></li></ul></li></ul><p>Known issues:
+</p><ul><li><p>Scalar Volumes
+</p><ul><li><p>Fill Interior has to be enabled on vdbfrompolygons if “Empty Interior”
+is used with Edge Thickness/In Feather Length
+(or artifacts can appear, esp. with small voxel sizes)
+</p></li></ul></li></ul></div><div id="todo" class="section"><h2 class="section">To Do</h2><p>Goals:
+</p><ul><li><p>refactor it to get rid of all bottlenecks and any unnecessary complexity
+</p></li><li><p>VDB-ize it as much as possible
+</p></li><li><p>full parameter compatibility with the original (it should be 100% swappable)
+</p></li></ul><p>—
+</p><p>Particulars:
+</p><ul><li><p>“Scale By Source Attribute” –
+</p><ul><li><p>The internal node volumefromattrib_extrap should be removed (slow),
+and a pointcloud-based volume multiplier should be implemented.
+(DONE – marginal gain, still a bottleneck)
+</p></li></ul></li><li><p>Motion Blur
+</p><ul><li><p>is <em>very</em> slow, should be optimized
+</p></li><li><p>should support automatic object-level motion detection
+(just like velocity volumes/object motion)
+</p></li></ul></li><li><p>Scalar “slice” vis mode should also be displayed as a guide
+(but hopefully it’s not as slow as velocity trails)
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><table class="dl"><tr class="defn"><td class="dt ">2014-12-02
+ </td><td class="dd "><p>UI reorganization:
+</p><ul><li><p>“Container Settings” is called “Advanced Settings”,
+Particles and Partitioning toggles were moved here,
+and their tabs are hidden if disabled
+</p></li><li><p>Various other controls are set to hidden-if-disabled
+to reduce UI clutter
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-11-13
+ </td><td class="dd "><ul><li><p>Bug fix: empty input geo will result in an empty output geometry
+(instead of a single-voxel volume at the origin).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-10-29
+ </td><td class="dd "><ul><li><p>Velocity field guides were shown for disabled fields – fixed.
+</p></li><li><p>Scalar fields: added per-field smoke visualization density parameter
+</p></li><li><p>Scalar fields: added “VDB From Points” method
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-10-21
+ </td><td class="dd "><p>Rearranged <em>Division Size</em> parameters, so there's...
+</p><ul><li><p>a single overall size parameter (<em>Division (Voxel) Size</em>)
+</p></li><li><p>an overall size reduction parameter
+</p></li><li><p>additional size reduction params for both scalar and vector fields
+</p></li></ul><p>Field generation –
+</p><ul><li><p>there’s an additional “enabled” switch for each field
+</p></li></ul><p>Added “VDB From Points” to vel field generation
+</p><p>Velocity field visualization changes –
+</p><ul><li><p>“smoke” is switched to rainbow
+</p></li><li><p>“streamers” are now displayed as guide geometry
+(this won’t slow down emitter generation if streamer visualization
+is forgotten as enabled)
+</p></li><li><p>NOTE: streamer guide generation is now slower than necessary,
+this should be fixed
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-10-19
+ </td><td class="dd "><p>Started working on first version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#knownbugs">Known incompatibilities</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/fluidsource">Fluid Source</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

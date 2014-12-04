@@ -1,0 +1,37 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Rotate Vector qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/matchaxis.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/matchaxis.png")'>Rotate Vector qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>Interface Version 1</strong>
+</p><p class="summary">Rotates a vector attribute around another vector.</p><div id="Description" class="section"><h2 class="section">Description</h2><p>Rotates a vector around another vector. The axis vector and the angle can come from an attribute
+or a parameter.
+</p></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Point Group
+ </td><td class="dd "><p>The group of points the operator affects.
+</p> </td></tr><tr class="defn"><td class="dt ">Vector To Rotate
+ </td><td class="dd "><p>Name of the vector attribute that gets rotated.
+</p> </td></tr><tr class="defn"><td class="dt ">Axis Mode
+ </td><td class="dd "><p>Wether the axis vector is specified by a parameter or an attribute.
+</p> </td></tr><tr class="defn"><td class="dt ">Axis
+ </td><td class="dd "><p>The vector around the rotation occures. This is only active if <strong>Axis Mode</strong> is set to <em>Constant</em>.
+</p> </td></tr><tr class="defn"><td class="dt ">Axis Attribute
+ </td><td class="dd "><p>Name of the vector attribute that specifies the axis of rotation. This is only active if <strong>Axis Mode</strong>
+is set to <em>Attribute</em>.
+</p> </td></tr><tr class="defn"><td class="dt ">Angle Mode
+ </td><td class="dd "><p>Wether the angle is specified by a parameter, an attribute or an expression.
+</p> </td></tr><tr class="defn"><td class="dt ">Angle Unit
+ </td><td class="dd "><p>Wether the angle value is in degrees or radians.
+</p> </td></tr><tr class="defn"><td class="dt ">Angle
+ </td><td class="dd "><p>The amount of rotation. This is only active if <strong>Angle Mode</strong> is set to <em>Constant</em>.
+</p> </td></tr><tr class="defn"><td class="dt ">Anlge Attribute
+ </td><td class="dd "><p>The name of the float attribute that specifies the amount of rotation. This is only active if
+<strong>Angle Mode</strong> is set to <em>Attribute</em>.
+</p> </td></tr><tr class="defn"><td class="dt ">Angle Expression
+ </td><td class="dd "><p>Evaluates the given string as an expression.
+</p><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>The given expression is evaluated by an AttribCreate node inside the asset. Because of this
+you should add an extra “../” to your relative operator paths. For the same reasons the
+the expression highlighting won’t recognise all usable local variables. See the helpcard of
+<a href="../../sop/attribcreate#locals">Attrib Create</a> to find usable local variables.
+</p> </div></div> </td></tr></table></div><div id="Release_Notes" class="section"><h2 class="section">Release Notes</h2><p>Interface Version 1
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-02-06
+ </td><td class="dd "><ul><li><p>Added separate output attribute name (can create a new attrib now)
+</p></li><li><p>Minor UI improvements
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-01-29
+ </td><td class="dd "><p>Initial release.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Description">Description</a></strong></li><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#Release_Notes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::vector_ql::1">Vector qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::vector_store_ql::1">Vector Store qL</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::vector_jitter_ql::1">Vector Jitter qL</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

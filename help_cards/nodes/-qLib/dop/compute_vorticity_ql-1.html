@@ -1,0 +1,43 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Compute Vorticity qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SHELF/seedvorticles.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SHELF/seedvorticles.png")'>Compute Vorticity qL<span class="posttitle"> dynamics node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Computes per-particle vorticity values for FLIP fluids.</p><p>“Vorticity is a (...) field that describes the local spinning motion of a fluid near some point,
+as would be seen by an observer located at that point and traveling along with the fluid.”
+(<em>wikipedia</em>)
+</p><p>Computing vorticity (especially a smoothed variant, see below) can be useful in various ways,
+for example to add additional small render-time displacement details to fluid surface areas
+with high vorticity.
+</p><p>Vorticities are represented as per-point scalar (float) values.
+</p><div id="Credits" class="section"><h2 class="section">Credits</h2><p>Special thanks for <strong>Ian Farnsworth</strong> for the original idea and implementation details.
+For more information, see his <a href="http://fx-td.com/?p=329">flip tricks post on fx-td.com</a>.
+</p></div><div id="Usage" class="section"><h2 class="section">Usage</h2><p>Connect this operator to the <em>Volume Velocity</em> input of a <a href="../../dop/flipsolver">FLIP Solver</a>.
+</p><p><span class=""><img src="compute_vorticity_ql-1/compute_vorticity_usage.png" title="" class=""></img></span>
+</p><ul><li><p><em>The operator, connected to the FLIP Solver's Volume Velocity input.</em>
+</p></li></ul></div><div id="Parameters" class="section"><h2 class="section">Parameters</h2><table class="dl"><tr class="defn"><td class="dt ">Activation
+ </td><td class="dd "><p>Controls whether the computation is to be performed.
+</p> </td></tr><tr class="defn"><td class="dt ">Parameters
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Vorticity Attribute
+ </td><td class="dd "><p>Name of the per-point attribute to store vorticity values.
+</p><p>These values always represent the currently evaluated fluid vorticities
+(as opposed to smoothed values, see below).
+</p> </td></tr><tr class="defn"><td class="dt ">Compute Smoothed Vorticity
+ </td><td class="dd "><p>Maintain a <em>time-smoothed variant</em> of vorticity values.
+</p><p>These gradually fade out over time, and provide more pleasing results
+for visual purposes (e.g. driving render-time micro-displacements).
+</p> </td></tr><tr class="defn"><td class="dt ">Smoothed Attribute
+ </td><td class="dd "><p>Name of the attribute to store smoothed vorticity values.
+</p> </td></tr><tr class="defn"><td class="dt ">Fading Rate
+ </td><td class="dd "><p>How fast the smoothed values to be scaled towards zero.
+Higher values means faster (e.g. <code>0.9</code> means 90% value loss for each time unit).
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt ">Bindings
+ </td><td class="dd "><table class="dl"><tr class="defn"><td class="dt ">Geometry
+ </td><td class="dd "><p>Name of the simulation geometry (particles) data.
+</p> </td></tr><tr class="defn"><td class="dt ">Curl Field
+ </td><td class="dd "><p>Name of the intermediate vector volume field where the computed
+<a href="../../dop/gasanalysis">Gas Analysis curl vectors</a> are stored.
+</p> </td></tr><tr class="defn"><td class="dt ">Vorticity Field
+ </td><td class="dd "><p>Name of the intermediate scalar volume field for storing the computed vorticity values.
+</p> </td></tr></table> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Check/make sure Fading Rate is global-DOP-substep-proof.
+</p></li><li><p>Add a pretty picture :D
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-05-17
+ </td><td class="dd "><p>First version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#Credits">Credits</a></strong></li><li class="minisection"><strong><a href="#Usage">Usage</a></strong></li><li class="minisection"><strong><a href="#Parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../dop/gasanalysis">Gas Analysis</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

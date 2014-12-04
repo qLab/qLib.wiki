@@ -1,0 +1,31 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Peak qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/peak.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/peak.png")'>Peak qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Enhanced version of the original SOP node with the same name.</p><p>This OP moves (displaces) geometry points by a specified distance along their normal vectors.
+</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="group">Group
+ </td><td class="dd "><p>A point group or selection to work with.
+</p> </td></tr><tr class="defn"><td class="dt " id="display_guide_geometry">Display Guide Geometry
+ </td><td class="dd "><p>Shows the original (non-displaced) geometry as guide.
+</p> </td></tr><tr class="defn"><td class="dt " id="precompute_normals">Pre-Compute Normals
+ </td><td class="dd "><p>Compute default geometry per-point normal vectors before the operation.
+</p> </td></tr><tr class="defn"><td class="dt " id="vector_attribute">Vector Attribute
+ </td><td class="dd "><p>This parameter allows to use another attribute than <code>N</code> for the
+displacement. (It should be a per-point vector attribute.)
+</p> </td></tr><tr class="defn"><td class="dt " id="distance">Distance
+ </td><td class="dd "><p>Distance of the point displacement.
+</p> </td></tr><tr class="defn"><td class="dt " id="scale_attribute">Scale Attribute
+ </td><td class="dd "><p>An optional scale (or weight) attribute. The value of this per-point
+attribute is multiplied with <em>Distance</em> above when calculating the
+actual displacement length.
+</p> </td></tr><tr class="defn"><td class="dt " id="postcompute_normals">Post-Compute Normals
+ </td><td class="dd "><p>(Re-)compute default per-point normal vectors for the geometry
+after the operation.
+</p> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-03-02
+ </td><td class="dd "><ul><li><p>UI enhancements (uses weight builder and related UI components now)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-08-03
+ </td><td class="dd "><ul><li><p>Fix that hopefully removes any <code>N</code> attribute-related issues
+(doesn’t generate if it’s not there, don’t delete if exists).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-03-20
+ </td><td class="dd "><p>Fix: Doesn’t generate <code>N</code> attribute if not requested (this was an old H11-ism).
+</p> </td></tr></table><p><em>older versions</em> —
+</p><p>Version 0.0.2
+</p></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/peak">Peak</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

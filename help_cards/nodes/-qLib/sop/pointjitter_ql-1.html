@@ -1,0 +1,80 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>PointJitter qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/pointjitter.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/pointjitter.png")'>PointJitter qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Jitter points in random directions, along three main axes.</p><p>Jitter points in random directions. Useful for breaking 'perfect' (artificial) symmetry.
+See the original <a href="../../sop/pointjitter">Point Jitter</a> help page for parameter details.
+</p><p>Enhancements to the original SOP include enhanced weighting support, setting of jitter value
+ranges for each axis, and specifying the three axes using vector attributes.
+</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="jitter">Jitter
+ </td><td class="dd "><p>Jittering settings. See the original <a href="../../sop/pointjitter">Point Jitter</a> help page for parameter details.
+</p> </td></tr><tr class="defn"><td class="dt " id="axes">Axes
+ </td><td class="dd "><p>Details about the three axes along which the jittering takes place.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="axis_range_minmax">Axis Range Min/Max
+ </td><td class="dd "><p>Specifies the value range of the jittering along each axis.
+</p> </td></tr><tr class="defn"><td class="dt " id="use_axis_vectors">Use Axis Vectors
+ </td><td class="dd "><p>If enabled, the three main axes for the jittering can be individually specified.
+</p> </td></tr><tr class="defn"><td class="dt " id="x_y_z_axis">X, Y, Z Axis
+ </td><td class="dd "><p>Setting for each individual main axis.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="constant_x_y_z">Constant X+, Y+, Z+
+ </td><td class="dd "><p>Use the appropriate main world axis. This is the default behaviour.
+</p> </td></tr><tr class="defn"><td class="dt " id="attribute">Attribute
+ </td><td class="dd "><p>Specify a per-point vector attribute. (This allows for defining a local
+coordinate space for each point – an example is to jitter along per-point
+velocity vectors.)
+</p> </td></tr><tr class="defn"><td class="dt " id="cross_product_xy_z_only">Cross Product X*Y (Z only)
+ </td><td class="dd "><p>The third axis will be the cross product of the X and Y main axis
+(i.e. it will be perpendicular to the plane defined by those axes).
+</p><p>This is a convenience setting to remove the need of generating an extra vector
+attribute just for this purpose. It can be a relief when dealing with heavy
+geometry.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="uigs9QaUqNBJ4Igt1nh-hw==">Particle/Retime Helper Attributes
+ </td><td class="dd "><p>If enabled, various helper attributes will also be generated on the geometry
+alongside the main jitter operation.
+</p><p>The intended usage is when jittering points along their per-point velocity vectors.
+</p> </td></tr><tr class="defn"><td class="dt " id="velocity_axis">Velocity Axis
+ </td><td class="dd "><p>When generating helper attributes, this should be set to the jitter axis that uses
+the velocity vector direction (as set up in the Axis Vectors parameters, above).
+</p> </td></tr><tr class="defn"><td class="dt " id="birth_time">Birth Time
+ </td><td class="dd "><p>Helper attribute. Represents the exact (subframe-accurate) birth time of a particle.
+</p> </td></tr><tr class="defn"><td class="dt " id="rel_birth_time">Rel. Birth Time
+ </td><td class="dd "><p>Helper attribute. Represents subframe-accurate birth time of a particle, but related
+to the time of the nearest whole frame.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>When generating birth time attributes, the generated values will be jittered as well.
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="time_fps">Time, FPS
+ </td><td class="dd "><p>These values are used to compute the various helper attributes (above).
+</p><p>Note that these are not set by default, as it would make all PointJitter nodes time-dependent.
+</p> </td></tr><tr class="defn"><td class="dt " id="set_up_time_parameters">Set Up Time Parameters
+ </td><td class="dd "><p>Use this menu to connect or disconnect the node from the current time.
+</p><p>A PointJitter should only be connected if the time-related helper attributes are
+to be generated. (Otherwise it only results in an unnecessary time-dependency.)
+</p> </td></tr></table><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><div class="heading" id="idm482745216"><h4>Breaking up particle emission patterns</h4><div class="headingcontent"> </div></div><p>An example when jittering along arbitrary vectors can be useful is emitting particles
+from deforming geometry. A regular POP artifact is particles emitted in 'chunks' on
+each frame.
+</p><p>A quick way of getting rid of that problem is to generate per-point velocity vectors
+using a Trail node, then jittering the geometry along the resulting velocities.
+If you emit from such a geometry, the 'chunk-emission' effect will be minimized.
+</p><div class="heading" id="idm483179792"><h4>Parameters setup</h4><div class="headingcontent"> </div></div><ul><li><p>Jitter —
+</p><ul><li><p>set <code>Axis Scales</code> to <code>1/$FPS   0   0</code>
+</p></li><li><p>set <code>Seed</code> to <code>floor($FF)</code>
+</p></li></ul></li><li><p>Axis Settings —
+</p><ul><li><p>enable <code>Use Axis Vectors</code>
+</p></li><li><p>for <code>X Axis</code>, use <code>Attribute</code> and specify <code>v</code> (it’s already the default)
+</p></li></ul></li></ul> </div></div> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-02-24
+ </td><td class="dd "><ul><li><p>Added pscale (weight) attribute menu
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-08-12
+ </td><td class="dd "><ul><li><p>Workaround for losing <code>N</code> attribute (per-point normals) when jittering.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-07-11
+ </td><td class="dd "><ul><li><p>Workaround for time-dependency (now non-dependent by default); other small improvements (mostly UI).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-16
+ </td><td class="dd "><ul><li><p>Added Particle/Retime Helper Attributes (very experimental!).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-01
+ </td><td class="dd "><ul><li><p>Help card improvements.
+</p></li></ul> </td></tr></table><p><em>older versions</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">Version 0.0.3
+ </td><td class="dd "><p>Support for specifying arbitrary main axes.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.0.2
+ </td><td class="dd "><p>Support for 'id' attribute.
+</p> </td></tr><tr class="defn"><td class="dt ">Version 0.0.1
+ </td><td class="dd "><p>First version (intended to be a multiprocessor-aware PointJitter alternative).
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/pointjitter">Point Jitter</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::vector_jitter_ql::1">Vector Jitter qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::trail_scatter_ql::1">Trail Scatter qL SOP</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::timeblend_ql::1">Time Blend qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

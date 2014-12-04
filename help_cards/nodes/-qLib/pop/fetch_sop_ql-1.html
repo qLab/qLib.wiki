@@ -1,0 +1,22 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Fetch SOP qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/object_merge.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/object_merge.png")'>Fetch SOP qL<span class="posttitle"> particle node</span></h1></div> </div><div id="container"><div id="content"><p><strong>version 1</strong>
+</p><p class="summary">A POP node to fetch points of a SOP geometry as particles.</p><p>This node fetches the specified SOP geometry into the POP network so the geometry points will become
+particles. It also fetches/updates all relevant geometry attributes for each frame (evaluation),
+so the up-to-date values of these attributes will always be present on the resulting particles.
+</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="birth">Birth
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="sop">SOP
+ </td><td class="dd "><p>Path to the SOP geometry to fetch.
+</p> </td></tr><tr class="defn"><td class="dt " id="settings">Settings
+ </td><td class="dd "><p>...
+</p> </td></tr><tr class="defn"><td class="dt " id="attributes">Attributes
+ </td><td class="dd "><p>...
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="update">Update
+ </td><td class="dd "><p>The list of attributes to keep up-to-date. If the attribute’s <em>Update</em> field is non-zero,
+its current value will be retrieved from the SOP network on each POP evaluation.
+</p><p>In other words, the same color/normal/etc. attributes will always be present in the POP
+network as well, with the same values as in the SOP network.
+</p> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2011-11-23
+ </td><td class="dd "><p>New implementation, using point clouds (much faster).
+</p> </td></tr><tr class="defn"><td class="dt ">2011-10-07
+ </td><td class="dd "><p>First version (slow).
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul></div></div></div></body></html>

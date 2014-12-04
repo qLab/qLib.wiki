@@ -1,0 +1,41 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>PrimGroups Extract Piece qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/SOP/voronoifracture.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/SOP/voronoifracture.png")'>PrimGroups Extract Piece qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Helper operator for <a href="/nodes/sop/qLib::primgroups_extract_tool_ql::1">PrimGroups Extract Tool qL</a> to extract geometry pieces.</p><p>This is a helper node that encompasses multiple operations as a single node, such as:
+</p><ul><li><p><em>Object Merge</em>, to fetch a single primitive group (piece) from a single source geometry collective
+</p></li><li><p><em>Attribute Promote</em>, to change certain attribute classifications for the extracted piece.
+</p></li></ul><p>(This operator is usually created by the
+<a href="/nodes/sop/qLib::primgroups_extract_tool_ql::1">PrimGroups Extract Tool</a>.)
+</p><div class="heading" id="idm1089169696"><h2>Attribute Promotions</h2><div class="headingcontent"><p>This feature allows attributes to be imported as <em>shape attributes</em> in Maya through the alembic format.
+</p><p>Once a single SOP geometry is extracted as multiple OBJ geometry pieces, each piece can internally
+promote certain attributes to <em>detail</em> class. The Maya alembic importer will recreate these attributes
+as attributes on the Maya <em>geometry shape</em> (it’s also called “extra attribute” in Maya terminology).
+</p><p>These extra attributes can be useful for passing all kinds of information –
+the default settings on this node contains promotions for 3 attributes
+(<code>SG_surfaceShader</code>, <code>SG_displaceShader</code> and <code>SG_volumeShader</code>.)
+</p><p>These can contain shader names – so a MEL script could go through all imported objects and
+perform the appropriate shading assignments.
+</p><p>With a little MEL scripting support from the Maya side, geometry with shader name information
+can be easily passed between Maya and Houdini (eliminating the need of assigning shaders by
+hand in Maya after each import).
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>In order to set up your own permanent settings (for attribute promotions),
+set up the parameters on a single Extract Piece node, then use the
+<em>Save as Permanent Defaults</em> menu item from the “gearbox” menu of a Parameter panel.
+</p><p>From that point, each <em>new</em> extracted piece will inherit your settings.
+(You might need to rebuild existing piece-extract node networks.)
+</p> </div></div> </div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="object_group_transform">Object, Group, Transform
+ </td><td class="dd "><p>Regular Object Merge SOP parameters
+(initialized by the
+<a href="/nodes/sop/qLib::primgroups_extract_tool_ql::1">PrimGroups Extract Tool</a>
+that created this particular operator).
+</p> </td></tr><tr class="defn"><td class="dt " id="attribute_promotions">Attribute Promotions
+ </td><td class="dd "><p>A list of attribute promotion operations.
+</p> </td></tr></table></div><div id="todo" class="section"><h2 class="section">To Do</h2><ul><li><p>Wildcard-based attribute promotion
+</p></li><li><p>Make sure all SG_ attribs are spelled right
+</p></li><li><p>Add other example attribs to the default list (e.g. arnold volume step size, etc.)
+</p></li><li><p>...
+</p></li></ul></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-10-03
+ </td><td class="dd "><p>Fixed typo (displaceShader-&gt;displacementShader)
+</p> </td></tr><tr class="defn"><td class="dt ">2014-07-24
+ </td><td class="dd "><p>First version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="miniheading"><a href="#idm1089169696">Attribute Promotions</a></li><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#todo">To Do</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="/nodes/sop/qLib::primgroups_extract_tool_ql::1">PrimGroups Extract Tool qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

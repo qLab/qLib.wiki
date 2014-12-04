@@ -1,0 +1,29 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Connect by Distance qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/TOOLS/select_groups_pointandprimitive.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/TOOLS/select_groups_pointandprimitive.png")'>Connect by Distance qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Connects nearby points with polylines.</p><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="search_max_radius">Search Max Radius
+ </td><td class="dd "><p>Maximum radius for nearby-point lookup.
+</p> </td></tr><tr class="defn"><td class="dt " id="max_connections">Max Connections
+ </td><td class="dd "><p>The maximum number of possible connections that can originate from a point.
+</p><div class="alert note"><p class="alerttitle">Note <span></span>
+ </p><div class="alertcontent"><p>If the same point(s) are included both in source and target group(s),
+use at least <code>2</code> for <em>Max Connections</em> (as the self-connection check will
+consume the first one – even though these “self-connections” are <em>not</em>
+created).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="source_pt_group">Source Pt Group
+ </td><td class="dd "><p>Only points within this group will be used as starting points for connections.
+</p> </td></tr><tr class="defn"><td class="dt " id="target_pt_group">Target Pt Group
+ </td><td class="dd "><p>Only points within this group will be used as endpoints for connections.
+</p> </td></tr></table><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Both group parameters are regular group fields – accepting
+single or multiple groups, wildcards, or point indices. Examples:
+</p><ul><li><p>“<code>[0-99]</code>” – the first 100 points
+</p></li><li><p>“<code>pts1 pts2</code>” – two groups
+</p></li><li><p>“<code>* ^pts3</code>” – all points except the ones in the <em>pts3</em> group
+</p></li></ul> </div></div><div class="alert warning"><p class="alerttitle">Warning <span></span>
+ </p><div class="alertcontent"><p>Due to the nature of the operation, it can get quite slow when working with
+a large number of points. In such cases, take extra care to
+keep the radius and connections settings as low as possible.
+</p> </div></div></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2013-02-28
+ </td><td class="dd "><p>Added (hopefully) proper groups support, they now should work as expected.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-02-25
+ </td><td class="dd "><p>Initial prototype (groups support experimental).</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/add">Add</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>

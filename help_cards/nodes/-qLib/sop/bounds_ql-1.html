@@ -1,0 +1,138 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:w="http://whoosh.ca/ns/wiki/1.2/" xmlns:f="http://sidefx.com/ns/xslt/functions"><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></meta><title>Bounds qL </title><link href="../../../css/page.css" rel="stylesheet"></link><link href="../../../css/highlight.css" rel="stylesheet"></link><link href="../../../css/jquery.searchbox.css" rel="stylesheet"></link><link rel="icon" href="/icons/small/ROP/brickmap.png"></link><script type="text/javascript" src="/load_example"> </script><script type="text/javascript" src="resource:///res/RunHCommand.js"> </script><script type="text/javascript" src="../../../js/jquery.js"> </script><script type="text/javascript" src="../../../js/jquery.searchbox.js"> </script><script type="text/javascript" src="../../../js/jquery.dimensions.js"> </script><script type="text/javascript" src="../../../js/jquery.highlight-3.yui.js"> </script><script type="text/javascript" src="../../../js/page.js"> </script><script type="text/javascript" src="../../../js/load.js"> </script></head><body class="node"><div id="topui"><table id="parents"><tr><td class="parent"><a style='background-image: url("../../../icons/small/DESKTOP/application.png")' class=" iconlink" href="../../../" title="">Houdini 13.0</a> </td><td class="parent"><a style='background-image: url("../../../icons/small/PANETYPES/network.png")' class=" iconlink" href="../../" title="">Nodes</a> </td><td id="lastparent"> </td></tr></table></div><form id="findform" action="../../../find"><input name="q" id="q" size="30" value="" type="search" placeholder="Search" autocomplete="off"></input><input id="submit" type="submit" value="Find"></input></form><div id="main"><div id="header"><div id="title"><h1 class="" style='background-image:url("../../../icons/large/ROP/brickmap.png")'>Bounds qL<span class="posttitle"> surface node</span></h1></div> </div><div id="container"><div id="content"><p><strong>interface version 1</strong>
+</p><p class="summary">Builds the bounding box for animated input geometry.</p><p>This operator can evaluate its input geometry over a frame range, merge it into a single geometry,
+and compute the resulting bounding box. The results are also returned as numeric parameter values
+(so they can be referred to in expressions, etc).
+</p><p><span class=""><img src="bounds_ql-1/bounds_ql_sop_main.png" title="" class=""></img></span>
+</p><ul><li><p><em>Bounds of the view frustrum of an animated camera: a common technique for determining the visible
+  3D area of a shot (used with a </em><a href="/nodes/sop/qLib::camera_frustrum_ql::1">Camera Frustrum qL SOP</a><em>).
+  The color-code indicates the relative timing of each geometry snapshot.</em>
+</p></li></ul><p>This operator can be very useful for DOP solvers that have bounding box settings for spatial limits
+(e.g. fluids or volumetrics).
+</p><p>With this node, such limits can be easily approximated, even (especially) when considering animated
+geometry.
+</p><p>Currently this operator only calculates non-oriented bounding boxes.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>A practical example: when doing fluid simulations, the bounding box size and center
+output values can be directly linked to the volume limit parameters of a <a href="../../dop/flipsolver">Flip Solver DOP</a>.
+</p><p>This allows for completely procedural simulation setups – no need to adjust the limits by
+hand after geometry or animation changes. (The bounding geometry itself could be constructed from
+actual scene objects that are involved in the simulation.)
+</p> </div></div><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>For heavier geometry, use larger frame step values and “Bounding Box” detail mode. (You can also
+reduce the geometry detail by “manual” preprocessing before passing it to this operator,
+e.g. keeping only every <em>n</em>-th primitive, etc.)
+</p><p>Although the overall bounds computation might happen to be expensive, it also has to be
+computed <em>once</em> (unless the input geometry animation changes).
+</p> </div></div><div id="parameters" class="section"><h2 class="section">Parameters</h2><table class="defntable"><tr class="defn"><td class="dt " id="group_group_type">Group, Group Type
+ </td><td class="dd "><p>Allows to specify a subset of the entire geometry to work with.
+</p> </td></tr><tr class="defn"><td class="dt " id="2P9o3rx_QSeBPTDWaX0LNQ==">Convert Input to Polygons
+ </td><td class="dd "><p>The input geometry will be converted to polygons before the bounding box calculations.
+This can be useful when dealing with more esoteric geometry types (e.g. implicit primitives).
+</p> </td></tr><tr class="defn"><td class="dt " id="geometry_detail">Geometry Detail
+ </td><td class="dd "><p>The detail level of each individual geometry that will be merged together for the bounding
+box computation.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="default">Default
+ </td><td class="dd "><p>Use the input geometry as it is. It gives the exact same result as Points Only,
+but uses more memory. It can be useful for more detailed guide displays, however.
+</p> </td></tr><tr class="defn"><td class="dt " id="points_only">Points Only
+ </td><td class="dd "><p>Since bounding boxes are calculated from geometry points, there’s no reason to
+keep anything else but the points.
+</p> </td></tr><tr class="defn"><td class="dt " id="bounding_box">Bounding Box
+ </td><td class="dd "><p>Replace each geometry sample from the animation with its bounding box.
+It might be useful for heavy input geometry.
+(The final result box will be somewhat larger.)
+</p> </td></tr><tr class="defn"><td class="dt " id="centroids">Centroids
+ </td><td class="dd "><p>Replace each geometry sample with a single point at its centroid.
+</p><p>This is intended to be a rough feedback for the motion path of the
+input geometry centroid. It is <em>not</em> reliable for an all-encompassing
+bounding box.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="1JuBk2SFoGUAt4_FT7_lug==">Frame Range (Start, End, Inc)
+ </td><td class="dd "><p>The input geometry will be evaulated multiple times within this range,
+the results merged, and from <em>that</em> will the final bounding box be computed.
+</p><p>The <em>frame step</em> value is important: for heavier geometry, keep it as low as possible,
+but without losing detail from the animation (the visual feedback of the guide display
+can be helpful).
+</p><p>(Usually it’s enough to sample every <em>n</em>-th frame – the results will still be acceptable,
+and with a much smaller speed/memory impact.)
+</p><p>Also note that for all fields <em>fractional values are supported</em> (so non-integer frame
+step values are valid and allowed).
+</p> </td></tr><tr class="defn"><td class="dt " id="vj8pOjv6TjreIoa0UEvE4g==">Minimum Size,
+Lower Padding,
+Upper Padding
+ </td><td class="dd "><p>Adjustments to the final bounding box (see <a href="../../sop/bound">Bound SOP</a> for details.)
+</p> </td></tr><tr class="defn"><td class="dt " id="output_type">Output Type
+ </td><td class="dd "><p>Geometry to output: final bounding box, or the geometry “trail” the final bounds are computed from.
+The output values (below) are <em>not</em> affected by this setting.
+</p> </td></tr><tr class="defn"><td class="dt " id="show_guide">Show Guide
+ </td><td class="dd "><p>The guide display shows all the geometry that is merged together from the individual animation
+frames. It can be useful for adjusting geometry detail and frame step (Inc) settings.
+</p> </td></tr><tr class="defn"><td class="dt " id="guide_colors">Guide Colors
+ </td><td class="dd "><p>The guide geometry will be displayed with a color gradient to indicate the movement of the
+trail over time. (The gradient is pink/blue-to-red, where the pink/blue is mapped to the beginning
+of the time range, and red is to the end.)
+</p> </td></tr><tr class="defn"><td class="dt " id="add_bounds_name_prefix">Add 'bounds' Name Prefix
+ </td><td class="dd "><p>Adds the “BOUNDS_” prefix to the node name.
+(This allows easier picking of the node from an UI selection list – it also provides an unified
+naming scheme for Bounds nodes).
+</p> </td></tr><tr class="defn"><td class="dt " id="output">Output
+ </td><td class="dd "><table class="defntable"><tr class="defn"><td class="dt " id="values">Values
+ </td><td class="dd "><p>These contain various numeric results of the final bounding box (size and center, coordinates
+of opposite corners).
+</p><p>These parameters can be linked to other nodes (“Paste Copied References”) wherever necessary.
+</p> </td></tr></table> </td></tr><tr class="defn"><td class="dt " id="link_to_container">Link to Container
+ </td><td class="dd "><p>This utility tab allows quick and easy copying (or connecting) of the boundary output values
+to any container (D)OP.
+</p><table class="defntable"><tr class="defn"><td class="dt " id="container_op_path">Container OP Path
+ </td><td class="dd "><p>Path to the container-type (D)OP. Any operator can be specified
+that has <code>size</code>/<code>center</code> parameters to define its boundaries.
+</p> </td></tr><tr class="defn"><td class="dt " id="parms_sizecenter">Parms (size/center)
+ </td><td class="dd "><p>Names of the size and center parameters on the target container node.
+The defaults are <code>center</code> and <code>t</code> (these are compatible with all regular DOP containers).
+</p> </td></tr><tr class="defn"><td class="dt " id="link_to_container">Link to Container
+ </td><td class="dd "><p>Pressing this button will create relative expression references on the
+target container. The references will point to the output <em>Size</em> and <em>Center</em>
+values on this operator.
+</p><div class="alert tip"><p class="alerttitle">Tip <span></span>
+ </p><div class="alertcontent"><p>Linking boundary values to container dimension parameters one can create
+full-procedural setups (e.g. by linking the emitter geometry boundaries
+to the initial dimensions of a volume container).
+</p> </div></div> </td></tr><tr class="defn"><td class="dt " id="copy_current_values">Copy Current Values
+ </td><td class="dd "><p>Pressing this button will copy the current size and center values to the target
+container. No expression links will be created (or deleted).
+</p> </td></tr></table> </td></tr></table></div><div id="relnotes" class="section"><h2 class="section">Release Notes</h2><p><em>interface version 1</em> —
+</p><table class="dl"><tr class="defn"><td class="dt ">2014-05-07
+ </td><td class="dd "><ul><li><p>Group parameter now works properly
+</p></li><li><p>Some UI/help streamlining
+</p></li><li><p>Added Centroids option for Geometry Detail
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-03-10
+ </td><td class="dd "><ul><li><p>Added main help image.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-01-16
+ </td><td class="dd "><ul><li><p>Added support for fractional frame increments (with a limit of 0.01).
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2014-01-15
+ </td><td class="dd "><ul><li><p>Added bbox link preset for FLIP fluid solver maximum volume limit parameters.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-09-15
+ </td><td class="dd "><ul><li><p>Added more presets to Link to Container parameters
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-09-12
+ </td><td class="dd "><ul><li><p>Added frame range presets
+</p></li><li><p>Added “Link to Container” output functionality
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-08-27
+ </td><td class="dd "><ul><li><p>Added colored guide option to indicate trail direction over time
+</p></li><li><p>Minor UI changes
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-08-13
+ </td><td class="dd "><ul><li><p>Attributes/groups are kept if the output is “trailed geometry”.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-05-08
+ </td><td class="dd "><ul><li><p>Added “Convert to Polygons” toggle.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-22
+ </td><td class="dd "><ul><li><p>Changed default node color to light green (the “referred-to” color).
+</p></li><li><p>Published the 'Editable' switch in the UI for the output expressions.
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-18
+ </td><td class="dd "><ul><li><p>Supports <code>Group</code> parameter
+</p></li><li><p>Distinctive node color
+</p></li><li><p>Displays animation range in network editor (descriptive parm)
+</p></li><li><p>Convenience button for node name prefixing (“BOUNDS_&lt;name&gt;”)
+</p></li></ul> </td></tr><tr class="defn"><td class="dt ">2013-04-14
+ </td><td class="dd "><p>The first frame of the range were often not added to the overall bounding box (the usual “remainder issue”).
+This is now fixed.
+</p> </td></tr><tr class="defn"><td class="dt ">2013-04-10
+ </td><td class="dd "><p>First version.
+</p> </td></tr></table></div><div id="examples"> </div></div><div id="metadata"> <h2>On this page</h2><ul class="minitoc"><li class="minisection"><strong><a href="#parameters">Parameters</a></strong></li><li class="minisection"><strong><a href="#relnotes">Release Notes</a></strong></li></ul><h2>Related topics</h2><ul id="related"><li class="linkitem"><p><a href="../../sop/bound">Bound</a> <span class="linkdesc"></span></p></li><li class="linkitem"><p><a href="/nodes/sop/qLib::camera_frustrum_ql::1">Camera Frustrum qL SOP</a> <span class="linkdesc"></span></p></li></ul></div></div></div></body></html>
