@@ -8,6 +8,8 @@ clone the repository with Git.
 
 ## Contents
 
+[Help Cards](https://github.com/qLab/qLib/wiki/help_cards/index.html)
+
 0. [[Introduction]]
  - [Sections](https://github.com/qLab/qLib/wiki/Introduction#wiki-sections)
  - [Examples and Documentation](https://github.com/qLab/qLib/wiki/Introduction#wiki-documentation)
