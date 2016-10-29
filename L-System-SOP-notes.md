@@ -12,9 +12,9 @@ This is a consize documentation for the L-System SOP tool. Information is assemb
 
 [left_context<] symbol [>right_context] [:condition] = replacement [:probability]
 
-**symbol**: Name of the rule to replace. It can be a predefined turtle command.
+**symbol**: Name of the rule to replace. It can be a predefined turtle function.
 
-**replacement**: String of symboles.
+**replacement**: String of symbols.
 
 **probability**: Floating point number between 0 and 1. Not an expression, since it gets evaluated during the *rewriting* stage.
 
