@@ -1,4 +1,4 @@
-# L-System SOP - Notes
+# L-System SOP notes
 
 ## Introduction
 
@@ -8,7 +8,7 @@ This is a consize documentation for the L-System SOP tool. Information is assemb
 
 **Spaces are meaningless.** You may want to use them to make your rules more readable.
 
-**Resulting L-System string is in the node info.** Use middle mouse buton on node.
+**Resulting L-System string is in the node info.** Use middle mouse buton on node. Use only one generation to avoid going crazy.
 
 **Use an external editor.** In the long run editing a text file is easier than using the node's interface.
 
