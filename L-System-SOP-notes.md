@@ -3,7 +3,7 @@
 
 ## Introduction
 
-This is a consize documentation for the L-System SOP tool. Information is assembled from the official documentation, and from information gathered during usage.
+This is a consize documentation for the L-System SOP tool. Information is assembled from the official documentation, and from information gathered during usage. Currently it's not complete since it concentrates on restructuring the available information for enhanced usability and on providing the information missing from the original documentation. 
 
 
 ## Stages
