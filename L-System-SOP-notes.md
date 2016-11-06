@@ -51,3 +51,6 @@ This is a consize documentation for the L-System SOP tool. Information is assemb
 
 * rand()
 * in()
+
+### Predefined variables
+
